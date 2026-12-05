@@ -388,11 +388,11 @@ function F_reserveRef(payload,cb){
  function finish(ref,tok){ if(done)return; done=true; F_lastRef=String(ref); F_lastTok=tok||null; F_lastFp=fp; cb(String(ref),tok||null); }
  var ctl=null;
  try{ ctl=new AbortController(); }catch(e){ ctl=null; }
- var to=setTimeout(function(){ try{ if(ctl)ctl.abort(); }catch(e){} finish(F_makeRef()); },2500);
+ var to=setTimeout(function(){ try{ if(ctl)ctl.abort(); }catch(e){} finish(F_makeRef()); },6000);
  var host=location.hostname;
  var isLive=/(^|\.)resonatetour\.com$/.test(host)||host==='localhost'||host==='127.0.0.1';
  if(!isLive){ clearTimeout(to); finish(F_makeRef()); return; }
- fetch(QUOTE_API+'/api/ref',{cache:'no-store',signal:ctl?ctl.signal:undefined})
+ fetch(QUOTE_API+'/api/ref',{cache:'no-store',headers:{'ngrok-skip-browser-warning':'1'},signal:ctl?ctl.signal:undefined})
   .then(function(r){return r.json();})
   .then(function(j){
    clearTimeout(to);
@@ -540,7 +540,7 @@ function F_submitQuote(){
   try{
    var isLive=/(^|\.)resonatetour\.com$/.test(location.hostname);
    if(!isLive) throw new Error('skip-offsite');
-   fetch(QUOTE_API+'/api/quote',{method:'POST',headers:{'Content-Type':'application/json'},
+   fetch(QUOTE_API+'/api/quote',{method:'POST',headers:{'Content-Type':'application/json','ngrok-skip-browser-warning':'1'},
     body:JSON.stringify({ref:payload.ref,refTok:payload.refTok,name:payload.name,contact:payload.contact,lines:payload.lines,details:payload.details,message:payload.message})})
    .then(function(r){return r.json();})
    .catch(function(){});
