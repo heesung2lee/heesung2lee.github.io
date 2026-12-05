@@ -1,0 +1,216 @@
+{
+ "usa": [
+  {
+   "num": 1,
+   "name": "Trump National LA",
+   "loc": "Rancho Palos Verdes, CA",
+   "lat": 33.73,
+   "lng": -118.35
+  },
+  {
+   "num": 2,
+   "name": "Friendly Hills CC",
+   "loc": "Whittier, CA",
+   "lat": 33.98,
+   "lng": -117.97
+  },
+  {
+   "num": 3,
+   "name": "Hacienda GC",
+   "loc": "La Habra Heights, CA",
+   "lat": 33.96,
+   "lng": -117.94
+  },
+  {
+   "num": 4,
+   "name": "Industry Hills Ike",
+   "loc": "City of Industry, CA",
+   "lat": 34.01,
+   "lng": -117.92
+  },
+  {
+   "num": 5,
+   "name": "Industry Hills Babe",
+   "loc": "City of Industry, CA",
+   "lat": 34.01,
+   "lng": -117.92
+  },
+  {
+   "num": 6,
+   "name": "Hidden Valley GC",
+   "loc": "Norco, CA",
+   "lat": 33.93,
+   "lng": -117.55
+  },
+  {
+   "num": 7,
+   "name": "The Crossings",
+   "loc": "Carlsbad, CA",
+   "lat": 33.11,
+   "lng": -117.28
+  },
+  {
+   "num": 8,
+   "name": "Aviara GC",
+   "loc": "Carlsbad, CA",
+   "lat": 33.1,
+   "lng": -117.27
+  },
+  {
+   "num": 9,
+   "name": "Golf Club of CA",
+   "loc": "Fallbrook, CA",
+   "lat": 33.385,
+   "lng": -117.2
+  },
+  {
+   "num": 10,
+   "name": "Cross Creek GC",
+   "loc": "Temecula, CA",
+   "lat": 33.5,
+   "lng": -117.1
+  },
+  {
+   "num": 11,
+   "name": "Journey at Pechanga",
+   "loc": "Temecula, CA",
+   "lat": 33.45,
+   "lng": -117.08
+  },
+  {
+   "num": 12,
+   "name": "PGA West Stadium",
+   "loc": "La Quinta, CA",
+   "lat": 33.66,
+   "lng": -116.3
+  },
+  {
+   "num": 13,
+   "name": "PGA West Mountain",
+   "loc": "La Quinta, CA",
+   "lat": 33.662,
+   "lng": -116.305
+  },
+  {
+   "num": 14,
+   "name": "PGA West Nicklaus",
+   "loc": "La Quinta, CA",
+   "lat": 33.664,
+   "lng": -116.295
+  },
+  {
+   "num": 15,
+   "name": "Rams Hill GC",
+   "loc": "Borrego Springs, CA",
+   "lat": 33.21,
+   "lng": -116.35
+  },
+  {
+   "num": 16,
+   "name": "Sandpiper GC",
+   "loc": "Santa Barbara, CA",
+   "lat": 34.43,
+   "lng": -119.898
+  },
+  {
+   "num": 17,
+   "name": "La Purisima",
+   "loc": "Lompoc, CA",
+   "lat": 34.665,
+   "lng": -120.428
+  },
+  {
+   "num": 18,
+   "name": "Alisal Ranch River",
+   "loc": "Solvang, CA",
+   "lat": 34.595,
+   "lng": -120.14
+  },
+  {
+   "num": 19,
+   "name": "Rustic Canyon",
+   "loc": "Moorpark, CA",
+   "lat": 34.3,
+   "lng": -118.9
+  },
+  {
+   "num": 20,
+   "name": "Torrey Pines South",
+   "loc": "La Jolla, CA",
+   "lat": 32.905,
+   "lng": -117.25
+  },
+  {
+   "num": 21,
+   "name": "Torrey Pines North",
+   "loc": "La Jolla, CA",
+   "lat": 32.905,
+   "lng": -117.25
+  },
+  {
+   "num": 22,
+   "name": "Wynn Golf Club",
+   "loc": "Las Vegas, NV",
+   "lat": 36.125,
+   "lng": -115.165
+  },
+  {
+   "num": 23,
+   "name": "Paiute Sun Mountain",
+   "loc": "Las Vegas, NV",
+   "lat": 36.38,
+   "lng": -115.32
+  },
+  {
+   "num": 24,
+   "name": "Paiute Snow Mountain",
+   "loc": "Las Vegas, NV",
+   "lat": 36.382,
+   "lng": -115.322
+  },
+  {
+   "num": 25,
+   "name": "Paiute Wolf",
+   "loc": "Las Vegas, NV",
+   "lat": 36.384,
+   "lng": -115.324
+  }
+ ],
+ "canada": [
+  {
+   "num": 1,
+   "name": "Canmore G&CC",
+   "loc": "Canmore, AB",
+   "lat": 51.09,
+   "lng": -115.35
+  },
+  {
+   "num": 2,
+   "name": "Silvertip Resort",
+   "loc": "Canmore, AB",
+   "lat": 51.07,
+   "lng": -115.355
+  },
+  {
+   "num": 3,
+   "name": "Stewart Creek Golf & Country Club",
+   "loc": "Canmore, AB",
+   "lat": 51.08,
+   "lng": -115.33
+  },
+  {
+   "num": 4,
+   "name": "Banff Springs",
+   "loc": "Banff, AB",
+   "lat": 51.17,
+   "lng": -115.55
+  },
+  {
+   "num": 5,
+   "name": "Kananaskis Country",
+   "loc": "Kananaskis Valley, AB",
+   "lat": 50.9,
+   "lng": -115.15
+  }
+ ]
+}
