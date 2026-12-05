@@ -75,12 +75,12 @@ body{padding-top:52px}
 <nav id="pnav" aria-label="사이트 이동">
  <a class="lg" href="/" aria-label="홈으로"><img src="images/logo-nav.png?v=20261021f" alt="Resonate Tour"></a>
  <div class="chips">
-  <a class="chip" href="/#home">홈</a>
-  <a class="chip" href="/#about">소개</a>
-  <a class="chip" href="/#courses">골프코스</a>
-  <a class="chip" href="/#gallery">갤러리</a>
-  <a class="chip act" href="/planner.html">일정</a>
-  <a class="chip" href="/#contact">문의</a>
+ <a class="chip" href="/#home">홈</a>
+ <a class="chip" href="/#about">소개</a>
+ <a class="chip" href="/#courses">골프코스</a>
+ <a class="chip" href="/#gallery">갤러리</a>
+ <a class="chip act" href="/planner.html">일정</a>
+ <a class="chip" href="/#contact">문의</a>
  </div>
 </nav>
 
@@ -92,41 +92,41 @@ body{padding-top:52px}
 </style>
 <header>
  <div class="pl-bar">
-  <img src="/images/logo-nav.png" alt="Resonate Tour" width="34" height="34">
-  <nav class="pl-nav" aria-label="Site menu">
-   <a href="/" data-nav="home">홈</a><a href="/?go=about" data-nav="about">소개</a><a href="/?go=courses" data-nav="courses">골프코스</a><a href="/?go=gallery" data-nav="gallery">갤러리</a><a class="act" href="/planner.html" data-nav="planner">일정</a><a href="/?go=contact" data-nav="contact">문의</a>
-  </nav>
+ <img src="/images/logo-nav.png" alt="Resonate Tour" width="34" height="34">
+ <nav class="pl-nav" aria-label="Site menu">
+ <a href="/" data-nav="home">홈</a><a href="/?go=about" data-nav="about">소개</a><a href="/?go=courses" data-nav="courses">골프코스</a><a href="/?go=gallery" data-nav="gallery">갤러리</a><a class="act" href="/planner.html" data-nav="planner">일정</a><a href="/?go=contact" data-nav="contact">문의</a>
+ </nav>
  </div>
  <div class="pl-head">
-  <h1 id="hTitle">일정 빌더</h1>
-  <p id="hSub">선택하신 조건에 맞춰 여정의 큰 그림을 제안합니다.</p>
+ <h1 id="hTitle">일정 빌더</h1>
+ <p id="hSub">선택하신 조건에 맞춰 여정의 큰 그림을 제안합니다.</p>
  </div>
 </header>
 
 <div class="wrap">
  <aside class="panel">
-  <div class="grp"><h2 id="lZones">지역</h2><div id="zones"></div></div>
-  <div class="grp"><h2 id="lCats">액티비티 유형</h2><div id="cats"></div></div>
-  <div class="grp"><h2 id="lSeasons">계절</h2><div id="seasons"></div></div>
-  <div class="grp">
-   <h2 id="lStay">숙박</h2>
-   <div class="row"><span id="lNights" style="display:none"></span><span class="val"><span id="nightsV">6</span><span id="nUnit">박</span> <span id="daysV">8</span><span id="dUnit">일</span></span></div>
-   <input class="slider" type="range" id="nights" aria-label="숙박 박 수" min="2" max="23" value="6" step="1">
-   <div class="row" style="margin-top:10px"><span id="lRounds">골프 라운드</span><span class="val"><span id="roundsV">3</span><span id="rUnit">회</span></span></div>
-   <input class="slider" type="range" id="rounds" aria-label="골프 라운드 수" min="0" max="20" value="3" step="1">
-   <div class="toggle"><span id="lRepeat">같은 골프코스 재방문 허용</span><span class="switch on" id="repeat"><i></i></span></div>
-  </div>
-  <div class="grp">
-   <h2 id="lPersona">성향(선택)</h2>
-   <select id="persona" aria-label="여행 성향" style="width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:13px;background:#fff"></select>
-  </div>
-  <button class="primary" id="go">일정 만들기</button>
+ <div class="grp"><h2 id="lZones">지역</h2><div id="zones"></div></div>
+ <div class="grp"><h2 id="lCats">액티비티 유형</h2><div id="cats"></div></div>
+ <div class="grp"><h2 id="lSeasons">계절</h2><div id="seasons"></div></div>
+ <div class="grp">
+ <h2 id="lStay">숙박</h2>
+ <div class="row"><span id="lNights" style="display:none"></span><span class="val"><span id="nightsV">6</span><span id="nUnit">박</span> <span id="daysV">8</span><span id="dUnit">일</span></span></div>
+ <input class="slider" type="range" id="nights" aria-label="숙박 박 수" min="2" max="23" value="6" step="1">
+ <div class="row" style="margin-top:10px"><span id="lRounds">골프 라운드</span><span class="val"><span id="roundsV">3</span><span id="rUnit">회</span></span></div>
+ <input class="slider" type="range" id="rounds" aria-label="골프 라운드 수" min="0" max="20" value="3" step="1">
+ <div class="toggle"><span id="lRepeat">같은 골프코스 재방문 허용</span><span class="switch on" id="repeat"><i></i></span></div>
+ </div>
+ <div class="grp">
+ <h2 id="lPersona">성향(선택)</h2>
+ <select id="persona" aria-label="여행 성향" style="width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:13px;background:#fff"></select>
+ </div>
+ <button class="primary" id="go">일정 만들기</button>
  </aside>
 
  <main>
-  <div class="summary" id="summary"></div>
-  <div id="out"></div>
-  <p class="note" id="footNote">※ 실제 예약 가능 여부·그린피·티타임은 상담 후 확정됩니다.</p>
+ <div class="summary" id="summary"></div>
+ <div id="out"></div>
+ <p class="note" id="footNote">※ 실제 예약 가능 여부·그린피·티타임은 상담 후 확정됩니다.</p>
  </main>
 </div>
 

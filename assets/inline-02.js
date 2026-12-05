@@ -5,9 +5,9 @@
  window.__secNavSync=sync;
 
  function jump(key){
-  /* 다른 문서에 있는 섹션이면 실제 페이지로 이동 */
-  try{
-   if(key==='home' && (window.__DEFAULT_PAGE || !document.getElementById('pg-home'))){ location.href='/'; return; }
+ /* 다른 문서에 있는 섹션이면 실제 페이지로 이동 */
+ try{
+ if(key==='home' && (window.__DEFAULT_PAGE || !document.getElementById('pg-home'))){ location.href='/'; return; }
    if(key==='courses' && !document.getElementById('pg-courses')){ location.href='/courses/'; return; }
    if(key==='gallery' && !document.getElementById('pg-gallery')){ location.href='/'; return; }
   }catch(e){}

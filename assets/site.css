@@ -2297,7 +2297,6 @@ body {
 .region-tabs::-webkit-scrollbar{display:none}
 
 /* ---- site.css (generated) ---- */
-body{font-family:sans-serif;padding:40px;text-align:center}.ko{display:block}
 /* ---- site.css (generated) ---- */
 
 .hero-slide{background:#000!important}
@@ -2467,3 +2466,47 @@ body *{animation-duration:.001s!important;animation-delay:0s!important;animation
 .marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(212,175,55,.28)}
 /* 지도 컨트롤이 헤더에 가리지 않도록 */
 .leaflet-bottom.leaflet-right .leaflet-control-zoom{margin-bottom:14px;margin-right:10px}
+
+/* ── 타이포그래피: 한글은 어절 단위로 끊고, 마지막 줄 고아 단어 방지 ── */
+html[data-lang="ko"] body{word-break:keep-all;overflow-wrap:break-word;hyphens:none}
+html[data-lang="en"] body{overflow-wrap:break-word;hyphens:auto}
+
+/* 제목류: 줄 길이 균형 */
+html[data-lang="ko"] h1,html[data-lang="ko"] h2,html[data-lang="ko"] h3,html[data-lang="ko"] h4,
+html[data-lang="ko"] .faq-q,html[data-lang="ko"] .c-info-val,
+html[data-lang="ko"] .crs-hero h2,html[data-lang="ko"] .course-title,
+html[data-lang="ko"] .promise b,html[data-lang="ko"] .sec-chip{text-wrap:balance}
+
+/* 본문: 마지막 줄에 한두 글자만 남지 않도록 */
+html[data-lang="ko"] p,html[data-lang="ko"] li,html[data-lang="ko"] .why,
+html[data-lang="ko"] .tip,html[data-lang="ko"] .sig,html[data-lang="ko"] .faq-a,
+html[data-lang="ko"] .crs-hero-sub{text-wrap:pretty}
+
+/* 설계자명 등 짧은 고유명사는 한 줄 유지 */
+.ci-val,.ci-val span{white-space:nowrap;overflow-wrap:normal}
+@media(max-width:520px){.ci-val{font-size:12.5px;letter-spacing:-.01em}}
+/* CTA 박스 제목은 균형 줄바꿈 */
+#pg-contact h3, .contact-faq h2{text-wrap:balance}
+
+/* 모바일에서 CTA 제목이 한 줄에 들어가도록 (고아 글자 방지) */
+@media(max-width:430px){ #pg-contact h3{font-size:17px!important} }
+@media(max-width:380px){ #pg-contact h3{font-size:16px!important} }
+
+/* 지도 출처 표기: 브랜드 톤으로 정리 */
+.leaflet-control-attribution{background:rgba(255,255,255,.82)!important;color:#5c5e62!important;
+ font-size:10px!important;padding:2px 6px!important;border-radius:6px 0 0 0;backdrop-filter:blur(4px)}
+.leaflet-control-attribution a{color:#7a8597!important;text-decoration:none}
+.leaflet-control-attribution a:hover{color:#1a3450!important;text-decoration:underline}
+
+/* 모바일 문의/FAQ: 이중 패딩 제거 + 카테고리 칩이 잘리지 않게 */
+@media(max-width:640px){
+  #pg-contact .contact-faq{padding-left:20px!important;padding-right:20px!important}
+  #pg-contact .faq-head-row{padding-left:0;padding-right:0}
+  #pg-contact .faq-cats{margin-right:-20px;padding-right:20px;scroll-padding-right:20px}
+  #pg-contact .faq-q{font-size:14.5px;line-height:1.45}
+}
+
+@media(max-width:640px){
+  #pg-contact .faq-cats{flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:0;gap:6px}
+  #pg-contact .faq-cat{padding:7px 12px;font-size:12.5px}
+}
