@@ -2518,3 +2518,10 @@ html[data-lang="ko"] .crs-hero-sub{text-wrap:pretty}
   .nav-mid{gap:1px;padding:0 3px 0 2px}
   #mainNav .sec-chip{padding:5px 4px;font-size:10.5px;letter-spacing:-.015em;min-height:32px}
 }
+
+/* 스크롤 가능한 탭 줄: 끝이 잘린 게 아니라 스크롤됨을 시각적으로 안내 */
+#pg-courses .filter-bar .country-tabs,
+#pg-courses .filter-bar .region-tabs{
+  mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%);
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%);
+}
