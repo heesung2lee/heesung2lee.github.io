@@ -11,6 +11,9 @@
 <!-- Tailwind CDN 제거 — 사이트는 Tailwind 유틸리티 클래스를 전혀 사용하지 않음(전부 인라인 style+커스텀 CSS).
      CDN이 첫 화면을 막는 1MB+ 렌더차단 스크립트였으므로 제거해 FCP/LCP 개선 -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+
 <script src="https://www.youtube.com/iframe_api" async></script>
 <title>골프코스 가이드 — 레조네이트투어</title>
  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="theme-color" content="#16213e">
@@ -33,7 +36,7 @@
  <link rel="dns-prefetch" href="//fonts.googleapis.com">
  <link rel="dns-prefetch" href="//fonts.gstatic.com">
  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=88e81436">
+<link rel="stylesheet" href="/assets/site.css?v=114c42b1">
  <noscript></noscript>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TravelAgency","name":"레조네이트투어 (Resonate Tour)","url":"https://resonatetour.com/","logo":"https://resonatetour.com/images/logo-card.png","image":"https://resonatetour.com/golfpic2.webp","telephone":"+82-507-1457-9633","email":"resonatetourclub@gmail.com","address":{"@type":"PostalAddress","addressLocality":"해운대구","addressRegion":"부산광역시","addressCountry":"KR"},"areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"Canada"},{"@type":"Country","name":"South Korea"}],"knowsLanguage":["ko","en"],"priceRange":"₩₩₩","description":"한국 출발 북미·한국 프리미엄 골프 투어. 코스 선정부터 일정, 숙소, 차량까지 1:1 컨시어지로 설계합니다."}</script>
@@ -161,7 +164,7 @@
  <div class="hero-cnt">
  <div class="hero-eye"><span class="ko">레조네이트투어 · Korea → North America · 2026</span><span class="en">Resonate Tour · Korea → North America · 2026</span></div>
  <h1 class="hero-h1"><span class="ko"><span class="fly fly-l" style="display:block">캘리포니아 골프</span><span class="fly fly-r" style="display:block">& 문화 투어</span></span><span class="en"><span class="fly fly-l" style="display:block">California Golf</span><span class="fly fly-r" style="display:block">& Culture Tour</span></span></h1>
- <p class="hero-p"><span class="ko">처음 가는 분도, 다시 가는 분도 — 각자의 속도로</span><span class="en">First time or returning — travel at your own pace</span></p> <div class="hero-btns"> <button class="btn-w" onclick="nav('pricing');setTimeout(finderOpen,400)"><span class="ko">취향 테스트로 맞춤 일정 받기</span><span class="en">Get a custom itinerary</span></button> <a class="kakao-pill" href="https://pf.kakao.com/_xkpxjmX" target="_blank" rel="noopener" aria-label="카카오톡 채널 상담"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="#3C1E1E" d="M10 2.2c-4.3 0-7.8 2.8-7.8 6.3 0 2.2 1.5 4.2 3.8 5.4l-.9 3.2c-.1.3.2.5.5.3l3.7-2.5c.2 0 .5.1.7.1 4.3 0 7.8-2.8 7.8-6.3S14.3 2.2 10 2.2z"/></svg><span class="ko">카톡 문의</span><span class="en">KakaoTalk</span></a> </div>
+ <p class="hero-p"><span class="ko">처음 가는 분도, 다시 가는 분도 — 각자의 속도로</span><span class="en">First time or returning — travel at your own pace</span></p> <div class="hero-btns"> <button class="btn-w" onclick="finderOpen()"><span class="ko">취향 테스트로 맞춤 일정 받기</span><span class="en">Get a custom itinerary</span></button> <a class="kakao-pill" href="https://pf.kakao.com/_xkpxjmX" target="_blank" rel="noopener" aria-label="카카오톡 채널 상담"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path fill="#3C1E1E" d="M10 2.2c-4.3 0-7.8 2.8-7.8 6.3 0 2.2 1.5 4.2 3.8 5.4l-.9 3.2c-.1.3.2.5.5.3l3.7-2.5c.2 0 .5.1.7.1 4.3 0 7.8-2.8 7.8-6.3S14.3 2.2 10 2.2z"/></svg><span class="ko">카톡 문의</span><span class="en">KakaoTalk</span></a> </div>
  </div>
  </div>
  
@@ -398,10 +401,10 @@
  
  <script src="/state.js?v=20261103a"></script>
  <script src="/cards.js?v=20261103a"></script>
-<script src="/maps.js?v=20261103a"></script>
+<script src="/maps.js?v=9ec28726"></script>
 <script src="/quiz.js?v=20261103a"></script>
 <script src="/assets/inline-03.js?v=5ec5811c"></script>
- <script src="/assets/inline-04.js?v=d7efc372"></script> </div>
+ <script src="/assets/inline-04.js?v=e5f00e0e"></script> </div>
 
 
 </div>
@@ -656,7 +659,9 @@
 </footer>
  
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="/assets/inline-05.js?v=337637b8"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+<script src="/assets/inline-05.js?v=3f59c90f"></script>
  
 <div id="logo-preview">
  <img decoding="async" src="/images/logo-card.png?v=20261021" srcset="/images/logo-card-480.webp 480w" sizes="(max-width: 768px) 100vw, 50vw" width="270" height="270" alt="Resonate Tour">
@@ -681,7 +686,6 @@
 <script src="/assets/inline-13.js?v=983da338"></script>
 <script src="/assets/inline-14.js?v=8067f9df"></script>
 <script src="/assets/inline-15.js?v=b1da0b22"></script>
-<script src="/assets/inline-16.js?v=69d973ac"></script>
 <script src="/assets/inline-17.js?v=15ef906e"></script>
 </body>
 </html>

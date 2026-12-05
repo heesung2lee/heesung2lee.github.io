@@ -2293,7 +2293,7 @@ body {
 #pg-contact.as-cont{padding-top:0;min-height:0;border-top:1px solid #eef0f4}
 #pg-contact.as-cont .back-btn,#pg-contact.as-cont [onclick*="nav('gallery')"]{display:none}
 /* region-tabs-spy */
-.region-tabs{overflow-x:auto;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.region-tabs{overflow-x:auto;scroll-behavior:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .region-tabs::-webkit-scrollbar{display:none}
 
 /* ---- site.css (generated) ---- */
@@ -2456,3 +2456,14 @@ body *{animation-duration:.001s!important;animation-delay:0s!important;animation
 /* map-nojump */ .leaflet-control-zoom a{touch-action:manipulation}
 /* ---- site.css (generated) ---- */
 /* zoom-nojump */ .leaflet-control-zoom a{text-decoration:none}
+/* ── 지도 클러스터 브랜드 스타일 ── */
+.marker-cluster{background-clip:padding-box;border-radius:50%}
+.marker-cluster div{width:34px;height:34px;margin-left:3px;margin-top:3px;border-radius:50%;
+ display:flex;align-items:center;justify-content:center;
+ font:700 13px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+ background:#1a3450;color:#f2d05a;border:2px solid #d4af37;
+ box-shadow:0 3px 10px rgba(0,0,0,.28)}
+.marker-cluster span{line-height:1}
+.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(212,175,55,.28)}
+/* 지도 컨트롤이 헤더에 가리지 않도록 */
+.leaflet-bottom.leaflet-right .leaflet-control-zoom{margin-bottom:14px;margin-right:10px}

@@ -369,15 +369,44 @@ function initScheduleSearch() {
  
 /* PC Dropdown */
 var _dropTimer = null;
+
+/* 같은 좌표(예: Torrey Pines 남/북, PGA West 3개)는 화면에서 겹치므로
+   작은 링 오프셋을 주어 번호가 모두 보이게 한다. */
+function crsSpreadLatLngs(courses){
+ var groups={};
+ courses.forEach(function(c){
+  var k=c.lat.toFixed(4)+','+c.lng.toFixed(4);
+  (groups[k]=groups[k]||[]).push(c);
+ });
+ Object.keys(groups).forEach(function(k){
+  var g=groups[k];
+  if(g.length<2) return;
+  var radius=0.012; /* 약 1.3km — 확대 시에도 구분됨 */
+  g.forEach(function(c,i){
+   var ang=(Math.PI*2*i)/g.length - Math.PI/2;
+   c._lat=c.lat + radius*Math.sin(ang);
+   c._lng=c.lng + radius*Math.cos(ang);
+  });
+ });
+ courses.forEach(function(c){ if(c._lat==null){ c._lat=c.lat; c._lng=c.lng; } });
+ return courses;
+}
 function crsCreateMap(containerId, courses) {
-var map = L.map(containerId, {zoomControl:true, scrollWheelZoom:false, touchZoom:true, doubleClickZoom:true, dragging:true, attributionControl:true});
+var map = L.map(containerId, {zoomControl:false, scrollWheelZoom:false, touchZoom:true, doubleClickZoom:true, dragging:true, attributionControl:true});
 if(containerId==='homeCrsMap') window.__homeMap = map;
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom:19}).addTo(map);
+L.control.zoom({position:'bottomright'}).addTo(map);
+var cluster = (typeof L.markerClusterGroup === 'function')
+ ? L.markerClusterGroup({maxClusterRadius:38, disableClusteringAtZoom:11, showCoverageOnHover:false, spiderfyOnMaxZoom:true})
+ : null;
 courses.forEach(function(c) {
 var icon = L.divIcon({className:'course-marker-icon', html:'<div class="course-marker">'+c.num+'</div>', iconSize:[28,28], iconAnchor:[14,14], popupAnchor:[0,-16]});
-attachMarkerTap(L.marker([c.lat, c.lng], {icon:icon}).addTo(map))
+var mk = attachMarkerTap(L.marker([c._lat!=null?c._lat:c.lat, c._lng!=null?c._lng:c.lng], {icon:icon}));
+if(cluster) mk.addTo(cluster); else mk.addTo(map);
+mk
 .bindPopup('<b>'+c.name+'</b><br>'+c.loc+'<br><a href="javascript:void(0)" onclick="crsScrollToCourse(\''+c.country+'\','+c.num+')" style="color:#d4af37;font-size:11px;text-decoration:underline">'+((curLang==='ko')?'코스 상세 보기 →':'View course →')+'</a>');
 });
+if(cluster) map.addLayer(cluster);
 var bounds = L.latLngBounds(courses.map(function(c){ return [c.lat, c.lng]; }));
 map.fitBounds(bounds, {padding:[40,40]});
 // PC: Ctrl + 마우스휠 줌 (일반 휠은 페이지 스크롤 유지)
@@ -420,8 +449,9 @@ if (r.top < window.innerHeight && r.bottom > 0) card.classList.add('revealed');
 }
 function crsInitKrMap() {
 if (!document.getElementById('crsMapKr') || typeof L === 'undefined' || crsMapKr) return;
-var map = L.map('crsMapKr', {zoomControl:true, scrollWheelZoom:false, touchZoom:true, attributionControl:true});
+var map = L.map('crsMapKr', {zoomControl:false, scrollWheelZoom:false, touchZoom:true, attributionControl:true});
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom:18}).addTo(map);
+L.control.zoom({position:'bottomright'}).addTo(map);
 var KR_MARKERS = [
 {num:1,name:'La Vie Belle CC',loc:'Chuncheon, Gangwon-do',lat:37.92,lng:127.67},
 {num:2,name:'Bear Creek GC',loc:'Chuncheon, Gangwon-do',lat:37.82,lng:127.72},
@@ -440,8 +470,12 @@ var bounds = [];
 KR_MARKERS.forEach(function(c) {
 bounds.push([c.lat, c.lng]);
 var icon = L.divIcon({className:'course-marker-icon', html:'<div class="course-marker">'+c.num+'</div>', iconSize:[28,28], iconAnchor:[14,14], popupAnchor:[0,-16]});
-attachMarkerTap(L.marker([c.lat, c.lng], {icon:icon}).addTo(map)).bindPopup('<b>'+c.name+'</b><br>'+c.loc+'<br><a href="javascript:void(0)" onclick="crsScrollToCourse(\'kr\','+c.num+')" style="color:#d4af37;font-size:11px;text-decoration:underline">'+((curLang==='ko')?'코스 상세 보기 →':'View course →')+'</a>');
+var KRC = (typeof L.markerClusterGroup === 'function') ? (window.__krCluster || (window.__krCluster = L.markerClusterGroup({maxClusterRadius:38, disableClusteringAtZoom:11, showCoverageOnHover:false}))) : null;
+var kmk = attachMarkerTap(L.marker([c._lat!=null?c._lat:c.lat, c._lng!=null?c._lng:c.lng], {icon:icon}));
+if (KRC) kmk.addTo(KRC); else kmk.addTo(map);
+kmk.bindPopup('<b>'+c.name+'</b><br>'+c.loc+'<br><a href="javascript:void(0)" onclick="crsScrollToCourse(\'kr\','+c.num+')" style="color:#d4af37;font-size:11px;text-decoration:underline">'+((curLang==='ko')?'코스 상세 보기 →':'View course →')+'</a>');
 });
+if(window.__krCluster) map.addLayer(window.__krCluster);
 map.fitBounds(L.latLngBounds(bounds), {padding:[30,30]});
 crsMapKr = map; crsKrBounds = L.latLngBounds(bounds);
 (function(){
@@ -455,6 +489,20 @@ else map.setZoom(Math.max(z - 1, map.getMinZoom()));
 }, {passive:false});
 })();
 }
+
+/* 활성 지역 탭이 탭바 밖이면 보이도록 스크롤 (모바일) */
+function crsRevealRegionTab(){
+ var bar=document.getElementById('regionTabs'); if(!bar) return;
+ var a=bar.querySelector('.region-tab.act'); if(!a) return;
+ if(a.style.display==='none') return;
+ var br=bar.getBoundingClientRect(), ar=a.getBoundingClientRect();
+ if(ar.left >= br.left+8 && ar.right <= br.right-8) return;
+ var target=(ar.left-br.left)+bar.scrollLeft-24;
+ var max=bar.scrollWidth-bar.clientWidth;
+ if(target>max) target=max;
+ if(target<0) target=0;
+ bar.scrollTo({left:target, behavior:'auto'});
+}
 var crsRegionCur = 'usa1';
 var crsCur = 'usa';
 /* true while programmatic smooth-scroll runs — spy must not hijack act tab */
@@ -466,6 +514,7 @@ if (c && c !== crsCur) crsSwitch(c, true);
 crsRegionCur = r;
 document.querySelectorAll('#pg-courses .region-tab').forEach(function(x) { x.classList.toggle('act', x.dataset.region === r); });
 if (!skipScroll) { var hdr = document.querySelector('#pg-courses .region-header[data-region="'+r+'"]:not(.hidden)'); if (hdr) { var y = hdr.getBoundingClientRect().top + window.scrollY - 178; crsProgScroll = true; window.scrollTo({top: Math.max(0, y), behavior: 'smooth'}); setTimeout(function() { crsProgScroll = false; }, 900); } }
+crsRevealRegionTab();
 }
 var crsSpyTimer = null;
 function crsSpyTick() {
@@ -483,6 +532,8 @@ if (c && c !== crsCur) crsSwitch(c, true);
 if (r && r !== crsRegionCur) {
 crsRegionCur = r;
 document.querySelectorAll('#pg-courses .region-tab').forEach(function(t) { t.classList.toggle('act', t.dataset.region === r); });
+setTimeout(crsRevealRegionTab, 0);
+setTimeout(crsRevealRegionTab, 140);
 }
 }
 }
