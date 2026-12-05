@@ -30,6 +30,36 @@ def add_hreflang(html: str, ko_url: str, en_url: str) -> str:
     return html.replace("</head>", tags + "</head>", 1)
 
 
+def absolutize_assets(html: str) -> str:
+    """상대 경로 자산을 절대 경로로 (하위 폴더에서 404 방지)."""
+    import re as _re
+
+    def fix(m):
+        attr, val = m.group(1), m.group(2)
+        if not val or val.startswith(("http", "//", "/", "data:", "#", "?", "javascript:", "about:", "blob:", "mailto:", "tel:")):
+            return m.group(0)
+        return f'{attr}="/{val}"'
+
+    html = _re.sub(r'(src|href)="([^"]+)"', fix, html)
+
+    def fix_srcset(m):
+        attr, val = m.group(1), m.group(2)
+        parts = []
+        for item in val.split(","):
+            item = item.strip()
+            if not item:
+                continue
+            bits = item.split()
+            url = bits[0]
+            if not url.startswith(("http", "//", "/", "data:")):
+                url = "/" + url
+            parts.append(" ".join([url] + bits[1:]))
+        return f'{attr}="' + ", ".join(parts) + '"'
+
+    html = _re.sub(r'(srcset|data-srcset)="([^"]+)"', fix_srcset, html)
+    return html
+
+
 def rewrite_links(html: str) -> str:
     """영어 페이지 내부 링크를 /en/ 경로로."""
     html = html.replace('href="/?go=', 'href="/en/?go=')
@@ -61,8 +91,11 @@ def main():
         out = re.sub(r"<title>[^<]*</title>",
                      "<title>Resonate Tour — Premium Golf Tours in California & Korea</title>",
                      out, count=1)
-        out = rewrite_links(out)
+        out = rewrite_links(absolutize_assets(out))
         out = add_hreflang(out, ko_url, en_url)
+        # CSS/JS 내부 상대 경로 자산을 루트 기준으로 해석
+        if "<base " not in out:
+            out = re.sub(r"(<head[^>]*>)", r'\1\n<base href="/">', out, count=1)
 
         dest_dir = os.path.join(ROOT, "en", slug)
         try:
