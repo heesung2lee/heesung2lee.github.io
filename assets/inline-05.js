@@ -215,7 +215,7 @@ function nav(page, dayIdx) {
   return;
  }
  el.classList.add('act');
- if(page==='gallery'){ var _c=document.getElementById('pg-contact'), _g=document.getElementById('pg-gallery'); if(_c&&_g){ _g.parentNode.insertBefore(_c,_g.nextSibling); _c.classList.add('act','as-cont'); } }
+
  curPage = page;
  try{ if(window.__secNavSync) window.__secNavSync(page); if(window.__secNavVis) window.__secNavVis(); }catch(e){}
  document.querySelectorAll('.nav-tab').forEach(function(t){
