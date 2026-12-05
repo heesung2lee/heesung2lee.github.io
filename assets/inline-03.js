@@ -108,7 +108,7 @@ function F_renderAll(){
  var L=curLang==='ko';
  /* result cards (playing-card grid + expandable details) */
  var sec=document.createElement('div');
- sec.innerHTML='<div class="secttl" style="margin-top:4px">'+(L?'\uD83D\uDCCB 결과 카드 — 눌러서 펼치기':'\uD83D\uDCCB Results — tap to expand')+'</div><p class="secsub">'+(L?'각 카드를 누르면 추천 목록이 펼쳐집니다.':'Tap each card for its F_picks.')+'</p>';
+ sec.innerHTML='<div class="secttl" style="margin-top:4px">'+(L?'\uD83D\uDCCB 결과 카드':'\uD83D\uDCCB Results')+'</div><p class="secsub">'+(L?'카드를 누르면 추천 목록이 펼쳐지거나 접힙니다.':'Tap a card to expand or collapse its recommendations.')+'</p>';
  host.appendChild(sec);
  var grid=document.createElement('div');grid.className='rescards';host.appendChild(grid);
  var ncards=0;

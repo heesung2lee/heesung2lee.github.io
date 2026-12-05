@@ -30,7 +30,13 @@ function F_renderQ(){
  var host=F_el('qhost');host.textContent='';
  var bank=F_QBANK[F_flow[F_fi]];
  var bar=F_el('prog');bar.textContent='';
- bank.forEach(function(_,i){var b=document.createElement('i');if(i<F_qi)b.className='done';bar.appendChild(b);});
+ bank.forEach(function(_,i){var b=document.createElement('i');if(i<F_qi)b.className='done';else if(i===F_qi)b.className='cur';bar.appendChild(b);});
+ // 전체 진행 중 몇 번째인지 (모드 여러 개 선택 시 합산)
+ var totalQ=0, doneQ=0;
+ F_flow.forEach(function(m,mi){var bn=F_QBANK[m]||[];totalQ+=bn.length;if(mi<F_fi)doneQ+=bn.length;else if(mi===F_fi)doneQ+=F_qi;});
+ var cnt=document.createElement('span');cnt.className='progcount';
+ cnt.textContent=(doneQ+1)+' / '+totalQ;
+ bar.appendChild(cnt);
  var q=F_curQ();
  var h=document.createElement('h2');h.style.cssText='font-size:17px;margin:6px 0 14px';
  F_koEn(q.t[0], q.t[1]).forEach(function(s){ h.appendChild(s); });host.appendChild(h);
@@ -83,7 +89,8 @@ function F_renderQ(){
   host.appendChild(f);}
  var nav=document.createElement('div');nav.className='qnav';
  var bk=document.createElement('button');bk.className='backbtn';bk.textContent=curLang==='ko'?'← 돌아가기':'← Back';bk.disabled=!(F_qi>0||F_fi>0);bk.style.opacity=(F_qi>0||F_fi>0)?'1':'.4';bk.onclick=F_qback;nav.appendChild(bk);
- var nx=document.createElement('button');nx.className='nextbtn';nx.id='qnext';nx.textContent=curLang==='ko'?'제출 →':'Submit →';nx.disabled=!qsel;nx.onclick=function(){if(qsel)F_qpick(qsel);};nav.appendChild(nx);
+ var _lastQ=(F_qi===bank.length-1&&F_fi===F_flow.length-1);
+ var nx=document.createElement('button');nx.className='nextbtn';nx.id='qnext';nx.textContent=curLang==='ko'?(_lastQ?'결과 보기 →':'다음 →'):(_lastQ?'See results →':'Next →');nx.disabled=!qsel;nx.onclick=function(){if(qsel)F_qpick(qsel);};nav.appendChild(nx);
  host.appendChild(nav);
 }
 function F_freeExample(){

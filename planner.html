@@ -291,7 +291,7 @@ function mkChk(label, checked, onChange, sub){
 }
 function renderControls(){
   const z=$('#zones'); z.replaceChildren();
-  Object.entries(ZONES).forEach(([k,v])=>z.appendChild(mkChk(`${v[lang]} (${v.short})`, state.zones.has(k), on=>{on?state.zones.add(k):state.zones.delete(k);})));
+  Object.entries(ZONES).forEach(([k,v])=>z.appendChild(mkChk(v[lang], state.zones.has(k), on=>{on?state.zones.add(k):state.zones.delete(k);})));
   const c=$('#cats'); c.replaceChildren();
   CATS.forEach(cat=>c.appendChild(mkChk(t(cat.key), state.cats.has(cat.id), on=>{on?state.cats.add(cat.id):state.cats.delete(cat.id);})));
   const s=$('#seasons'); s.replaceChildren();
