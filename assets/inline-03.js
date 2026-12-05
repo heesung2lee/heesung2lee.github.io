@@ -113,41 +113,41 @@ function F_renderAll(){
  var grid=document.createElement('div');grid.className='rescards';host.appendChild(grid);
  var ncards=0;
  if(F_flow.indexOf('golf')>=0){
-  ncards++;
-  var gt=F_golfTitle();
-  var gd=L?(F_gVal('golf',0)+' · '+F_gVal('golf',1)+' · '+F_gVal('golf',2)):F_golfSummaryEn();
-  grid.appendChild(F_pcard('g','\uD83C\uDFCC\uFE0F',gt,gd,L?'일정 + 코스 TOP5 보기 \u25BE':'Itinerary + Top 5 \u25BE'));
-  var dg=document.createElement('div');dg.className='pdetail';dg.id='pd-g';
-  dg.innerHTML='<div class="dt">'+(L?'⛳ 추천 일정':'⛳ Itinerary')+'</div>';
-  var gp=document.createElement('p');gp.style.cssText='font-size:13.5px;color:var(--mut);margin:0 0 6px;line-height:1.6';gp.textContent=gd;dg.appendChild(gp);
-  var dh=document.createElement('div');dh.className='dt';dh.textContent=L?'성향 맞춤 코스 TOP5':'Top 5 courses';dg.appendChild(dh);
-  var gg=document.createElement('div');gg.className='top5';
-  F_golfTop5().forEach(function(it){gg.appendChild(F_cardEl(it,true));});
-  dg.appendChild(gg);host.appendChild(dg);
+ ncards++;
+ var gt=F_golfTitle();
+ var gd=L?(F_gVal('golf',0)+' · '+F_gVal('golf',1)+' · '+F_gVal('golf',2)):F_golfSummaryEn();
+ grid.appendChild(F_pcard('g','\uD83C\uDFCC\uFE0F',gt,gd,L?'일정 + 코스 TOP5 보기 \u25BE':'Itinerary + Top 5 \u25BE'));
+ var dg=document.createElement('div');dg.className='pdetail';dg.id='pd-g';
+ dg.innerHTML='<div class="dt">'+(L?'⛳ 추천 일정':'⛳ Itinerary')+'</div>';
+ var gp=document.createElement('p');gp.style.cssText='font-size:13.5px;color:var(--mut);margin:0 0 6px;line-height:1.6';gp.textContent=gd;dg.appendChild(gp);
+ var dh=document.createElement('div');dh.className='dt';dh.textContent=L?'성향 맞춤 코스 TOP5':'Top 5 courses';dg.appendChild(dh);
+ var gg=document.createElement('div');gg.className='top5';
+ F_golfTop5().forEach(function(it){gg.appendChild(F_cardEl(it,true));});
+ dg.appendChild(gg);host.appendChild(dg);
  }
  if(F_flow.indexOf('travel')>=0){
-  ncards++;
-  var tr=F_travelTop5();
-  var pp=F_PERSONA[tr.code[0]+'-'+tr.code[1]+'-'+tr.code[2]+'-R']||F_PERSONA['I-S-P-R'];
-  var tcode=tr.code[0]+'-'+tr.code[1]+'-'+tr.code[2]+'-R';
-  var pTitle=L?pp[0]:(F_PERSONA_EN[tcode]||'🧭 Travel Persona');
-  var pEm=(pTitle.match(/^[\u2600-\u27BF\uD800-\uDBFF\uDC00-\uDFFF\uFE0F]+/)||['🧭'])[0];
-  grid.appendChild(F_pcard('t',pEm,pTitle,L?pp[1]:pp[2],L?'액티비티 TOP5 보기 \u25BE':'Top 5 activities \u25BE'));
-  var dt=document.createElement('div');dt.className='pdetail';dt.id='pd-t';
-  dt.innerHTML='<div class="dt">'+(L?'✨ 성향 맞춤 액티비티 TOP5':'✨ Top 5 activities')+'</div>';
-  var gg2=document.createElement('div');gg2.className='top5';
-  tr.items.forEach(function(it){gg2.appendChild(F_cardEl(it,true));});
-  dt.appendChild(gg2);host.appendChild(dt);
+ ncards++;
+ var tr=F_travelTop5();
+ var pp=F_PERSONA[tr.code[0]+'-'+tr.code[1]+'-'+tr.code[2]+'-R']||F_PERSONA['I-S-P-R'];
+ var tcode=tr.code[0]+'-'+tr.code[1]+'-'+tr.code[2]+'-R';
+ var pTitle=L?pp[0]:(F_PERSONA_EN[tcode]||'🧭 Travel Persona');
+ var pEm=(pTitle.match(/^[\u2600-\u27BF\uD800-\uDBFF\uDC00-\uDFFF\uFE0F]+/)||['🧭'])[0];
+ grid.appendChild(F_pcard('t',pEm,pTitle,L?pp[1]:pp[2],L?'액티비티 TOP5 보기 \u25BE':'Top 5 activities \u25BE'));
+ var dt=document.createElement('div');dt.className='pdetail';dt.id='pd-t';
+ dt.innerHTML='<div class="dt">'+(L?'✨ 성향 맞춤 액티비티 TOP5':'✨ Top 5 activities')+'</div>';
+ var gg2=document.createElement('div');gg2.className='top5';
+ tr.items.forEach(function(it){gg2.appendChild(F_cardEl(it,true));});
+ dt.appendChild(gg2);host.appendChild(dt);
  }
  if(F_flow.indexOf('food')>=0){
-  ncards++;
-  var fitems=F_foodTop5();
-  grid.appendChild(F_pcard('f','\uD83C\uDF77',L?'당신의 입맛 결과':'Your food profile',L?F_foodProfileKo():F_foodProfileEn(),L?'맛집 TOP5 보기 \u25BE':'Top 5 spots \u25BE'));
-  var df=document.createElement('div');df.className='pdetail';df.id='pd-f';
-  df.innerHTML='<div class="dt">'+(L?'\uD83C\uDF7D️ 입맛 맞춤 맛집 TOP5':'\uD83C\uDF7D️ Top 5 food spots')+'</div>';
-  var gg3=document.createElement('div');gg3.className='top5';
-  fitems.forEach(function(it){var c=F_cardEl(it,true);c.style.borderWidth='2px';gg3.appendChild(c);});
-  df.appendChild(gg3);host.appendChild(df);
+ ncards++;
+ var fitems=F_foodTop5();
+ grid.appendChild(F_pcard('f','\uD83C\uDF77',L?'당신의 입맛 결과':'Your food profile',L?F_foodProfileKo():F_foodProfileEn(),L?'맛집 TOP5 보기 \u25BE':'Top 5 spots \u25BE'));
+ var df=document.createElement('div');df.className='pdetail';df.id='pd-f';
+ df.innerHTML='<div class="dt">'+(L?'\uD83C\uDF7D️ 입맛 맞춤 맛집 TOP5':'\uD83C\uDF7D️ Top 5 food spots')+'</div>';
+ var gg3=document.createElement('div');gg3.className='top5';
+ fitems.forEach(function(it){var c=F_cardEl(it,true);c.style.borderWidth='2px';gg3.appendChild(c);});
+ df.appendChild(gg3);host.appendChild(df);
  }
  if(ncards===1)grid.style.gridTemplateColumns='1fr';
  var first=grid.querySelector('.F_pcard');
@@ -200,10 +200,10 @@ function showToast(msg){
  var id='toastBox';
  var box=document.getElementById(id);
  if(!box){
-  box=document.createElement('div');
-  box.id=id;
-  box.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);max-width:86vw;padding:13px 18px;border-radius:10px;background:#16213e;color:#fff;font-size:13.5px;line-height:1.5;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.28);z-index:99999;opacity:0;transition:opacity .18s ease;text-align:center;pointer-events:none';
-  document.body.appendChild(box);
+ box=document.createElement('div');
+ box.id=id;
+ box.style.cssText='position:fixed;left:50%;bottom:28px;transform:translateX(-50%);max-width:86vw;padding:13px 18px;border-radius:10px;background:#16213e;color:#fff;font-size:13.5px;line-height:1.5;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.28);z-index:99999;opacity:0;transition:opacity .18s ease;text-align:center;pointer-events:none';
+ document.body.appendChild(box);
  }
  box.textContent=msg;
  box.style.opacity='1';
@@ -211,11 +211,11 @@ function showToast(msg){
  box._t=setTimeout(function(){box.style.opacity='0';},2600);
 }
 /* 근본 수정: #finderModal 이 #pg-pricing(.page) 안에 있어 비활성 탭에서는
-   모달 자체가 display:none 조상에 갇혀 렌더되지 않는다. body 로 옮겨 항상 뜨게 한다. */
+ 모달 자체가 display:none 조상에 갇혀 렌더되지 않는다. body 로 옮겨 항상 뜨게 한다. */
 function F_detachModal(){
  try{
-  var m=document.getElementById('finderModal');
-  if(m&&m.parentElement!==document.body){document.body.appendChild(m);}
+ var m=document.getElementById('finderModal');
+ if(m&&m.parentElement!==document.body){document.body.appendChild(m);}
  }catch(e){}
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',F_detachModal);}else{F_detachModal();}
@@ -224,9 +224,9 @@ function F_scrollInView(el){
  var box=document.getElementById('finderModal');
  if(!box||!el)return;
  try{
-  var top=el.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop-28;
-  if(top<0)top=0;
-  if(box.scrollTo){box.scrollTo({top:top,behavior:'smooth'});}else{box.scrollTop=top;}
+ var top=el.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop-28;
+ if(top<0)top=0;
+ if(box.scrollTo){box.scrollTo({top:top,behavior:'smooth'});}else{box.scrollTop=top;}
  }catch(e){try{box.scrollTop=el.offsetTop-28;}catch(_e){}}
 }
 /* ---------- 로컬 PDF 생성 (서버/터널 무관, 여러 장 지원) ---------- */
@@ -350,7 +350,7 @@ function F_buildPdf(canvases,jpegs){
 /* 설문 문항-답 목록 (PDF/메일에 사용) */
 function F_cleanAns(t){
  return String(t||'')
-  .replace(/\s*\((?:아래에?|아래|write below|enter below)[^)]*\)/gi,'')
+ .replace(/\s*\((?:아래에?|아래|write below|enter below)[^)]*\)/gi,'')
   .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{1F1E6}-\u{1F1FF}]/gu,'')
   .replace(/\s{2,}/g,' ')
   .trim();
@@ -372,15 +372,15 @@ function F_quoteQA(){
      ans+=(L?' · 성향: ':' · style: ')+_pv.join(', ');
     }
     if(a.free){ans+=(L?' · 메모: ':' · note: ')+F_cleanAns(a.free);}
-    out.push([F_cleanAns(L?q.t[0]:q.t[1]), ans]);
-   });
-  });
+ out.push([F_cleanAns(L?q.t[0]:q.t[1]), ans]);
+ });
+ });
  }catch(e){}
  return out;
 }
 var F_lastRef=null, F_lastFp=null, F_lastTok=null;
 /* 번호는 서버가 원자적으로 발급한다(여러 기기 동시 제출에도 중복 없음).
-   서버 미응답·오프라인이면 로컬 4자리로 폴백해 PDF 발급은 계속된다. */
+ 서버 미응답·오프라인이면 로컬 4자리로 폴백해 PDF 발급은 계속된다. */
 function F_reserveRef(payload,cb){
  var fp=F_fp(payload);
  if(F_lastFp===fp&&F_lastRef){cb(F_lastRef,F_lastTok);return;}
@@ -405,8 +405,8 @@ function F_fp(p){
  try{return JSON.stringify([p.raw,p.details,p.message,(p.lines||[]).join('|'),(p.qa||[]).map(function(q){return q.join('=');}).join('|')]);}catch(e){return '';}
 }
 /* 접수번호: 4자리 숫자.
-   기기별로 localStorage 카운터를 1씩 증가시켜 재사용(중복)을 막는다.
-   첫 값은 1000~8999 난수 시드라 기기 간 시작점이 겹치지 않는다. */
+ 기기별로 localStorage 카운터를 1씩 증가시켜 재사용(중복)을 막는다.
+ 첫 값은 1000~8999 난수 시드라 기기 간 시작점이 겹치지 않는다. */
 function F_makeRef(){
  var KEY='rt_qseq';
  var n=0;
@@ -457,7 +457,7 @@ function F_quoteResult(payload,blob,pdfName,serverId){
  /* 파일 공유는 지원되는 기기에서만 노출 (데스크톱에서 가짜 공유 금지) */
  var canFileShare=false, shareFile=null;
  try{
-  shareFile=new File([blob],pdfName,{type:'application/pdf'});
+ shareFile=new File([blob],pdfName,{type:'application/pdf'});
   canFileShare=!!(navigator.canShare&&navigator.canShare({files:[shareFile]}));
  }catch(e){canFileShare=false;}
  if(canFileShare){
@@ -500,14 +500,14 @@ function F_submitQuote(){
  if(!raw){
   if(errEl)errEl.style.display='block';
   showToast(L?'이름 / 연락처를 입력해 주세요':'Please enter name / contact');
-  if(nameEl){try{nameEl.focus();}catch(e){} F_scrollInView(nameEl);}
-  return;
+ if(nameEl){try{nameEl.focus();}catch(e){} F_scrollInView(nameEl);}
+ return;
  }
  // 전화번호 또는 이메일 중 하나는 필수
  var emailRe=/[^\s@]+@[^\s@]+\.[^\s@]+/;
  var phoneRe=/(\+?\d[\d\s-]{7,}\d)/;
  if(!emailRe.test(raw) && !phoneRe.test(raw)){
-  if(errEl){errEl.textContent=L?'전화번호 또는 이메일 중 하나를 입력해 주세요':'Enter a phone number or email';errEl.style.display='block';}
+ if(errEl){errEl.textContent=L?'전화번호 또는 이메일 중 하나를 입력해 주세요':'Enter a phone number or email';errEl.style.display='block';}
   showToast(L?'전화번호 또는 이메일 중 하나를 입력해 주세요':'Enter a phone number or email');
   if(nameEl){try{nameEl.focus();}catch(e){} F_scrollInView(nameEl);}
   return;
@@ -536,10 +536,10 @@ function F_submitQuote(){
   pdfBlob=blob;
   F_quoteResult(payload,blob,pdfName,null);
   showToast(L?'접수 완료 — PDF가 생성됐어요':'Received — PDF generated');
-  /* 서버 기록은 백그라운드 (실패해도 로컬 PDF는 유지) */
-  try{
-   var isLive=/(^|\.)resonatetour\.com$/.test(location.hostname);
-   if(!isLive) throw new Error('skip-offsite');
+ /* 서버 기록은 백그라운드 (실패해도 로컬 PDF는 유지) */
+ try{
+ var isLive=/(^|\.)resonatetour\.com$/.test(location.hostname);
+ if(!isLive) throw new Error('skip-offsite');
    fetch(QUOTE_API+'/api/quote',{method:'POST',headers:{'Content-Type':'application/json','ngrok-skip-browser-warning':'1'},
     body:JSON.stringify({ref:payload.ref,refTok:payload.refTok,name:payload.name,contact:payload.contact,lines:payload.lines,details:payload.details,message:payload.message})})
    .then(function(r){return r.json();})
@@ -548,13 +548,13 @@ function F_submitQuote(){
  }).catch(function(){
    if(btn){btn.disabled=false;btn.style.opacity='1';btn.textContent=L?'견적 요청 접수 (PDF 발급)':'Submit quote request (PDF)';}
    showToast(L?'PDF 생성 실패 — 다시 시도해 주세요':'PDF failed — please retry');
-  });
+ });
  });
 }
 /* 카톡 전송: 설문 요약을 클립보드에 복사한 뒤 채널 채팅을 연다 */
 function F_kakaoSend(ev){
  try{
-  var txt='';
+ var txt='';
   try{ if(typeof F_composeMsg==='function') txt=F_composeMsg(); }catch(_e){}
   if(!txt) return;
   var done=function(){ try{ showToast(curLang==='ko'?'설문 요약이 복사됐어요 — 채팅창에 붙여넣어 주세요':'Survey copied — paste it into the chat'); }catch(_e){} };

@@ -123,16 +123,16 @@ let curDay = 0;
  // 갤러리 사진 풀 (영상 제외) — 랜덤 백그라운드용
  var POOL = [];
  try {
-   if (typeof GAL_ITEMS !== 'undefined' && GAL_ITEMS.length && typeof imgs !== 'undefined') {
-     GAL_ITEMS.forEach(function(it){ var u = imgs[it.key]; if (u) POOL.push(u); });
-   }
+ if (typeof GAL_ITEMS !== 'undefined' && GAL_ITEMS.length && typeof imgs !== 'undefined') {
+ GAL_ITEMS.forEach(function(it){ var u = imgs[it.key]; if (u) POOL.push(u); });
+ }
  } catch(e){}
  if (POOL.length < 2) { POOL = PH.slice(); }
  var lastIdx = -1;
  function rndPool() {
-   if (POOL.length <= 1) return 0;
-   var i; do { i = Math.floor(Math.random()*POOL.length); } while (i === lastIdx);
-   lastIdx = i; return i;
+ if (POOL.length <= 1) return 0;
+ var i; do { i = Math.floor(Math.random()*POOL.length); } while (i === lastIdx);
+ lastIdx = i; return i;
  }
 
  // Init layer A on top, layer B behind
@@ -192,27 +192,27 @@ let curDay = 0;
 /* 별도 페이지(/courses/ 등)에서 첫 화면 지정 */
 try{
  if (window.__DEFAULT_PAGE) {
-  var _dp = window.__DEFAULT_PAGE;
-  document.addEventListener('DOMContentLoaded', function(){
-   setTimeout(function(){ try { nav(_dp); } catch(e){} }, 30);
-  });
+ var _dp = window.__DEFAULT_PAGE;
+ document.addEventListener('DOMContentLoaded', function(){
+ setTimeout(function(){ try { nav(_dp); } catch(e){} }, 30);
+ });
  }
 }catch(e){}
 function nav(page, dayIdx) {
  if (page === 'about' && document.getElementById('home-about')) {
-  page = 'home';
-  setTimeout(function(){
-   var a = document.getElementById('home-about');
-   if (a) a.scrollIntoView({ behavior:'smooth', block:'start' });
-   if (window.__secNavSync) window.__secNavSync('about');
-  }, 90);
+ page = 'home';
+ setTimeout(function(){
+ var a = document.getElementById('home-about');
+ if (a) a.scrollIntoView({ behavior:'smooth', block:'start' });
+ if (window.__secNavSync) window.__secNavSync('about');
+ }, 90);
  }
  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('act','as-cont'); });
  var el = document.getElementById('pg-' + page);
  if (!el) {
-  /* 별도 페이지로 분리된 섹션은 실제 URL 로 이동 */
-  if (page === 'courses' || page === 'gallery') { location.href = '/' + page + '/'; }
-  return;
+ /* 별도 페이지로 분리된 섹션은 실제 URL 로 이동 */
+ if (page === 'courses' || page === 'gallery') { location.href = '/' + page + '/'; }
+ return;
  }
  el.classList.add('act');
 
@@ -230,7 +230,7 @@ function nav(page, dayIdx) {
  // Schedule sticky header
  var sh = document.querySelector('.sched-sticky-header');
  if (sh) {
-  sh.classList.toggle('visible', page === 'pricing');
+ sh.classList.toggle('visible', page === 'pricing');
  }
  // Bookmarks
  if (page === 'pricing') setTimeout(function(){ if(typeof addHearts==='function') addHearts(); }, 150);
@@ -348,9 +348,9 @@ function toggleLangCurrency(e) {
 function setLang(lang, btn) {
  /* EN_EXIT: /en/ 페이지에서 한국어를 고르면 한국어 URL로 이동 */
  try{
-  if(lang==='ko' && /^\/en(\/|$)/.test(location.pathname)){
-   location.href = location.pathname.replace(/^\/en/, '') + location.search; return;
-  }
+ if(lang==='ko' && /^\/en(\/|$)/.test(location.pathname)){
+ location.href = location.pathname.replace(/^\/en/, '') + location.search; return;
+ }
  }catch(e){}
  try{ localStorage.setItem('resonate_lang', lang); document.documentElement.lang = lang; }catch(e){}
  if (curLang !== lang) _applyLang(lang);
@@ -371,7 +371,7 @@ document.addEventListener('click', function(e) {
  var dd = document.getElementById('lcDropdown');
  var btn = document.getElementById('lcBtn');
  if (dd && btn && !btn.contains(e.target) && !dd.contains(e.target)) {
-  dd.classList.remove('show');
+ dd.classList.remove('show');
  }
 });
 // iOS/터치: 빈 영역 탭 시 click 이벤트가 안 오는 환경 대응 — touchstart로 닫기
@@ -379,7 +379,7 @@ document.addEventListener('touchstart', function(e) {
  var dd = document.getElementById('lcDropdown');
  var btn = document.getElementById('lcBtn');
  if (dd && btn && dd.classList.contains('show') && !btn.contains(e.target) && !dd.contains(e.target)) {
-  dd.classList.remove('show');
+ dd.classList.remove('show');
  }
 }, {passive:true});
 function _applyLang(lang) {
@@ -387,8 +387,8 @@ function _applyLang(lang) {
  curLang = lang;
  document.documentElement.setAttribute('data-lang', curLang);
  try{ var _pf=document.getElementById('plannerFrame');
-  if(_pf){ if(_pf.contentWindow) _pf.contentWindow.postMessage({type:'planner-lang',lang:curLang}, location.origin);
-   _pf.setAttribute('src','/planner.html?embed=1&lang='+encodeURIComponent(curLang)); } }catch(e){}
+ if(_pf){ if(_pf.contentWindow) _pf.contentWindow.postMessage({type:'planner-lang',lang:curLang}, location.origin);
+ _pf.setAttribute('src','/planner.html?embed=1&lang='+encodeURIComponent(curLang)); } }catch(e){}
  // Re-render dynamic text WITHOUT resetting the page
  if (curPage === 'schedule') {
  const scrollY = window.scrollY;
@@ -424,8 +424,8 @@ var SITE = {
 // SITE 바인딩: data-site-email 링크/표시 일괄 적용
 document.addEventListener('DOMContentLoaded', function() {
  try {
-  document.querySelectorAll('[data-site-email]').forEach(function(a){ a.setAttribute('href', 'mailto:' + SITE.email); });
-  document.querySelectorAll('[data-site-email-val]').forEach(function(el){ el.textContent = SITE.email; });
+ document.querySelectorAll('[data-site-email]').forEach(function(a){ a.setAttribute('href', 'mailto:' + SITE.email); });
+ document.querySelectorAll('[data-site-email-val]').forEach(function(el){ el.textContent = SITE.email; });
  } catch(e){}
 });
 /* ══════════════════════════════
@@ -606,67 +606,67 @@ if (_sh) _sh.classList.remove('visible');
  
  function fireClick(el) {
  if (!el) return;
- var a = el.closest ? el.closest('a[href]') : null;   // 링크 내부 요소를 눌러도 이동
+ var a = el.closest ? el.closest('a[href]') : null; // 링크 내부 요소를 눌러도 이동
  var t = a || el;
  if (typeof t.click === 'function') t.click();
  }
  
  /* ── TOUCH EVENTS ── */
-  document.addEventListener('touchstart', function(e) {
-  const t = e.touches[0];
-  const el = getElAt(t.clientX, t.clientY);
-  if (el) {
-  activate(el, t.clientX, t.clientY);
-  }
-  _tx0 = t.clientX; _ty0 = t.clientY; _moved = false;
-  }, { passive: true });
+ document.addEventListener('touchstart', function(e) {
+ const t = e.touches[0];
+ const el = getElAt(t.clientX, t.clientY);
+ if (el) {
+ activate(el, t.clientX, t.clientY);
+ }
+ _tx0 = t.clientX; _ty0 = t.clientY; _moved = false;
+ }, { passive: true });
 
-  document.addEventListener('touchmove', function(e) {
-  const t = e.touches[0];
-  if (t && (_tx0 !== undefined) && (Math.abs(t.clientX - _tx0) > 12 || Math.abs(t.clientY - _ty0) > 12)) _moved = true;
-  const el = getElAt(t.clientX, t.clientY);
-  if (el !== activeEl) {
-  // Finger dragged to a different button — switch highlight
-  deactivate();
-  if (el) activate(el, t.clientX, t.clientY);
-  }
-  }, { passive: true });
+ document.addEventListener('touchmove', function(e) {
+ const t = e.touches[0];
+ if (t && (_tx0 !== undefined) && (Math.abs(t.clientX - _tx0) > 12 || Math.abs(t.clientY - _ty0) > 12)) _moved = true;
+ const el = getElAt(t.clientX, t.clientY);
+ if (el !== activeEl) {
+ // Finger dragged to a different button — switch highlight
+ deactivate();
+ if (el) activate(el, t.clientX, t.clientY);
+ }
+ }, { passive: true });
 
-  document.addEventListener('touchend', function(e) {
-  const t = e.changedTouches[0];
-  // 링크는 getElAt 대상이 아니므로 여기서 직접 처리 (터치에서 링크가 죽는 문제)
-  var _tgt = e.target, _link = (_tgt && _tgt.closest) ? _tgt.closest('a[href]') : null;
-  if (_link && !_moved) {
-   var _href = _link.getAttribute('href');
-   e.preventDefault();
-   _moved = false;
-   deactivate();
-   setTimeout(function(){
-    if (_link.target === '_blank') window.open(_link.href, '_blank', 'noopener');
-    else if (_href) window.location.href = _href;
-   }, 60);
-   return;
-  }
-  const el = getElAt(t.clientX, t.clientY);
-  deactivate();
-  // 스와이프/드래그(이동량 > 12px)였다면 클릭을 발화하지 않음 — 버거메뉴 열린 채 오른쪽 스와이프해도 메뉴 동작이 일어나지 않도록
-  if (!_moved && el) {
-  var a = el.closest ? el.closest('a[href]') : null;
-  if (a) {
-   // 터치에서 링크가 안 열리는 환경 대비: 직접 이동
-   setTimeout(function(){
-    var href = a.getAttribute('href');
-    if (a.target === '_blank') { window.open(a.href, '_blank', 'noopener'); }
-    else if (href) { window.location.href = href; }
-   }, 60);
-  } else {
-   setTimeout(() => fireClick(el), 60);
-  }
-  }
-  // 처리한 경우에만 고스트 클릭 차단 (처리 못 한 요소는 네이티브 클릭 허용)
-  if (el || _link) e.preventDefault();
-  _moved = false;
-  }, { passive: false });
+ document.addEventListener('touchend', function(e) {
+ const t = e.changedTouches[0];
+ // 링크는 getElAt 대상이 아니므로 여기서 직접 처리 (터치에서 링크가 죽는 문제)
+ var _tgt = e.target, _link = (_tgt && _tgt.closest) ? _tgt.closest('a[href]') : null;
+ if (_link && !_moved) {
+ var _href = _link.getAttribute('href');
+ e.preventDefault();
+ _moved = false;
+ deactivate();
+ setTimeout(function(){
+ if (_link.target === '_blank') window.open(_link.href, '_blank', 'noopener');
+ else if (_href) window.location.href = _href;
+ }, 60);
+ return;
+ }
+ const el = getElAt(t.clientX, t.clientY);
+ deactivate();
+ // 스와이프/드래그(이동량 > 12px)였다면 클릭을 발화하지 않음 — 버거메뉴 열린 채 오른쪽 스와이프해도 메뉴 동작이 일어나지 않도록
+ if (!_moved && el) {
+ var a = el.closest ? el.closest('a[href]') : null;
+ if (a) {
+ // 터치에서 링크가 안 열리는 환경 대비: 직접 이동
+ setTimeout(function(){
+ var href = a.getAttribute('href');
+ if (a.target === '_blank') { window.open(a.href, '_blank', 'noopener'); }
+ else if (href) { window.location.href = href; }
+ }, 60);
+ } else {
+ setTimeout(() => fireClick(el), 60);
+ }
+ }
+ // 처리한 경우에만 고스트 클릭 차단 (처리 못 한 요소는 네이티브 클릭 허용)
+ if (el || _link) e.preventDefault();
+ _moved = false;
+ }, { passive: false });
  
  document.addEventListener('touchcancel', function() {
  deactivate();
@@ -781,8 +781,8 @@ function showDirectVideo(vidId) {
  var idx = -1;
  for (var i=0; i<HOME_VIDEOS.length; i++){ if (HOME_VIDEOS[i].id === vidId) { idx = i; break; } }
  if (idx >= 0) {
-  openLightbox((typeof GAL_ITEMS !== 'undefined' ? GAL_ITEMS.length : 0) + idx);
-  return;
+ openLightbox((typeof GAL_ITEMS !== 'undefined' ? GAL_ITEMS.length : 0) + idx);
+ return;
  }
  // fallback: 단일 영상 직접 재생
  var lb = document.getElementById('lightbox');
@@ -814,10 +814,10 @@ closeLightbox = function() {
 /* ── 취향 선택 (구성 탭) ── */
 function actToggle(el){ el.classList.toggle('on'); actCount(); }
 (function(){
-  var _tx=0,_ty=0,_drag=false;
-  document.addEventListener('touchstart',function(e){var t=e.touches[0];if(t){_tx=t.clientX;_ty=t.clientY;}_drag=false;},{passive:true});
-  document.addEventListener('touchmove',function(e){if(!_drag){var t=e.touches[0];if(t&&(Math.abs(t.clientX-_tx)>10||Math.abs(t.clientY-_ty)>10)){_drag=true;}}},{passive:true});
-  document.addEventListener('click',function(e){if(_drag){if(e.target.closest&&e.target.closest('#finderModal')){_drag=false;return;}e.stopPropagation();e.preventDefault();_drag=false;}},true);
+ var _tx=0,_ty=0,_drag=false;
+ document.addEventListener('touchstart',function(e){var t=e.touches[0];if(t){_tx=t.clientX;_ty=t.clientY;}_drag=false;},{passive:true});
+ document.addEventListener('touchmove',function(e){if(!_drag){var t=e.touches[0];if(t&&(Math.abs(t.clientX-_tx)>10||Math.abs(t.clientY-_ty)>10)){_drag=true;}}},{passive:true});
+ document.addEventListener('click',function(e){if(_drag){if(e.target.closest&&e.target.closest('#finderModal')){_drag=false;return;}e.stopPropagation();e.preventDefault();_drag=false;}},true);
 })();
 function actCount(){
  var n = document.querySelectorAll('.act-item.on').length;
@@ -826,7 +826,7 @@ function actCount(){
 }
 function actSend(){
  var items = [].slice.call(document.querySelectorAll('.act-item.on')).map(function(el){
-  return curLang === 'ko' ? el.getAttribute('data-ko') : el.getAttribute('data-en');
+ return curLang === 'ko' ? el.getAttribute('data-ko') : el.getAttribute('data-en');
  });
  if (!items.length){ alert(curLang === 'ko' ? '먼저 관심 있는 항목을 선택해 주세요' : 'Please select your interests first'); return; }
  var L = curLang === 'ko';
@@ -923,28 +923,28 @@ function ytPoster(v) { return 'https://i.ytimg.com/vi/' + v.id + (v.type === 'sh
  }
 
  function rotate() {
-  var pool = [];
-  for (var i=0;i<GALLERY_ITEMS.length;i++) if (GALLERY_ITEMS[i].type === 'img') pool.push(i);
-  if (pool.length === 0) { for (var k=0;k<GALLERY_ITEMS.length;k++) pool.push(k); }
-  if (pool.length === 1) {
-   lastIdx0 = pool[0]; updateCard(0, GALLERY_ITEMS[pool[0]]); updateCard(1, GALLERY_ITEMS[pool[0]]); updateCard(2, GALLERY_ITEMS[pool[0]]); return;
-  }
-  function pick(exclude){
-   var avail = pool.filter(function(i){ return exclude.indexOf(i) === -1; });
-   if (!avail.length) avail = pool.filter(function(i){ return i !== exclude[0]; });
-   if (!avail.length) avail = pool;
-   return avail[Math.floor(Math.random()*avail.length)];
-  }
-  var idx0 = pick([lastIdx0, lastIdx1, lastIdx2]);
-  var idx1 = pick([idx0, lastIdx0, lastIdx1, lastIdx2]);
-  var idx2 = pick([idx0, idx1, lastIdx0, lastIdx1, lastIdx2]);
-  lastIdx0 = idx0; lastIdx1 = idx1; lastIdx2 = idx2;
-  updateCard(0, GALLERY_ITEMS[idx0]);
-  updateCard(1, GALLERY_ITEMS[idx1]);
-  updateCard(2, GALLERY_ITEMS[idx2]);
-  }
+ var pool = [];
+ for (var i=0;i<GALLERY_ITEMS.length;i++) if (GALLERY_ITEMS[i].type === 'img') pool.push(i);
+ if (pool.length === 0) { for (var k=0;k<GALLERY_ITEMS.length;k++) pool.push(k); }
+ if (pool.length === 1) {
+ lastIdx0 = pool[0]; updateCard(0, GALLERY_ITEMS[pool[0]]); updateCard(1, GALLERY_ITEMS[pool[0]]); updateCard(2, GALLERY_ITEMS[pool[0]]); return;
+ }
+ function pick(exclude){
+ var avail = pool.filter(function(i){ return exclude.indexOf(i) === -1; });
+ if (!avail.length) avail = pool.filter(function(i){ return i !== exclude[0]; });
+ if (!avail.length) avail = pool;
+ return avail[Math.floor(Math.random()*avail.length)];
+ }
+ var idx0 = pick([lastIdx0, lastIdx1, lastIdx2]);
+ var idx1 = pick([idx0, lastIdx0, lastIdx1, lastIdx2]);
+ var idx2 = pick([idx0, idx1, lastIdx0, lastIdx1, lastIdx2]);
+ lastIdx0 = idx0; lastIdx1 = idx1; lastIdx2 = idx2;
+ updateCard(0, GALLERY_ITEMS[idx0]);
+ updateCard(1, GALLERY_ITEMS[idx1]);
+ updateCard(2, GALLERY_ITEMS[idx2]);
+ }
 
-  function initGallery() {
+ function initGallery() {
  if (!document.getElementById('gal-img-0')) return;
  buildPool();
  rotate();
@@ -1131,93 +1131,93 @@ function buildGalleryVideos() {
  }
 
  /* ── 홈 시네마틱 저니 영상 (연속 자동재생) ──
-    YouTube IFrame API(YT.Player)를 단일 인스턴스로만 사용해 영상을 연속 재생한다.
-    iframe의 src를 통째로 재로딩하거나 postMessage 커맨드에 의존하면 모바일에서
-    두 번째 영상부터 자동재생이 차단된다. 같은 플레이어를 유지한 채 loadVideoById로
-    전환하고 onStateChange(ENDED)가 다음 영상으로 진행시키므로, muted 자동재생이
-    계속 허용된다. 예비 타이머(watchdog)는 종료 신호 누락 환경의 백업이다. */
+ YouTube IFrame API(YT.Player)를 단일 인스턴스로만 사용해 영상을 연속 재생한다.
+ iframe의 src를 통째로 재로딩하거나 postMessage 커맨드에 의존하면 모바일에서
+ 두 번째 영상부터 자동재생이 차단된다. 같은 플레이어를 유지한 채 loadVideoById로
+ 전환하고 onStateChange(ENDED)가 다음 영상으로 진행시키므로, muted 자동재생이
+ 계속 허용된다. 예비 타이머(watchdog)는 종료 신호 누락 환경의 백업이다. */
  var _landingTimer = null, _landingDur = 0;
  function _clearLandingTimer(){ if (_landingTimer){ clearTimeout(_landingTimer); _landingTimer = null; } }
  function _armLandingWatchdog(sec){
-  _clearLandingTimer();
-  if (!sec || sec <= 0) sec = 45; // 알 수 없으면 45초 후 전환
-  _landingTimer = setTimeout(function(){ _landingTimer = null; advanceLandingVideo(); }, sec * 1000 + 1500);
+ _clearLandingTimer();
+ if (!sec || sec <= 0) sec = 45; // 알 수 없으면 45초 후 전환
+ _landingTimer = setTimeout(function(){ _landingTimer = null; advanceLandingVideo(); }, sec * 1000 + 1500);
  }
  var ytPlayer = null, ytReady = false;
  function initYTPlayer() {
-  var pod = document.getElementById('journeyPlayer');
-  if (!pod || ytPlayer) return;
-  if (typeof HOME_VIDEOS === 'undefined' || !HOME_VIDEOS.length) return;
-  landingVideoIdx = 0;
-  updateJourneyCounter();
-  try {
-   ytPlayer = new YT.Player('journeyPlayer', {
-    width: '100%', height: '100%',
-    videoId: HOME_VIDEOS[landingVideoIdx].id,
-    playerVars: { autoplay:1, mute:1, controls:0, rel:0, modestbranding:1, iv_load_policy:3, playsinline:1, enablejsapi:1, origin: encodeURIComponent(location.origin) },
-    events: {
-     onReady: function(e){ ytReady = true; try{ e.target.mute(); e.target.playVideo(); }catch(_){} var d = e.target.getDuration && e.target.getDuration(); if (d > 0) _armLandingWatchdog(d); },
-     onStateChange: function(e){
-      if (typeof YT === 'undefined') return;
-      if (e.data === YT.PlayerState.ENDED){ advanceLandingVideo(); }
-      else if (e.data === YT.PlayerState.PLAYING){ var d = e.target.getDuration && e.target.getDuration(); if (d > 0) _armLandingWatchdog(d); }
-      else if (e.data === YT.PlayerState.UNSTARTED && e.target.playVideo){ try{ e.target.playVideo(); }catch(_){} }
-     }
-    }
-   });
-  } catch(e){}
+ var pod = document.getElementById('journeyPlayer');
+ if (!pod || ytPlayer) return;
+ if (typeof HOME_VIDEOS === 'undefined' || !HOME_VIDEOS.length) return;
+ landingVideoIdx = 0;
+ updateJourneyCounter();
+ try {
+ ytPlayer = new YT.Player('journeyPlayer', {
+ width: '100%', height: '100%',
+ videoId: HOME_VIDEOS[landingVideoIdx].id,
+ playerVars: { autoplay:1, mute:1, controls:0, rel:0, modestbranding:1, iv_load_policy:3, playsinline:1, enablejsapi:1, origin: encodeURIComponent(location.origin) },
+ events: {
+ onReady: function(e){ ytReady = true; try{ e.target.mute(); e.target.playVideo(); }catch(_){} var d = e.target.getDuration && e.target.getDuration(); if (d > 0) _armLandingWatchdog(d); },
+ onStateChange: function(e){
+ if (typeof YT === 'undefined') return;
+ if (e.data === YT.PlayerState.ENDED){ advanceLandingVideo(); }
+ else if (e.data === YT.PlayerState.PLAYING){ var d = e.target.getDuration && e.target.getDuration(); if (d > 0) _armLandingWatchdog(d); }
+ else if (e.data === YT.PlayerState.UNSTARTED && e.target.playVideo){ try{ e.target.playVideo(); }catch(_){} }
+ }
+ }
+ });
+ } catch(e){}
  }
  function setCinematicPlayer() {
-  var wrap = document.getElementById('cinematic-player');
-  if (!wrap) return;
-  var v = (typeof HOME_VIDEOS !== 'undefined') ? HOME_VIDEOS[landingVideoIdx] : null;
-  if (v && v.type === 'shorts') { wrap.style.maxWidth = '380px'; wrap.style.aspectRatio = '9 / 16'; }
-  else { wrap.style.maxWidth = '920px'; wrap.style.aspectRatio = '16 / 9'; }
+ var wrap = document.getElementById('cinematic-player');
+ if (!wrap) return;
+ var v = (typeof HOME_VIDEOS !== 'undefined') ? HOME_VIDEOS[landingVideoIdx] : null;
+ if (v && v.type === 'shorts') { wrap.style.maxWidth = '380px'; wrap.style.aspectRatio = '9 / 16'; }
+ else { wrap.style.maxWidth = '920px'; wrap.style.aspectRatio = '16 / 9'; }
  }
  function updateJourneyCounter() {
-  var el = document.getElementById('journeyCounter');
-  if (el && typeof HOME_VIDEOS !== 'undefined') el.textContent = 'Journey Film ' + (landingVideoIdx + 1) + ' / ' + HOME_VIDEOS.length;
+ var el = document.getElementById('journeyCounter');
+ if (el && typeof HOME_VIDEOS !== 'undefined') el.textContent = 'Journey Film ' + (landingVideoIdx + 1) + ' / ' + HOME_VIDEOS.length;
  }
  function playVideoById(id) {
-  if (ytReady && ytPlayer) {
-   try { ytPlayer.mute(); ytPlayer.loadVideoById(id); ytPlayer.playVideo(); } catch(e){}
-   _armLandingWatchdog(_landingDur);
-   setCinematicPlayer();
-   updateJourneyCounter();
-  }
+ if (ytReady && ytPlayer) {
+ try { ytPlayer.mute(); ytPlayer.loadVideoById(id); ytPlayer.playVideo(); } catch(e){}
+ _armLandingWatchdog(_landingDur);
+ setCinematicPlayer();
+ updateJourneyCounter();
+ }
  }
  var _landingOrder = [], _landingPos = 0;
  function advanceLandingVideo() {
-  if (typeof HOME_VIDEOS === 'undefined' || !HOME_VIDEOS.length) return;
-  _clearLandingTimer();
-  // 랜덤 재생 — 방문마다 다른 순서 (Fisher-Yates 초기 셔플 + 소진 시 재셔플)
-  if (!_landingOrder.length || _landingPos >= _landingOrder.length) {
-    _landingOrder = HOME_VIDEOS.map(function(_, i){ return i; });
-    for (var si = _landingOrder.length - 1; si > 0; si--) {
-      var sj = Math.floor(Math.random() * (si + 1));
-      var st = _landingOrder[si]; _landingOrder[si] = _landingOrder[sj]; _landingOrder[sj] = st;
-    }
-    _landingPos = 0;
-  }
-  landingVideoIdx = _landingOrder[_landingPos++];
-  _landingDur = 0;
-  playVideoById(HOME_VIDEOS[landingVideoIdx].id);
+ if (typeof HOME_VIDEOS === 'undefined' || !HOME_VIDEOS.length) return;
+ _clearLandingTimer();
+ // 랜덤 재생 — 방문마다 다른 순서 (Fisher-Yates 초기 셔플 + 소진 시 재셔플)
+ if (!_landingOrder.length || _landingPos >= _landingOrder.length) {
+ _landingOrder = HOME_VIDEOS.map(function(_, i){ return i; });
+ for (var si = _landingOrder.length - 1; si > 0; si--) {
+ var sj = Math.floor(Math.random() * (si + 1));
+ var st = _landingOrder[si]; _landingOrder[si] = _landingOrder[sj]; _landingOrder[sj] = st;
+ }
+ _landingPos = 0;
+ }
+ landingVideoIdx = _landingOrder[_landingPos++];
+ _landingDur = 0;
+ playVideoById(HOME_VIDEOS[landingVideoIdx].id);
  }
  var landingVideoIdx = Math.floor(Math.random() * (typeof HOME_VIDEOS !== 'undefined' ? HOME_VIDEOS.length : 1));
  // 유튜브 플레이어(~2.4MB)는 첫 화면에 큰 부담 → 시네마틱 영상이 뷰포트 가까이 올 때만 초기화.
  // (이미 화면 근처면 즉시. 필요 시 되돌리기 가능: IntersectionObserver 부분만 제거하고
- //   window.onYouTubeIframeAPIReady에서 곧바로 initYTPlayer() 호출하면 이전 동작으로 복귀)
+ // window.onYouTubeIframeAPIReady에서 곧바로 initYTPlayer() 호출하면 이전 동작으로 복귀)
  var _ytViewObs = null;
  function deferInitLandingVideo(){
-   var wrap = document.getElementById('cinematic-player');
-   if (!wrap) return;
-   var r = wrap.getBoundingClientRect();
-   if (r.top < (window.innerHeight || 900) * 1.2) { initYTPlayer(); return; }
-   if (_ytViewObs) return;
-   _ytViewObs = new IntersectionObserver(function(en){
-     en.forEach(function(e){ if (e.isIntersecting){ _ytViewObs.disconnect(); _ytViewObs = null; initYTPlayer(); } });
-   }, { rootMargin: '300px 0px' });
-   _ytViewObs.observe(wrap);
+ var wrap = document.getElementById('cinematic-player');
+ if (!wrap) return;
+ var r = wrap.getBoundingClientRect();
+ if (r.top < (window.innerHeight || 900) * 1.2) { initYTPlayer(); return; }
+ if (_ytViewObs) return;
+ _ytViewObs = new IntersectionObserver(function(en){
+ en.forEach(function(e){ if (e.isIntersecting){ _ytViewObs.disconnect(); _ytViewObs = null; initYTPlayer(); } });
+ }, { rootMargin: '300px 0px' });
+ _ytViewObs.observe(wrap);
  }
  window.onYouTubeIframeAPIReady = function(){ deferInitLandingVideo(); };
  if (window.YT && window.YT.Player){ deferInitLandingVideo(); }
@@ -1255,10 +1255,10 @@ function buildGalleryVideos() {
 /* ── 라이트박스 통합 풀: 사진(GAL_ITEMS) + 여정 영상(HOME_VIDEOS) ── */
 const LB_POOL = (function(){
  var photos = (typeof GAL_ITEMS !== 'undefined' ? GAL_ITEMS : []).map(function(p){
-  return {type:'img', key:p.key, name_ko:p.name_ko||'', name_en:p.name_en||''};
+ return {type:'img', key:p.key, name_ko:p.name_ko||'', name_en:p.name_en||''};
  });
  var vids = (typeof HOME_VIDEOS !== 'undefined' ? HOME_VIDEOS : []).map(function(v, i){
-  return {type:'video', id:v.id, name_ko:'여정 영상 ' + (i+1), name_en:'Journey Film ' + (i+1)};
+ return {type:'video', id:v.id, name_ko:'여정 영상 ' + (i+1), name_en:'Journey Film ' + (i+1)};
  });
  return photos.concat(vids);
 })();
@@ -1298,57 +1298,57 @@ function updateLightbox() {
  const name = document.getElementById('lb-name');
  if (!item) return;
  if (item.type === 'video') {
-  if (vid) vid.style.display = 'block';
-  var isShort = (function(){ try { for (var k=0;k<HOME_VIDEOS.length;k++){ if (HOME_VIDEOS[k].id === item.id) return HOME_VIDEOS[k].type !== 'video'; } } catch(e){} return false; })();
-  if (vid) { if (isShort) vid.classList.add('tall'); else vid.classList.remove('tall'); }
-  if (frame) frame.src = ytEmbed(item.id);
-  if (img) img.style.display = 'none';
-  if (name) name.textContent = L === 'ko' ? item.name_ko : item.name_en;
-  var vi = -1;
-  for (var vi2=0; vi2<HOME_VIDEOS.length; vi2++){ if (HOME_VIDEOS[vi2].id === item.id){ vi=vi2; break; } }
-  if (vi >= 0) journeyVideoIdx = vi;
-  var prog = document.getElementById('lb-progress');
-  if (prog) prog.textContent = (vi >= 0) ? ((L==='ko' ? '여정 영상 ' : 'Journey Film ') + (vi+1) + ' / ' + HOME_VIDEOS.length) : '';
+ if (vid) vid.style.display = 'block';
+ var isShort = (function(){ try { for (var k=0;k<HOME_VIDEOS.length;k++){ if (HOME_VIDEOS[k].id === item.id) return HOME_VIDEOS[k].type !== 'video'; } } catch(e){} return false; })();
+ if (vid) { if (isShort) vid.classList.add('tall'); else vid.classList.remove('tall'); }
+ if (frame) frame.src = ytEmbed(item.id);
+ if (img) img.style.display = 'none';
+ if (name) name.textContent = L === 'ko' ? item.name_ko : item.name_en;
+ var vi = -1;
+ for (var vi2=0; vi2<HOME_VIDEOS.length; vi2++){ if (HOME_VIDEOS[vi2].id === item.id){ vi=vi2; break; } }
+ if (vi >= 0) journeyVideoIdx = vi;
+ var prog = document.getElementById('lb-progress');
+ if (prog) prog.textContent = (vi >= 0) ? ((L==='ko' ? '여정 영상 ' : 'Journey Film ') + (vi+1) + ' / ' + HOME_VIDEOS.length) : '';
  } else {
-  if (vid) { vid.style.display = 'none'; vid.classList.remove('tall'); }
-  if (frame) frame.src = 'about:blank';
-  if (img) {
-   img.style.display = '';
-   img.style.opacity='0';
-   setTimeout(() => { img.src = imgs[item.key]||''; img.style.opacity='1'; img.style.transition='opacity.3s'; }, 80);
-  }
-  if (name) name.textContent = '';
+ if (vid) { vid.style.display = 'none'; vid.classList.remove('tall'); }
+ if (frame) frame.src = 'about:blank';
+ if (img) {
+ img.style.display = '';
+ img.style.opacity='0';
+ setTimeout(() => { img.src = imgs[item.key]||''; img.style.opacity='1'; img.style.transition='opacity.3s'; }, 80);
+ }
+ if (name) name.textContent = '';
  }
 }
  
 /* 여정 영상 자동 이어보기: 한 창에서 다음 영상 자동 재생 */
 var journeyVideoIdx = -1;
 function advanceJourneyVideo(){
-  if (typeof HOME_VIDEOS === 'undefined' || !HOME_VIDEOS.length) return;
-  var lb = document.getElementById('lightbox');
-  if (!lb || !lb.classList.contains('open')) return;
-  var cur = LB_POOL[lbIndex];
-  if (!cur || cur.type !== 'video') return;
-  var n = (journeyVideoIdx + 1) % HOME_VIDEOS.length;
-  if (journeyVideoIdx < 0) n = 0;
-  openLightbox((typeof GAL_ITEMS !== 'undefined' ? GAL_ITEMS.length : 0) + n);
+ if (typeof HOME_VIDEOS === 'undefined' || !HOME_VIDEOS.length) return;
+ var lb = document.getElementById('lightbox');
+ if (!lb || !lb.classList.contains('open')) return;
+ var cur = LB_POOL[lbIndex];
+ if (!cur || cur.type !== 'video') return;
+ var n = (journeyVideoIdx + 1) % HOME_VIDEOS.length;
+ if (journeyVideoIdx < 0) n = 0;
+ openLightbox((typeof GAL_ITEMS !== 'undefined' ? GAL_ITEMS.length : 0) + n);
 }
 window.addEventListener('message', function(e){
-  try {
-    var d = JSON.parse(e.data);
-    if (d && d.event === 'infoDelivery' && d.info) {
-      if (d.info.playerState === 0) {
-        var vid = d.info.videoData && d.info.videoData.video_id;
-        var lb = document.getElementById('lightbox');
-        var lbOpen = lb && lb.classList.contains('open');
-        if (lbOpen && LB_POOL && LB_POOL[lbIndex] && LB_POOL[lbIndex].id === vid) {
-          advanceJourneyVideo();
-        }
-        // 랜딩 시네마틱 영상은 YT.Player onStateChange(ENDED)가 진행을 담당 —
-        // 여기서 advanceLandingVideo를 또 부르면 이중 진행(영상 건너뜀)이 되므로 제외
-      }
-    }
-  } catch(_){}
+ try {
+ var d = JSON.parse(e.data);
+ if (d && d.event === 'infoDelivery' && d.info) {
+ if (d.info.playerState === 0) {
+ var vid = d.info.videoData && d.info.videoData.video_id;
+ var lb = document.getElementById('lightbox');
+ var lbOpen = lb && lb.classList.contains('open');
+ if (lbOpen && LB_POOL && LB_POOL[lbIndex] && LB_POOL[lbIndex].id === vid) {
+ advanceJourneyVideo();
+ }
+ // 랜딩 시네마틱 영상은 YT.Player onStateChange(ENDED)가 진행을 담당 —
+ // 여기서 advanceLandingVideo를 또 부르면 이중 진행(영상 건너뜀)이 되므로 제외
+ }
+ }
+ } catch(_){}
 });
 
 document.addEventListener('keydown', e => {
@@ -1370,8 +1370,8 @@ document.addEventListener('keydown', e => {
 (function(){
  function preloadGallery() {
  try{
-  var c=navigator.connection||{};
-  if(c.saveData||/2g/.test(c.effectiveType||'')) return;
+ var c=navigator.connection||{};
+ if(c.saveData||/2g/.test(c.effectiveType||'')) return;
  }catch(e){}
  // 1. Preload all images into browser cache
  const allKeys = ['hero-img-1','golfpic2'];
@@ -1393,7 +1393,7 @@ document.addEventListener('keydown', e => {
  if (tmpPage && !tmpPage.dataset.prebuilt) {
  // Temporarily make it exist in layout without showing
  var prevDisplay = tmpPage.style.display;
- var hadAct = tmpPage.classList.contains('act');   // 사용자가 이미 이 페이지에 있으면 유지
+ var hadAct = tmpPage.classList.contains('act'); // 사용자가 이미 이 페이지에 있으면 유지
  tmpPage.style.visibility = 'hidden';
  tmpPage.style.position = 'absolute';
  tmpPage.style.pointerEvents = 'none';
@@ -1877,23 +1877,23 @@ function _ci(ko,en){return '<span class="ko">'+ko+'</span><span class="en">'+en+
 function _courseInfoChips(d) {
   var chips = '';
   function chip(lbl, val){ chips += '<div class="ci-chip"><div class="ci-lbl">'+lbl+'</div><div class="ci-val">'+val+'</div></div>'; }
-  if (d.par)  chip(_ci('파','Par'), d.par);
-  if (d.yards) chip(_ci('야드','Yards'), d.yards + ' yd');
-  if (d.slope) chip(_ci('슬로프','Slope'), d.slope);
-  if (d.rating) chip(_ci('레이트','Rating'), d.rating);
-  if (d.designer) chip(_ci('설계자','Designer'), _ci(d.designer.ko, d.designer.en));
-  return chips;
+ if (d.par) chip(_ci('파','Par'), d.par);
+ if (d.yards) chip(_ci('야드','Yards'), d.yards + ' yd');
+ if (d.slope) chip(_ci('슬로프','Slope'), d.slope);
+ if (d.rating) chip(_ci('레이트','Rating'), d.rating);
+ if (d.designer) chip(_ci('설계자','Designer'), _ci(d.designer.ko, d.designer.en));
+ return chips;
 }
 function renderAllCourseInfo() {
-  var cards = document.querySelectorAll('.course-card');
-  cards.forEach(function(card) {
-    var key = (card.getAttribute('data-country')||'') + '-' + (card.getAttribute('data-course')||'');
-    var d = (typeof COURSE_INFO!=='undefined'?COURSE_INFO:{})[key];
-    if (!d) return;
-    if (card.querySelector('.crs-info')) return;
-    var wrap = document.createElement('div');
-    wrap.className = 'crs-info';
-    wrap.innerHTML = '<div class="crs-info-badge">' + (d.diff ? _ci(d.diff.ko, d.diff.en) : '') + '</div><div class="ci-grid">' + _courseInfoChips(d) + '</div>';
+ var cards = document.querySelectorAll('.course-card');
+ cards.forEach(function(card) {
+ var key = (card.getAttribute('data-country')||'') + '-' + (card.getAttribute('data-course')||'');
+ var d = (typeof COURSE_INFO!=='undefined'?COURSE_INFO:{})[key];
+ if (!d) return;
+ if (card.querySelector('.crs-info')) return;
+ var wrap = document.createElement('div');
+ wrap.className = 'crs-info';
+ wrap.innerHTML = '<div class="crs-info-badge">' + (d.diff ? _ci(d.diff.ko, d.diff.en) : '') + '</div><div class="ci-grid">' + _courseInfoChips(d) + '</div>';
     var car = card.querySelector('.course-carousel');
     if (car) car.insertAdjacentElement('afterend', wrap);
     else card.appendChild(wrap);

@@ -36,6 +36,28 @@ th{background:var(--soft);font-weight:600;white-space:nowrap}
 .toc li{margin:.15em 0;break-inside:avoid}
 hr{margin:40px 0 20px;border:0;border-top:1px solid var(--line)}
 @media (max-width:560px){.toc{columns:1}h1{font-size:1.45rem}}
+
+  /* 한글 어절 단위 줄바꿈 + 고아 줄 방지 */
+  body{word-break:keep-all;overflow-wrap:break-word}
+  h1,h2,h3{text-wrap:balance}
+  p,li,td,th{text-wrap:pretty}
+  table{width:100%;table-layout:auto}
+  th,td{word-break:keep-all;overflow-wrap:anywhere}
+  @media(max-width:520px){
+    table,thead,tbody,tr,th,td{display:block;width:auto}
+    thead{display:none}
+    tr{margin:0 0 14px;border:1px solid #e3e6ec;border-radius:10px;padding:10px 12px;background:#fff}
+    td{border:0;padding:4px 0}
+    td::before{content:attr(data-label);display:block;font-weight:700;color:#1a3450;font-size:12px;margin-bottom:2px}
+  }
+
+
+  @media(min-width:521px){
+    th{white-space:nowrap}
+    td:first-child{white-space:nowrap}
+    table{table-layout:auto}
+  }
+
 </style>
 </head>
 <body>

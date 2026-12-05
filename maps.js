@@ -18,9 +18,9 @@ function setHTML(el, html){
  el.replaceChildren.apply(el, Array.prototype.slice.call(d.body.childNodes));
 }
 /* maps.js — ⑤ 지도/코스 모듈 (tour-base-maps)
-   지도/코스/일정 22 funcs. 외부의존은 호스트 제공: syncDayVisuals countUp runTyping step type addHearts curLang + Leaflet L
-   전역: CRS_USA CRS_CAN crsMapUsa crsMapKr map bounds curDay schedBuilt DAY_META DAYS PLAN_DATA
-   booking 연동점: CRS_* + renderPlans() 결과가 예약 입력. */
+ 지도/코스/일정 22 funcs. 외부의존은 호스트 제공: syncDayVisuals countUp runTyping step type addHearts curLang + Leaflet L
+ 전역: CRS_USA CRS_CAN crsMapUsa crsMapKr map bounds curDay schedBuilt DAY_META DAYS PLAN_DATA
+ booking 연동점: CRS_* + renderPlans() 결과가 예약 입력. */
 function buildSchedule() {
  if (schedBuilt) return;
  schedBuilt = true;
@@ -68,8 +68,8 @@ function buildPanel(day, i) {
  // cost tags
  const tags = day.costs.map(c => {
  let cls = 't-fam';
-    let label = c.t;
-    if (c.t[0] === '$') { cls = 't-paid'; label = L === 'ko' ? '문의' : 'Inquire'; }
+ let label = c.t;
+ if (c.t[0] === '$') { cls = 't-paid'; label = L === 'ko' ? '문의' : 'Inquire'; }
  return `<span class="dp-tag ${cls}">${label}</span>`;
  }).join('');
  const wk = day.weekend ? `<span class="dp-tag t-wk">WEEKEND</span>` : '';
@@ -371,22 +371,22 @@ function initScheduleSearch() {
 var _dropTimer = null;
 
 /* 같은 좌표(예: Torrey Pines 남/북, PGA West 3개)는 화면에서 겹치므로
-   작은 링 오프셋을 주어 번호가 모두 보이게 한다. */
+ 작은 링 오프셋을 주어 번호가 모두 보이게 한다. */
 function crsSpreadLatLngs(courses){
  var groups={};
  courses.forEach(function(c){
-  var k=c.lat.toFixed(4)+','+c.lng.toFixed(4);
-  (groups[k]=groups[k]||[]).push(c);
+ var k=c.lat.toFixed(4)+','+c.lng.toFixed(4);
+ (groups[k]=groups[k]||[]).push(c);
  });
  Object.keys(groups).forEach(function(k){
-  var g=groups[k];
-  if(g.length<2) return;
-  var radius=0.012; /* 약 1.3km — 확대 시에도 구분됨 */
-  g.forEach(function(c,i){
-   var ang=(Math.PI*2*i)/g.length - Math.PI/2;
-   c._lat=c.lat + radius*Math.sin(ang);
-   c._lng=c.lng + radius*Math.cos(ang);
-  });
+ var g=groups[k];
+ if(g.length<2) return;
+ var radius=0.012; /* 약 1.3km — 확대 시에도 구분됨 */
+ g.forEach(function(c,i){
+ var ang=(Math.PI*2*i)/g.length - Math.PI/2;
+ c._lat=c.lat + radius*Math.sin(ang);
+ c._lng=c.lng + radius*Math.cos(ang);
+ });
  });
  courses.forEach(function(c){ if(c._lat==null){ c._lat=c.lat; c._lng=c.lng; } });
  return courses;
@@ -395,7 +395,7 @@ function crsCreateMap(containerId, courses) {
 var map = L.map(containerId, {zoomControl:false, scrollWheelZoom:false, touchZoom:true, doubleClickZoom:true, dragging:true, attributionControl:true});
 if(containerId==='homeCrsMap') window.__homeMap = map;
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom:19}).addTo(map);
-L.control.zoom({position:'bottomright'}).addTo(map);
+if (containerId !== 'homeCrsMap') L.control.zoom({position:'bottomright'}).addTo(map);
 var cluster = (typeof L.markerClusterGroup === 'function')
  ? L.markerClusterGroup({maxClusterRadius:38, disableClusteringAtZoom:11, showCoverageOnHover:false, spiderfyOnMaxZoom:true})
  : null;
