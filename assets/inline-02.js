@@ -9,7 +9,7 @@
   try{
    if(key==='home' && (window.__DEFAULT_PAGE || !document.getElementById('pg-home'))){ location.href='/'; return; }
    if(key==='courses' && !document.getElementById('pg-courses')){ location.href='/courses/'; return; }
-   if(key==='gallery' && !document.getElementById('pg-gallery')){ location.href='/gallery/'; return; }
+   if(key==='gallery' && !document.getElementById('pg-gallery')){ location.href='/'; return; }
   }catch(e){}
   var now=Date.now();
   if(window.__lastSecJump && now-window.__lastSecJump < 400) return;
