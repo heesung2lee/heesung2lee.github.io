@@ -188,6 +188,16 @@ let curDay = 0;
 /* ══════════════════════════════
  ROUTER
 ══════════════════════════════ */
+
+/* 별도 페이지(/courses/ 등)에서 첫 화면 지정 */
+try{
+ if (window.__DEFAULT_PAGE) {
+  var _dp = window.__DEFAULT_PAGE;
+  document.addEventListener('DOMContentLoaded', function(){
+   setTimeout(function(){ try { nav(_dp); } catch(e){} }, 30);
+  });
+ }
+}catch(e){}
 function nav(page, dayIdx) {
  if (page === 'about' && document.getElementById('home-about')) {
   page = 'home';
@@ -199,7 +209,11 @@ function nav(page, dayIdx) {
  }
  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('act','as-cont'); });
  var el = document.getElementById('pg-' + page);
- if (!el) return;
+ if (!el) {
+  /* 별도 페이지로 분리된 섹션은 실제 URL 로 이동 */
+  if (page === 'courses' || page === 'gallery') { location.href = '/' + page + '/'; }
+  return;
+ }
  el.classList.add('act');
  if(page==='gallery'){ var _c=document.getElementById('pg-contact'), _g=document.getElementById('pg-gallery'); if(_c&&_g){ _g.parentNode.insertBefore(_c,_g.nextSibling); _c.classList.add('act','as-cont'); } }
  curPage = page;
