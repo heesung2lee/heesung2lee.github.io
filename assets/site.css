@@ -2348,7 +2348,11 @@ body {
 #finderModal .topbar{display:flex;justify-content:flex-start;align-items:center;margin-bottom:6px}
 #finderModal .badge{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--navy);border:1px solid var(--line);border-radius:100px;padding:5px 12px;background:#fff}
 #finderModal h1{font-size:22px;margin:14px 0 6px;letter-spacing:-.02em}.sub{font-size:13.5px;color:var(--mut);line-height:1.7;margin:0 0 18px}
-#finderModal .prog{display:flex;gap:6px;margin:16px 0}.prog i{flex:1;height:4px;border-radius:4px;background:#e3e6ec}.prog i.done{background:var(--gold)}
+#finderModal .prog{display:flex;align-items:center;gap:6px;margin:16px 0}
+#finderModal .prog i{flex:1;height:4px;border-radius:4px;background:#e3e6ec;transition:background .2s}
+#finderModal .prog i.done{background:var(--gold)}
+#finderModal .prog i.cur{background:#1a3450;box-shadow:0 0 0 1px rgba(26,52,80,.25)}
+#finderModal .progcount{flex:0 0 auto;margin-left:6px;font:700 11.5px/1 -apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#5c6a7a;letter-spacing:.02em}
 #finderModal .q{display:none}.q.act{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
 #finderModal .q h2{font-size:17px;margin:6px 0 14px}.opts{display:grid;gap:10px}.opt{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;font-size:14.5px;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink)}.opt small{display:block;color:var(--mut);font-size:12px;margin-top:4px}.opt:hover{border-color:var(--navy)}.opt.sel{background:var(--selbg);border-color:var(--sel);box-shadow:inset 0 0 0 1px var(--sel)}.opt.sel::after{content:'✓';float:right;color:var(--sel);font-weight:800}
 #finderModal .back{background:none;border:none;color:var(--mut);font-size:13px;margin-top:14px;cursor:pointer}
@@ -2516,7 +2520,7 @@ html[data-lang="ko"] .crs-hero-sub{text-wrap:pretty}
 /* ── 좁은 화면: 내비 칩이 잘리지 않도록 압축 (overflow:visible 유지: 드롭다운) ── */
 @media (max-width:430px){
   .nav-mid{gap:1px;padding:0 3px 0 2px}
-  #mainNav .sec-chip{padding:5px 4px;font-size:10.5px;letter-spacing:-.015em;min-height:32px}
+  #mainNav .sec-chip{padding:7px 4px;font-size:10.5px;letter-spacing:-.015em;min-height:38px}
 }
 
 /* 스크롤 가능한 탭 줄: 끝이 잘린 게 아니라 스크롤됨을 시각적으로 안내 */
@@ -2524,4 +2528,11 @@ html[data-lang="ko"] .crs-hero-sub{text-wrap:pretty}
 #pg-courses .filter-bar .region-tabs{
   mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%);
   -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%);
+}
+
+/* 모바일 터치 타깃 보강 (44px 권장에 근접) */
+@media (max-width:900px){
+  .btn-lang{min-height:40px}
+  #pg-courses .filter-bar .country-tab{min-height:36px;display:inline-flex;align-items:center}
+  #pg-courses .region-tab{min-height:36px;display:inline-flex;align-items:center}
 }
