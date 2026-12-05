@@ -44,7 +44,8 @@ body{font-family:-apple-system,"Noto Sans KR",sans-serif;background:#fff;color:#
 #mainNav.hero-mode .nav-logo-btn:active{box-shadow:0 0 0 4px rgba(255,255,255,.2)!important}
 #mainNav.hero-mode .nav-logo{color:#fff}
 .nav-logo small{font-size:10px;font-weight:300;opacity:.55;margin-left:4px;letter-spacing:.06em}
-.nav-mid{display:flex;gap:2px;flex:1;justify-content:center;min-width:0;overflow:hidden}
+.nav-mid{display:flex;gap:2px;flex:1;justify-content:center;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav-mid::-webkit-scrollbar{display:none}
 .nav-tab{font-size:13px;font-weight:400;color:#5c6a7a;background:none;border:none;padding:7px 14px;border-radius:6px;cursor:pointer;font-family:inherit;transition:border-color .2s,background-color .2s,color .2s,box-shadow .2s;white-space:nowrap}@media(max-width:860px){.nav-tab,.nav-r.btn-book{display:none !important}}
 .nav-tab:hover{background:#f5eed6;color:#1a3450}
 .nav-tab.act{color:#1a3450;font-weight:700;background:transparent;border:2px solid #d4af37}
@@ -121,7 +122,7 @@ body.secnav-offset .page{padding-top:52px}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes filmPulse{0%{box-shadow:0 0 0 0 rgba(212,175,55,.45)}70%{box-shadow:0 0 0 22px rgba(212,175,55,0)}100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}}
 .hero-eye{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#f5d76e;margin-bottom:14px;text-shadow:0 1px 4px #000,0 2px 12px rgba(0,0,0,.9),0 0 20px rgba(0,0,0,.8)}
-.hero-h1{font-size:clamp(38px,7vw,70px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:12px;color:#ffd94d;text-shadow:0 2px 8px rgba(0,0,0,.9)}
+.hero-h1{font-size:clamp(38px,7vw,70px);font-weight:800;letter-spacing:-.03em;line-height:1.14;margin-bottom:12px;color:#ffd94d;text-shadow:0 2px 8px rgba(0,0,0,.9);padding-bottom:.06em}
 .hero-p{font-size:clamp(14px,2vw,19px);font-weight:400;color:#fff8e1;margin-bottom:32px;line-height:1.6;text-shadow:0 1px 5px rgba(0,0,0,.9)}
 .hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:stretch}
 .btn-w{font-size:15px;font-weight:700;background:#fff;color:#1a3450;border:1.5px solid #1a3450;padding:14px 16px;border-radius:10px;cursor:pointer;font-family:inherit;transition:border-color .2s,background-color .2s,color .2s,box-shadow .2s;min-width:0;flex:1 1 0;max-width:330px;white-space:normal;text-align:center;line-height:1.45}
@@ -1823,7 +1824,7 @@ body {
 #pg-courses .crs-hero h1{font-size:clamp(24px,4vw,34px);font-weight:700;color:#171a20;margin:0 0 8px}
 #pg-courses .crs-hero-sub{font-size:13.5px;color:var(--crsdim);max-width:560px;margin:0 auto}
 #pg-courses .filter-bar{position:sticky;top:60px;z-index:20;background:var(--crscard);border:1px solid var(--crsline);border-radius:12px;box-shadow:0 2px 12px rgba(23,26,32,.07);max-width:860px;margin:0 auto 16px;padding:8px 10px}
-#pg-courses .filter-bar .country-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px;justify-content:stretch;margin:0;border:none;border-radius:0;overflow:visible;width:100%}
+#pg-courses .filter-bar .country-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px;justify-content:stretch;margin:0;border:none;border-radius:0;overflow-x:auto;overflow-y:visible;width:100%}
 #pg-courses .filter-bar .country-tab{flex:0 0 auto;padding:8px 6px;font-size:12.5px;font-weight:600;cursor:pointer;background:transparent;border:none;border-radius:8px;color:var(--crsdim);font-family:inherit;transition:border-color .2s,background-color .2s,color .2s,box-shadow .2s;white-space:nowrap;text-align:center}
 #pg-courses .filter-bar .country-tab.act{background:var(--crsgold);color:#1a3450}
 #pg-courses .filter-bar .country-tab:hover:not(.act){color:var(--crstxt)}#pg-courses .filter-bar .region-tabs{position:static;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;margin:8px 0 0;padding:10px 2px 2px;border-top:1px solid var(--crsline)}#pg-courses .filter-bar .region-tabs::-webkit-scrollbar{display:none}#pg-courses .region-tab{flex-shrink:0;padding:6px 12px;border:1px solid var(--crsline);border-radius:16px;background:var(--crsbg);color:var(--crsdim);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:inherit}#pg-courses .region-tab.act{background:var(--crsgold);color:#1a3450;border-color:var(--crsgold)}
@@ -1909,12 +1910,12 @@ body {
 
 .crs-info{margin:10px 2px 4px;padding:12px 14px;background:#f6f7f9;border:1px solid #e4e7ec;border-radius:12px}
 .crs-info-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1a3450;background:#d4af37;padding:3px 10px;border-radius:999px;margin-bottom:10px}
-.ci-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px}
+.ci-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px;min-width:0}
 .ci-chip{background:#fff;border:1px solid #e8eaf0;border-radius:9px;padding:7px 10px}
 .ci-lbl{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:#7a8699;margin-bottom:2px}
-.ci-val{font-size:13.5px;font-weight:700;color:#1a3450;line-height:1.3}
+.ci-val{font-size:13.5px;font-weight:700;color:#1a3450;line-height:1.3;min-width:0;overflow-wrap:anywhere;word-break:keep-all}
 .ci-val .en{font-family:Georgia,'Times New Roman',serif}
-@media(max-width:520px){.crs-info{padding:10px 12px}.ci-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.crs-info{padding:10px 12px}.ci-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 
 
@@ -2483,7 +2484,8 @@ html[data-lang="ko"] .tip,html[data-lang="ko"] .sig,html[data-lang="ko"] .faq-a,
 html[data-lang="ko"] .crs-hero-sub{text-wrap:pretty}
 
 /* 설계자명 등 짧은 고유명사는 한 줄 유지 */
-.ci-val,.ci-val span{white-space:nowrap;overflow-wrap:normal}
+.ci-val,.ci-val span{white-space:normal;overflow-wrap:anywhere}
+.ci-chip{min-width:0}
 @media(max-width:520px){.ci-val{font-size:12.5px;letter-spacing:-.01em}}
 /* CTA 박스 제목은 균형 줄바꿈 */
 #pg-contact h3, .contact-faq h2{text-wrap:balance}
@@ -2507,6 +2509,12 @@ html[data-lang="ko"] .crs-hero-sub{text-wrap:pretty}
 }
 
 @media(max-width:640px){
-  #pg-contact .faq-cats{flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:0;gap:6px}
+  #pg-contact .faq-cats{flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:0;gap:6px;justify-content:center;row-gap:8px}
   #pg-contact .faq-cat{padding:7px 12px;font-size:12.5px}
+}
+
+/* ── 좁은 화면: 내비 칩이 잘리지 않도록 압축 (overflow:visible 유지: 드롭다운) ── */
+@media (max-width:430px){
+  .nav-mid{gap:1px;padding:0 3px 0 2px}
+  #mainNav .sec-chip{padding:5px 4px;font-size:10.5px;letter-spacing:-.015em;min-height:32px}
 }

@@ -395,7 +395,7 @@ function crsCreateMap(containerId, courses) {
 var map = L.map(containerId, {zoomControl:false, scrollWheelZoom:false, touchZoom:true, doubleClickZoom:true, dragging:true, attributionControl:true});
 if(containerId==='homeCrsMap') window.__homeMap = map;
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom:19}).addTo(map);
-if (containerId !== 'homeCrsMap') L.control.zoom({position:'bottomright'}).addTo(map);
+L.control.zoom({position:'bottomright'}).addTo(map);
 var cluster = (typeof L.markerClusterGroup === 'function')
  ? L.markerClusterGroup({maxClusterRadius:38, disableClusteringAtZoom:11, showCoverageOnHover:false, spiderfyOnMaxZoom:true})
  : null;
