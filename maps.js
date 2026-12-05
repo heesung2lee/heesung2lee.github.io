@@ -397,7 +397,7 @@ if(containerId==='homeCrsMap') window.__homeMap = map;
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom:19}).addTo(map);
 L.control.zoom({position:'bottomright'}).addTo(map);
 var cluster = (typeof L.markerClusterGroup === 'function')
- ? L.markerClusterGroup({maxClusterRadius:38, disableClusteringAtZoom:11, showCoverageOnHover:false, spiderfyOnMaxZoom:true})
+ ? L.markerClusterGroup({maxClusterRadius:46, disableClusteringAtZoom:11, showCoverageOnHover:false, spiderfyOnMaxZoom:true})
  : null;
 courses.forEach(function(c) {
 var icon = L.divIcon({className:'course-marker-icon', html:'<div class="course-marker">'+c.num+'</div>', iconSize:[28,28], iconAnchor:[14,14], popupAnchor:[0,-16]});
@@ -470,7 +470,7 @@ var bounds = [];
 KR_MARKERS.forEach(function(c) {
 bounds.push([c.lat, c.lng]);
 var icon = L.divIcon({className:'course-marker-icon', html:'<div class="course-marker">'+c.num+'</div>', iconSize:[28,28], iconAnchor:[14,14], popupAnchor:[0,-16]});
-var KRC = (typeof L.markerClusterGroup === 'function') ? (window.__krCluster || (window.__krCluster = L.markerClusterGroup({maxClusterRadius:38, disableClusteringAtZoom:11, showCoverageOnHover:false}))) : null;
+var KRC = (typeof L.markerClusterGroup === 'function') ? (window.__krCluster || (window.__krCluster = L.markerClusterGroup({maxClusterRadius:46, disableClusteringAtZoom:11, showCoverageOnHover:false}))) : null;
 var kmk = attachMarkerTap(L.marker([c._lat!=null?c._lat:c.lat, c._lng!=null?c._lng:c.lng], {icon:icon}));
 if (KRC) kmk.addTo(KRC); else kmk.addTo(map);
 kmk.bindPopup('<b>'+c.name+'</b><br>'+c.loc+'<br><a href="javascript:void(0)" onclick="crsScrollToCourse(\'kr\','+c.num+')" style="color:#d4af37;font-size:11px;text-decoration:underline">'+((curLang==='ko')?'코스 상세 보기 →':'View course →')+'</a>');
