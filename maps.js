@@ -566,21 +566,45 @@ var g = document.querySelector('#pg-courses .region-group[data-country="'+c+'"]'
 if (g) { var y = g.getBoundingClientRect().top + window.scrollY - 150; window.scrollTo({top: Math.max(0, y), behavior:'smooth'}); }
 }
 }
-function crsScrollToCourse(country, num) {
-try{ if(typeof nav==='function') nav('courses'); }catch(e){}
+function crsFocusCourse(country, num) {
+try { if (country && typeof crsSwitch === 'function' && country !== crsCur) crsSwitch(country, true); } catch (e) {}
 var cards = document.querySelectorAll('#pg-courses .course-card');
 for (var i = 0; i < cards.length; i++) {
 if (cards[i].getAttribute('data-course') === String(num) && cards[i].getAttribute('data-country') === country) {
-setTimeout(function() {
-cards[i].scrollIntoView({behavior:'smooth', block:'center'});
-cards[i].style.boxShadow = '0 0 40px rgba(212,175,55,.6)';
-cards[i].style.borderColor = '#d4af37';
-setTimeout(function(){ cards[i].style.boxShadow = ''; cards[i].style.borderColor = ''; }, 2500);
-}, 100);
-break;
+(function (card) {
+setTimeout(function () {
+card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+card.style.boxShadow = '0 0 40px rgba(212,175,55,.6)';
+card.style.borderColor = '#d4af37';
+setTimeout(function () { card.style.boxShadow = ''; card.style.borderColor = ''; }, 2500);
+}, 120);
+})(cards[i]);
+return true;
 }
 }
+return false;
 }
+function crsScrollToCourse(country, num) {
+/* 코스 카드가 이 문서에 없으면(홈 등) 코스 페이지로 이동하며 대상을 지정한다 */
+if (!document.querySelector('#pg-courses .course-card')) {
+location.href = '/courses/?course=' + encodeURIComponent(country) + '-' + encodeURIComponent(num);
+return;
+}
+try { if (typeof nav === 'function') nav('courses'); } catch (e) {}
+crsFocusCourse(country, num);
+}
+/* 코스 페이지 진입 시 ?course=usa-12 로 해당 코스로 이동 */
+try {
+var _cq = new URLSearchParams(location.search).get('course');
+if (_cq && /^[a-z]+-[0-9]+$/.test(_cq)) {
+var _cc = _cq.split('-')[0], _cn = _cq.split('-')[1];
+if (document.readyState === 'loading') {
+document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { crsFocusCourse(_cc, _cn); }, 600); });
+} else {
+setTimeout(function () { crsFocusCourse(_cc, _cn); }, 600);
+}
+}
+} catch (e) {}
 
 /* ── Course carousels ── */
 function crsStartCarousel(el) {
