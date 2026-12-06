@@ -22,6 +22,14 @@
    var off=56;
    window.scrollTo({top:Math.max(0, el.getBoundingClientRect().top+window.scrollY-off), behavior:'smooth'});
   };
+  /* 코스(별도 문서)에서는 다른 섹션을 내부 전환하지 않고 실제 URL 로 이동 */
+  if(window.__DEFAULT_PAGE === 'courses'){
+   if(key==='home'){ location.href='/'; return; }
+   if(key==='about'){ location.href='/?go=about'; return; }
+   if(key==='gallery'){ location.href='/?go=gallery'; return; }
+   if(key==='contact'){ location.href='/?go=contact'; return; }
+  }
+
   if(key==='contact'){ nav(key); return; }
   /* 이미 코스 페이지라면 홈으로 되돌리지 말고 코스 화면 상단으로 */
   if(key==='courses' && document.getElementById('pg-courses')){ window.scrollTo({top:0,behavior:'smooth'}); sync(key); return; }
