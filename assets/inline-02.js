@@ -23,6 +23,9 @@
    window.scrollTo({top:Math.max(0, el.getBoundingClientRect().top+window.scrollY-off), behavior:'smooth'});
   };
   if(key==='contact'){ nav(key); return; }
+  /* 이미 코스 페이지라면 홈으로 되돌리지 말고 코스 화면 상단으로 */
+  if(key==='courses' && document.getElementById('pg-courses')){ window.scrollTo({top:0,behavior:'smooth'}); sync(key); return; }
+  /* 코스 페이지에서 다른 섹션을 누르면 홈으로 이동해야 함 (아래 분기 유지) */
   if(typeof curPage!=='undefined' && curPage!=='home'){ nav('home'); setTimeout(go,120); }
   else { go(); }
   sync(key);
