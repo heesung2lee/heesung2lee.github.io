@@ -562,8 +562,20 @@ if (c==='canada' && crsMapCan) { crsMapCan.invalidateSize(); crsMapCan.fitBounds
 if (c==='kr' && crsMapKr) { crsMapKr.invalidateSize(); crsMapKr.fitBounds(crsKrBounds, {padding:[30,30]}); }
 }, 100);
 if (!noScroll) {
-var g = document.querySelector('#pg-courses .region-group[data-country="'+c+'"]');
-if (g) { var y = g.getBoundingClientRect().top + window.scrollY - 150; window.scrollTo({top: Math.max(0, y), behavior:'smooth'}); }
+/* 국가 전환 시 화면이 위로 크게 튀지 않도록:
+   이미 목록 상단 근처면 그대로 두고, 아래에 있을 때만 필터바 바로 아래로 살짝 올린다. */
+try {
+  var g = document.querySelector('#pg-courses .region-group[data-country="'+c+'"]');
+  if (g) {
+    var targetY = g.getBoundingClientRect().top + window.scrollY - 150;
+    var curY = window.scrollY;
+    if (curY > targetY + 240) {
+      var bar = document.getElementById('filterBar');
+      var anchorY = bar ? (bar.getBoundingClientRect().top + curY - 64) : targetY;
+      window.scrollTo({ top: Math.max(0, anchorY), behavior: 'smooth' });
+    }
+  }
+} catch (e) {}
 }
 }
 function crsFocusCourse(country, num) {
