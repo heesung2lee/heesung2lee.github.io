@@ -491,6 +491,20 @@ function F_quoteResult(payload,blob,pdfName,serverId){
  host.appendChild(card);
  F_scrollInView(host);
 }
+var F_qRetry=0;
+/* 서버 접수: 실패 시 2회 재시도, 최종 실패는 손님에게 알림 — 접수 유실 방지 */
+function F_postQuote(payload,L){
+ fetch(QUOTE_API+'/api/quote',{method:'POST',headers:{'Content-Type':'application/json','ngrok-skip-browser-warning':'1'},
+  body:JSON.stringify({ref:payload.ref,refTok:payload.refTok,name:payload.name,contact:payload.contact,raw:payload.raw,lines:payload.lines,details:payload.details,message:payload.message})})
+ .then(function(r){if(!r.ok){var e=new Error('http '+r.status);e.status=r.status;throw e;}F_qRetry=0;return r.json();})
+ .catch(function(err){
+  var st=err&&err.status;
+  /* 4xx(토큰·용량·거부)는 재시도 무의미 — 재시도는 네트워크/5xx만 */
+  if((!st||st>=500) && F_qRetry<2){F_qRetry++;setTimeout(function(){F_postQuote(payload,L);},1500);return;}
+  F_qRetry=0;
+  try{showToast(L?'서버 접수 실패 — PDF는 저장됐어요. 카톡으로 보내주세요':'Server save failed — PDF saved. Please send via Kakao');}catch{}
+ });
+}
 function F_submitQuote(){
  var btn=F_el('quoteBtn');
  var nameEl=F_el('qName');
@@ -503,12 +517,15 @@ function F_submitQuote(){
  if(nameEl){try{nameEl.focus();}catch(e){} F_scrollInView(nameEl);}
  return;
  }
- // 전화번호 또는 이메일 중 하나는 필수
+ // 연락 수단: 전화 · 이메일 · 카톡ID 중 하나면 통과 (카톡ID 오탐 차단 방지)
  var emailRe=/[^\s@]+@[^\s@]+\.[^\s@]+/;
- var phoneRe=/(\+?\d[\d\s-]{7,}\d)/;
- if(!emailRe.test(raw) && !phoneRe.test(raw)){
- if(errEl){errEl.textContent=L?'전화번호 또는 이메일 중 하나를 입력해 주세요':'Enter a phone number or email';errEl.style.display='block';}
-  showToast(L?'전화번호 또는 이메일 중 하나를 입력해 주세요':'Enter a phone number or email');
+ var phoneRe=/\d[\d\s-]{6,}\d/;
+ var kakaoRe=/(카톡|카카오|kakao)\s*[:：]?\s*\S{2,}/i;
+ var tokRe=/^[A-Za-z0-9._-]{3,}$/;
+ var idTok=raw.split(/[\s/·,]+/).some(function(t){return tokRe.test(t);});
+ if(!emailRe.test(raw) && !phoneRe.test(raw) && !kakaoRe.test(raw) && !idTok){
+ if(errEl){errEl.textContent=L?'연락 받으실 수단(카톡ID·이메일·전화)을 적어주세요':'Add one contact: Kakao ID, email, or phone';errEl.style.display='block';}
+  showToast(L?'연락 받으실 수단(카톡ID·이메일·전화)을 적어주세요':'Add one contact: Kakao ID, email, or phone');
   if(nameEl){try{nameEl.focus();}catch(e){} F_scrollInView(nameEl);}
   return;
  }
@@ -530,6 +547,8 @@ function F_submitQuote(){
  F_reserveRef(payload,function(ref,tok){
   payload.ref=ref;
   payload.refTok=tok;
+  /* 이름 없이도 접수되게: 가명(접수번호 기반) 자동 부여 — 입력 때문에 막히지 않게 */
+  if(!payload.name){payload.name='고객-'+ref;}
   if(btn){btn.textContent=L?'PDF 생성 중…':'Generating PDF…';}
   var pdfName='ResonateTour-Quote-'+payload.ref+'.pdf';
   F_canvasToPdf(F_pdfPages(payload)).then(function(blob){
@@ -540,10 +559,7 @@ function F_submitQuote(){
  try{
  var isLive=/(^|\.)resonatetour\.com$/.test(location.hostname);
  if(!isLive) throw new Error('skip-offsite');
-   fetch(QUOTE_API+'/api/quote',{method:'POST',headers:{'Content-Type':'application/json','ngrok-skip-browser-warning':'1'},
-    body:JSON.stringify({ref:payload.ref,refTok:payload.refTok,name:payload.name,contact:payload.contact,lines:payload.lines,details:payload.details,message:payload.message})})
-   .then(function(r){return r.json();})
-   .catch(function(){});
+   F_postQuote(payload,L);
   }catch(e){}
  }).catch(function(){
    if(btn){btn.disabled=false;btn.style.opacity='1';btn.textContent=L?'견적 요청 접수 (PDF 발급)':'Submit quote request (PDF)';}
@@ -552,7 +568,7 @@ function F_submitQuote(){
  });
 }
 /* 카톡 전송: 설문 요약을 클립보드에 복사한 뒤 채널 채팅을 연다 */
-function F_kakaoSend(ev){
+function F_kakaoSend() {
  try{
  var txt='';
   try{ if(typeof F_composeMsg==='function') txt=F_composeMsg(); }catch(_e){}

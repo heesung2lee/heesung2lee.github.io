@@ -3,13 +3,17 @@
  var bar=document.querySelector('#mainNav .nav-mid'); if(!bar) return;
  function sync(page){ var cs=bar.querySelectorAll('.sec-chip'); for(var i=0;i<cs.length;i++){ cs[i].classList.toggle('act', cs[i].dataset.page===page); } }
  window.__secNavSync=sync;
+ /* 내부 경로만 이동 (외부 URL 주입 차단) */
+ function goPath(p){ try{ if(typeof p==='string' && p.charAt(0)==='/' && p.charAt(1)!=='/') location.href=p; }catch(e){} }
 
  function jump(key){
  /* 다른 문서에 있는 섹션이면 실제 페이지로 이동 */
  try{
- if(key==='home' && (window.__DEFAULT_PAGE || !document.getElementById('pg-home'))){ location.href='/'; return; }
-   if(key==='courses' && !document.getElementById('pg-courses')){ location.href='/courses/'; return; }
-   if(key==='gallery' && !document.getElementById('pg-gallery')){ location.href='/'; return; }
+ /* EN 페이지: 코스는 전용 페이지로 이동 (숨김 #pg-courses 때문에 무반응이던 문제, 2026-12-12 QA) */
+ if(key==='courses' && /^\/en(\/|$)/.test(location.pathname)){ goPath('/courses/'); return; }
+ if(key==='home' && (window.__DEFAULT_PAGE || !document.getElementById('pg-home'))){ goPath('/'); return; }
+   if(key==='courses' && !document.getElementById('pg-courses')){ goPath('/courses/'); return; }
+   if(key==='gallery' && !document.getElementById('pg-gallery')){ goPath('/'); return; }
   }catch(e){}
   var now=Date.now();
   if(window.__lastSecJump && now-window.__lastSecJump < 400) return;
@@ -24,10 +28,10 @@
   };
   /* 코스(별도 문서)에서는 다른 섹션을 내부 전환하지 않고 실제 URL 로 이동 */
   if(window.__DEFAULT_PAGE === 'courses'){
-   if(key==='home'){ location.href='/'; return; }
-   if(key==='about'){ location.href='/?go=about'; return; }
-   if(key==='gallery'){ location.href='/?go=gallery'; return; }
-   if(key==='contact'){ location.href='/?go=contact'; return; }
+   if(key==='home'){ goPath('/'); return; }
+   if(key==='about'){ goPath('/?go=about'); return; }
+   if(key==='gallery'){ goPath('/?go=gallery'); return; }
+   if(key==='contact'){ goPath('/?go=contact'); return; }
   }
 
   if(key==='contact'){ nav(key); return; }
@@ -47,7 +51,7 @@
 };
 window.goPlanner=function(){
  try{ if(typeof nav==='function'){ nav('planner'); window.ensurePlannerFrame(); return; } }catch(e){}
- window.location.href='/planner.html';
+ goPath('/planner.html');
 };
 
  bar.addEventListener('touchend', function(e){
