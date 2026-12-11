@@ -4,7 +4,7 @@
  function sync(page){ var cs=bar.querySelectorAll('.sec-chip'); for(var i=0;i<cs.length;i++){ cs[i].classList.toggle('act', cs[i].dataset.page===page); } }
  window.__secNavSync=sync;
  /* 내부 경로만 이동 (외부 URL 주입 차단) */
- function goPath(p){ try{ if(typeof p==='string' && p.charAt(0)==='/' && p.charAt(1)!=='/') location.href=p; }catch(e){} }
+ function goPath(p){ try{ if(typeof p==='string' && p.charAt(0)==='/' && p.charAt(1)!=='/') location.assign(p); }catch{} }
 
  function jump(key){
  /* 다른 문서에 있는 섹션이면 실제 페이지로 이동 */
@@ -14,7 +14,7 @@
  if(key==='home' && (window.__DEFAULT_PAGE || !document.getElementById('pg-home'))){ goPath('/'); return; }
    if(key==='courses' && !document.getElementById('pg-courses')){ goPath('/courses/'); return; }
    if(key==='gallery' && !document.getElementById('pg-gallery')){ goPath('/'); return; }
-  }catch(e){}
+  }catch{}
   var now=Date.now();
   if(window.__lastSecJump && now-window.__lastSecJump < 400) return;
   window.__lastSecJump=now;
@@ -50,7 +50,7 @@
  if(f.getAttribute('src')!==want) f.setAttribute('src', want);
 };
 window.goPlanner=function(){
- try{ if(typeof nav==='function'){ nav('planner'); window.ensurePlannerFrame(); return; } }catch(e){}
+ try{ if(typeof nav==='function'){ nav('planner'); window.ensurePlannerFrame(); return; } }catch{}
  goPath('/planner.html');
 };
 
