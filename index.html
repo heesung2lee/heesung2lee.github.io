@@ -3,7 +3,7 @@
 <head>
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RE3C1EHBY5"></script>
-<script src="/assets/inline-01.js?v=84ad6888"></script>
+<script defer src="/assets/inline-01.js?v=84ad6888"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
@@ -139,7 +139,7 @@
  
 </nav>
 
-<script src="/assets/inline-02.js?v=20261212c"></script>
+<script defer src="/assets/inline-02.js?v=20261212c"></script>
 
 
 
@@ -383,6 +383,7 @@
 <textarea id="qMsg" rows="3"></textarea></div>
 </div>
 <div class="sendrow" style="display:grid;gap:10px;margin-top:18px">
+<label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0 8px;font-size:12px;color:#5c6e80;line-height:1.5"><input type="checkbox" id="qAgree" style="margin-top:2px;width:16px;height:16px;flex:0 0 auto"><span class="ko">입력하신 정보는 견적 안내 목적으로만 사용되며 목적 달성 후 파기됩니다. <a href="/privacy.html" target="_blank" rel="noopener" style="color:#1a3450;text-decoration:underline">개인정보처리방침</a> (필수)</span><span class="en">Your details are used only to prepare your quote and deleted afterwards. <a href="/privacy.html" target="_blank" rel="noopener" style="color:#1a3450;text-decoration:underline">Privacy Policy</a> (required)</span></label>
 <button class="cta" id="quoteBtn" onclick="F_submitQuote()" style="display:block;width:100%;border:none;border-radius:10px;padding:15px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;background:#16213e;color:#fff"><span class="ko">견적 요청 접수 (PDF 발급)</span><span class="en">Submit quote request (PDF)</span></button>
 <div id="quoteDone" style="display:none;border:1.5px solid #16213e;border-radius:12px;padding:16px;background:#f7f8fb;font-size:13.5px;line-height:1.7"></div>
 <a class="cta kakao" id="kakaoBtn2" href="https://pf.kakao.com/_xkpxjmX" target="_blank" rel="noopener" onclick="F_kakaoSend(event)" style="display:block;text-align:center;border-radius:10px;padding:15px;font-size:15px;font-weight:700;text-decoration:none;background:#fee500;color:#3c1e1e"><span class="ko">카톡으로 견적 요청 보내기</span><span class="en">Send quote request via KakaoTalk</span></a>
@@ -393,12 +394,12 @@
  </div>
  </div>
  
- <script src="state.js?v=20261103a"></script>
- <script src="cards.js?v=20261103a"></script>
-<script src="maps.js?v=e99c5b57"></script>
-<script src="quiz.js?v=20261212c"></script>
-<script src="/assets/inline-03.js?v=20261211a"></script>
- <script src="/assets/inline-04.js?v=e5f00e0e"></script> </div>
+ <script defer src="state.js?v=20261103a"></script>
+ <script defer src="cards.js?v=20261103a"></script>
+<script defer src="maps.js?v=e99c5b57"></script>
+<script defer src="quiz.js?v=20261212c"></script>
+<script defer src="/assets/inline-03.js?v=20261211a"></script>
+ <script defer src="/assets/inline-04.js?v=e5f00e0e"></script> </div>
 
 
 </div>
@@ -421,7 +422,16 @@
  </div>
  </div>
 
- <div class="contact-faq" style="padding:0 52px;margin-top:-20px">
+ <div class="contact-form" style="max-width:560px;margin:0 auto 24px;padding:0 52px">
+<h3 style="font-size:16px;margin:0 0 10px"><span class="ko">빠른 문의</span><span class="en">Quick inquiry</span></h3>
+<input id="cName" placeholder="이름 (선택)" style="width:100%;padding:12px 14px;margin-bottom:8px;border:1.5px solid var(--line);border-radius:10px;font-size:14px;box-sizing:border-box">
+<input id="cContact" placeholder="카톡ID · 이메일 · 전화 (필수)" style="width:100%;padding:12px 14px;margin-bottom:8px;border:1.5px solid var(--line);border-radius:10px;font-size:14px;box-sizing:border-box">
+<textarea id="cMsg" rows="3" placeholder="인원 · 시기 · 궁금한 점" style="width:100%;padding:12px 14px;margin-bottom:8px;border:1.5px solid var(--line);border-radius:10px;font-size:14px;box-sizing:border-box"></textarea>
+<label style="display:flex;gap:8px;align-items:flex-start;margin:4px 0 10px;font-size:12px;color:#5c6e80"><input type="checkbox" id="cAgree" style="margin-top:2px;width:16px;height:16px;flex:0 0 auto"><span class="ko">개인정보 수집·이용에 동의합니다 (필수)</span><span class="en">I agree to the collection and use of my details (required)</span></label>
+<button onclick="F_contactSubmit()" style="width:100%;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;background:#16213e;color:#fff;cursor:pointer"><span class="ko">문의 보내기</span><span class="en">Send inquiry</span></button>
+<p style="font-size:11.5px;color:#6b6b6b;margin-top:8px"><span class="ko">카톡 상담 @레조네이트투어 · 0507-1457-9633</span><span class="en">KakaoTalk · 0507-1457-9633</span></p>
+</div>
+<div class="contact-faq" style="padding:0 52px;margin-top:-20px">
  <div class="faq-head-row">
  <h2 style="font-size:20px;font-weight:700;letter-spacing:-.01em;margin:0"><span class="ko">자주 묻는 질문</span><span class="en">FAQ</span></h2>
  <div class="faq-cats">
@@ -514,10 +524,10 @@
  <div class="footer-biz"><span class="ko">레조네이트투어 (Resonate Tour) · 대표: LEE HEE SUNG (이희성)<br>부산 해운대구 세실로 79, 9층 23호 · 사업자 496-16-02952 · 통신판매 제2026-부산해운대-1252호 · 관광사업(국내외여행업) 등록 제2026-000003호 · resonatetourclub@gmail.com · 0507-1457-9633</span><span class="en">Resonate Tour · Representative: LEE HEE SUNG<br>9F #23, 79 Sesil-ro, Haeundae-gu, Busan · Biz No. 496-16-02952 · Online Sales No. 2026-Busan Haeundae-1252 · Travel Business Reg. No. 2026-000003 · resonatetourclub@gmail.com · Tel: 0507-1457-9633</span></div>
 </footer>
  
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin="anonymous"></script>
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<script defer src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin="anonymous"></script>
 
-<script src="/assets/inline-05.js?v=95b8b050"></script>
+<script defer src="/assets/inline-05.js?v=95b8b050"></script>
  
 <div id="logo-preview">
  <img decoding="async" src="images/logo-card.png?v=20261021" srcset="images/logo-card-480.webp 480w" sizes="(max-width: 768px) 100vw, 50vw" width="270" height="270" alt="Resonate Tour">
@@ -527,21 +537,21 @@
 <!-- #53 KakaoTalk floating button — 제거됨(2026-08) -->
 <!-- Hero fly-in: CSS only, spotlight removed 2026-10-01 -->
 
-<script src="/assets/inline-06.js?v=30fe34f8"></script>
+<script defer src="/assets/inline-06.js?v=30fe34f8"></script>
 
-<script src="/assets/inline-07.js?v=1a12d1c7"></script>
+<script defer src="/assets/inline-07.js?v=1a12d1c7"></script>
 
-<script src="/assets/inline-08.js?v=f2076996"></script>
+<script defer src="/assets/inline-08.js?v=f2076996"></script>
 
-<script src="/assets/inline-09.js?v=b0850ab4"></script>
+<script defer src="/assets/inline-09.js?v=b0850ab4"></script>
 
-<script src="/assets/inline-10.js?v=6a3b6157"></script>
+<script defer src="/assets/inline-10.js?v=6a3b6157"></script>
 
-<script src="/assets/inline-11.js?v=d9b266da"></script>
-<script src="/assets/inline-12.js?v=ba61006d"></script>
-<script src="/assets/inline-13.js?v=983da338"></script>
-<script src="/assets/inline-14.js?v=8067f9df"></script>
-<script src="/assets/inline-15.js?v=b1da0b22"></script>
-<script src="/assets/inline-17.js?v=15ef906e"></script>
+<script defer src="/assets/inline-11.js?v=d9b266da"></script>
+<script defer src="/assets/inline-12.js?v=ba61006d"></script>
+<script defer src="/assets/inline-13.js?v=983da338"></script>
+<script defer src="/assets/inline-14.js?v=8067f9df"></script>
+<script defer src="/assets/inline-15.js?v=b1da0b22"></script>
+<script defer src="/assets/inline-17.js?v=15ef906e"></script>
 </body>
 </html>

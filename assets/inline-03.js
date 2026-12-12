@@ -505,12 +505,38 @@ function F_postQuote(payload,L){
   try{showToast(L?'서버 접수 실패 — PDF는 저장됐어요. 카톡으로 보내주세요':'Server save failed — PDF saved. Please send via Kakao');}catch{}
  });
 }
+function F_contactSubmit(){
+ var L=curLang==='ko';
+ var name=(F_el('cName')&&F_el('cName').value||'').trim();
+ var contact=(F_el('cContact')&&F_el('cContact').value||'').trim();
+ var msg=(F_el('cMsg')&&F_el('cMsg').value||'').trim();
+ var agree=F_el('cAgree');
+ if(agree && !agree.checked){ showToast(L?'개인정보 수집·이용에 동의해 주세요':'Please agree to the privacy terms'); return; }
+ var emailRe=/[^\s@]+@[^\s@]+\.[^\s@]+/, phoneRe=/\d[\d\s-]{6,}\d/, kakaoRe=/(카톡|카카오|kakao)\s*[:：]?\s*\S{2,}/i, tokRe=/^[A-Za-z0-9._-]{3,}$/;
+ var idTok=contact.split(/[\s/·,]+/).some(function(t){return tokRe.test(t);});
+ if(!contact || (!emailRe.test(contact) && !phoneRe.test(contact) && !kakaoRe.test(contact) && !idTok)){
+  showToast(L?'연락 받으실 수단(카톡ID·이메일·전화)을 적어주세요':'Add one contact: Kakao ID, email, or phone'); return;
+ }
+ var raw=name?(name+' / '+contact):contact;
+ F_reserveRef({raw:raw},function(ref,tok){
+  F_postQuote({ref:ref,refTok:tok,name:name||('고객-'+ref),contact:contact,raw:raw,lines:[],details:[],message:msg},L);
+  showToast(L?'문의가 접수됐어요 — 곷 연락드릴게요':'Received — we will contact you shortly');
+  if(F_el('cMsg')) F_el('cMsg').value='';
+ });
+}
 function F_submitQuote(){
  var btn=F_el('quoteBtn');
  var nameEl=F_el('qName');
  var raw=(nameEl&&nameEl.value||'').trim();
  var L=curLang==='ko';
  var errEl=document.getElementById('qNameErr');
+ /* 개인정보 수집·이용 동의 필수 (법정 고지) */
+ var _agree=document.getElementById('qAgree');
+ if(_agree && !_agree.checked){
+  showToast(L?'개인정보 수집·이용에 동의해 주세요':'Please agree to the privacy terms');
+  try{F_scrollInView(_agree);}catch(_e){}
+  return;
+ }
  if(!raw){
   if(errEl)errEl.style.display='block';
   showToast(L?'이름 / 연락처를 입력해 주세요':'Please enter name / contact');
