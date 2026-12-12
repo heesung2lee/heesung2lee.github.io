@@ -2564,3 +2564,7 @@ html[data-lang="ko"] .crs-hero-sub{text-wrap:pretty}
 .mf-quote small{color:#6d6a5a}
 .footer-biz{color:var(--dim-ink)}
 .leaflet-control-attribution a{color:#4f5b6b!important}
+
+/* round6: 지도 클러스터 실측 40 → 44 (히트영역이 아니라 박스 자체) */
+.marker-cluster{width:44px!important;height:44px!important;margin-left:-2px!important;margin-top:-2px!important}
+#lcDropdown .lc-option{min-height:44px}
