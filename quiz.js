@@ -104,11 +104,18 @@ function F_qpick(o){
  var fr=F_el('qfree');
  var pel=F_el('personaOpts');
  var persona=pel?[].slice.call(pel.querySelectorAll('.opt.sel')).map(function(x){var k=x.querySelector('.ko');return (k?k.textContent:x.textContent).trim();}):[];
- if(Array.isArray(o)){
-  var kos=o.map(function(x){return x[0];});
-  F_answers[F_ansKey()]={ko:kos.join(', '),en:kos.join(', '),multi:kos,free:fr?fr.value.trim():'',persona:persona};
- } else {
+ /* 2026-12-12 QA fix: 단일 선택지도 배열(['ko','en'])이라 이전엔 다중으로 오판됨
+    → x[0]이 첫 글자만 남아 "골, G" 처럼 저장되던 버그.
+    쌍(2개 문자열)은 단일로, 그 외 배열은 다중으로 구분한다. */
+ var isPair = Array.isArray(o) && o.length===2 && typeof o[0]==='string' && typeof o[1]==='string';
+ if(isPair){
   F_answers[F_ansKey()]={ko:o[0],en:o[1],free:fr?fr.value.trim():'',persona:persona};
+ } else if(Array.isArray(o)){
+  var kos=o.map(function(x){return Array.isArray(x)?x[0]:String(x);});
+  var ens=o.map(function(x){return Array.isArray(x)?(x[1]||x[0]):String(x);});
+  F_answers[F_ansKey()]={ko:kos.join(', '),en:ens.join(', '),multi:kos,free:fr?fr.value.trim():'',persona:persona};
+ } else {
+  F_answers[F_ansKey()]={ko:String(o),en:String(o),free:fr?fr.value.trim():'',persona:persona};
  }
  var bank=F_QBANK[F_flow[F_fi]];
  if(F_qi<bank.length-1){F_qi++;F_renderQ();}
