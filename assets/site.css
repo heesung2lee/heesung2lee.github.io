@@ -2536,3 +2536,31 @@ html[data-lang="ko"] .crs-hero-sub{text-wrap:pretty}
   #pg-courses .filter-bar .country-tab{min-height:36px;display:inline-flex;align-items:center}
   #pg-courses .region-tab{min-height:36px;display:inline-flex;align-items:center}
 }
+
+/* ══ 접근성 패스 (2026-12-12 QA round5) ═══════════════════════════════
+   실측(390×844, 라이브): 터치 타겟 44px 미달 34개 / 본문 대비 AA 미달 6종.
+   시각 디자인은 유지하고 히트영역·텍스트 색만 보정한다. */
+:root{--gold-ink:#8a6a12;--slate-ink:#59657a;--dim-ink:#61666d}
+/* 1) 터치 타겟 ≥44×44 */
+.nav-logo-btn{min-width:44px;min-height:44px}
+.btn-lang{min-height:44px}
+.sec-chip,#mainNav .sec-chip{min-height:44px}
+.kakao-pill{min-height:44px}
+.footer-links button,.footer-links a{min-height:44px;display:inline-flex;align-items:center}
+#pg-courses .filter-bar .country-tab,#pg-courses .region-tab{display:inline-flex;align-items:center;min-height:44px}
+#pg-courses .filter-bar .country-tab{justify-content:center}
+.leaflet-control-zoom a{width:44px!important;height:44px!important;line-height:42px!important}
+.course-marker{position:relative}
+.course-marker::before{content:'';position:absolute;inset:-7px;border-radius:50%}
+.marker-cluster{position:relative}
+.marker-cluster::before{content:'';position:absolute;inset:-4px;border-radius:50%}
+.leaflet-control-attribution a{display:inline-block;padding:6px 2px;min-height:24px}
+/* 2) 텍스트 대비 (본문 4.5:1, 24px+ 3:1) */
+.btn-lang{color:var(--gold-ink)}
+#mainNav.hero-mode .btn-lang,#mainNav.hero-mode .btn-lang span{color:rgba(255,255,255,.95)}
+#pg-courses .course-num,#pg-courses .why b,#pg-courses .sig b{color:var(--gold-ink)}
+.ci-lbl{color:var(--slate-ink)}
+.mf-eye,.mf-state em{color:var(--gold-ink)}
+.mf-quote small{color:#6d6a5a}
+.footer-biz{color:var(--dim-ink)}
+.leaflet-control-attribution a{color:#4f5b6b!important}
