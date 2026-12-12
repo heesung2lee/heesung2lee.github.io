@@ -400,7 +400,7 @@ var cluster = (typeof L.markerClusterGroup === 'function')
  ? L.markerClusterGroup({maxClusterRadius:46, disableClusteringAtZoom:11, showCoverageOnHover:false, spiderfyOnMaxZoom:true})
  : null;
 courses.forEach(function(c) {
-var icon = L.divIcon({className:'course-marker-icon', html:'<div class="course-marker">'+c.num+'</div>', iconSize:[28,28], iconAnchor:[14,14], popupAnchor:[0,-16]});
+var icon = L.divIcon({className:'course-marker-icon', html:'<div class="course-pin"><span>'+c.num+'</span></div>', iconSize:[32,40], iconAnchor:[16,38], popupAnchor:[0,-34]});
 var mk = attachMarkerTap(L.marker([c._lat!=null?c._lat:c.lat, c._lng!=null?c._lng:c.lng], {icon:icon}));
 if(cluster) mk.addTo(cluster); else mk.addTo(map);
 mk
@@ -408,7 +408,7 @@ mk
 });
 if(cluster) map.addLayer(cluster);
 var bounds = L.latLngBounds(courses.map(function(c){ return [c.lat, c.lng]; }));
-map.fitBounds(bounds, {padding:[40,40]});
+map.fitBounds(bounds, {padding:[56,56], maxZoom:11});
 // PC: Ctrl + 마우스휠 줌 (일반 휠은 페이지 스크롤 유지)
 (function(){
 var el = map.getContainer();
@@ -438,8 +438,8 @@ crsInitMaps();
 crsSwitch('usa', true);
 if (document.getElementById('crsMapKr') && !crsMapKr) crsInitKrMap();
 setTimeout(function() {
-if (crsMapUsa) { crsMapUsa.invalidateSize(); crsMapUsa.fitBounds(crsUsaBounds, {padding:[40,40]}); }
-if (crsMapCan) { crsMapCan.invalidateSize(); crsMapCan.fitBounds(crsCanBounds, {padding:[40,40]}); }
+if (crsMapUsa) { crsMapUsa.invalidateSize(); crsMapUsa.fitBounds(crsUsaBounds, {padding:[56,56], maxZoom:11}); }
+if (crsMapCan) { crsMapCan.invalidateSize(); crsMapCan.fitBounds(crsCanBounds, {padding:[56,56], maxZoom:11}); }
 }, 80);
 // reveal cards already in viewport
 document.querySelectorAll('#pg-courses .course-card').forEach(function(card) {
@@ -469,7 +469,7 @@ var KR_MARKERS = [
 var bounds = [];
 KR_MARKERS.forEach(function(c) {
 bounds.push([c.lat, c.lng]);
-var icon = L.divIcon({className:'course-marker-icon', html:'<div class="course-marker">'+c.num+'</div>', iconSize:[28,28], iconAnchor:[14,14], popupAnchor:[0,-16]});
+var icon = L.divIcon({className:'course-marker-icon', html:'<div class="course-pin"><span>'+c.num+'</span></div>', iconSize:[32,40], iconAnchor:[16,38], popupAnchor:[0,-34]});
 var KRC = (typeof L.markerClusterGroup === 'function') ? (window.__krCluster || (window.__krCluster = L.markerClusterGroup({maxClusterRadius:46, disableClusteringAtZoom:11, showCoverageOnHover:false}))) : null;
 var kmk = attachMarkerTap(L.marker([c._lat!=null?c._lat:c.lat, c._lng!=null?c._lng:c.lng], {icon:icon}));
 if (KRC) kmk.addTo(KRC); else kmk.addTo(map);
@@ -557,8 +557,8 @@ crsRegion(c === 'usa' ? 'usa1' : (c === 'canada' ? 'canada1' : 'kr1'), true);
 crsInitMaps();
 if (c === 'kr') crsInitKrMap();
 setTimeout(function() {
-if (c==='usa' && crsMapUsa) { crsMapUsa.invalidateSize(); crsMapUsa.fitBounds(crsUsaBounds, {padding:[40,40]}); }
-if (c==='canada' && crsMapCan) { crsMapCan.invalidateSize(); crsMapCan.fitBounds(crsCanBounds, {padding:[40,40]}); }
+if (c==='usa' && crsMapUsa) { crsMapUsa.invalidateSize(); crsMapUsa.fitBounds(crsUsaBounds, {padding:[56,56], maxZoom:11}); }
+if (c==='canada' && crsMapCan) { crsMapCan.invalidateSize(); crsMapCan.fitBounds(crsCanBounds, {padding:[56,56], maxZoom:11}); }
 if (c==='kr' && crsMapKr) { crsMapKr.invalidateSize(); crsMapKr.fitBounds(crsKrBounds, {padding:[30,30]}); }
 }, 100);
 if (!noScroll) {
