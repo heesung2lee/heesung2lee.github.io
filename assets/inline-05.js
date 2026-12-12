@@ -1147,6 +1147,9 @@ function buildGalleryVideos() {
  function initYTPlayer() {
  var pod = document.getElementById('journeyPlayer');
  if (!pod || ytPlayer) return;
+ /* 2026-12-12 QA: 화면에 보이지 않는(0x0) 플레이어에 1.4MB 자동재생하던 문제.
+    보이는 크기가 없으면 초기화하지 않는다. */
+ try{ var _r = pod.getBoundingClientRect(); if (_r.height < 80 || _r.width < 80) return; }catch(e){}
  if (typeof HOME_VIDEOS === 'undefined' || !HOME_VIDEOS.length) return;
  landingVideoIdx = 0;
  updateJourneyCounter();
