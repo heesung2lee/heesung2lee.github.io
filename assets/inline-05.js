@@ -699,9 +699,15 @@ if (_sh) _sh.classList.remove('visible');
  
 /* ── HAMBURGER SHEET ── */
 function openHam() {
- document.getElementById('ham-sheet').classList.add('open');
- document.getElementById('ham-overlay').classList.add('open');
+ var hs = document.getElementById('ham-sheet'), ho = document.getElementById('ham-overlay');
+ if (hs) hs.removeAttribute('inert');
+ if (ho) ho.removeAttribute('inert');
+ hs.classList.add('open');
+ ho.classList.add('open');
  document.body.style.overflow = 'hidden';
+ document.addEventListener('keydown', hamEsc);
+ var firstBtn = hs.querySelector('button:not(.ham-item-disabled)');
+ if (firstBtn) { try { firstBtn.focus(); } catch (e) {} }
  
  // Overlay — tap outside to close (bypass drag-track preventDefault)
  var ov = document.getElementById('ham-overlay');
@@ -716,10 +722,16 @@ function openHam() {
  };
  });
 }
+function hamEsc(e) { if (e.key === 'Escape') { e.preventDefault(); closeHam(); } }
 function closeHam() {
- document.getElementById('ham-sheet').classList.remove('open');
- document.getElementById('ham-overlay').classList.remove('open');
+ var hs = document.getElementById('ham-sheet'), ho = document.getElementById('ham-overlay');
+ hs.classList.remove('open');
+ ho.classList.remove('open');
+ /* 닫힌 드로어로 키보드 포커스가 들어가지 않게 (WCAG 2.4.7) */
+ hs.setAttribute('inert', '');
+ ho.setAttribute('inert', '');
  document.body.style.overflow = '';
+ document.removeEventListener('keydown', hamEsc);
 }
  
  
@@ -1909,3 +1921,10 @@ function renderAllCourseInfo() {
 
 
 
+
+/* 초기 상태: 닫힌 드로어는 포커스 대상에서 제외 */
+document.addEventListener('DOMContentLoaded', function () {
+ var hs = document.getElementById('ham-sheet'), ho = document.getElementById('ham-overlay');
+ if (hs && !hs.classList.contains('open')) hs.setAttribute('inert', '');
+ if (ho && !ho.classList.contains('open')) ho.setAttribute('inert', '');
+});
