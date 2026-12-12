@@ -67,6 +67,10 @@ h1 { font-size:2em; font-weight:700; color:#fff; }
 
 .leaflet-container { background:#0b1420; font-family:-apple-system,sans-serif; }
 .leaflet-control-zoom a { background:#101c30!important; color:#e8e6e1!important; border-color:#1e3050!important; }
+.leaflet-control-zoom a { width:44px!important; height:44px!important; line-height:42px!important; }
+.course-marker { position:relative; }
+.leaflet-marker-icon .course-marker { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); }
+.course-marker::before { content:''; position:absolute; inset:-8px; border-radius:50%; }
 .leaflet-popup-content-wrapper { background:#101c30!important; color:#e8e6e1!important; border-radius:10px!important; border:1px solid #1e3050!important; }
 .leaflet-popup-tip { background:#101c30!important; }
 .course-marker { width:28px; height:28px; border-radius:50%; background:#d4af37; border:3px solid #0b1420; color:#0b1420; font-weight:700; font-size:12px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 10px rgba(212,175,55,.4); cursor:pointer; }
@@ -282,7 +286,7 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy
 var krBounds=[];
 allMarkers.forEach(function(c){
   krBounds.push([c.lat,c.lng]);
-  var icon=L.divIcon({className:'',html:'<div class="course-marker">'+c.num+'</div>',iconSize:[28,28],iconAnchor:[14,14],popupAnchor:[0,-16]});
+  var icon=L.divIcon({className:'',html:'<div class="course-marker">'+c.num+'</div>',iconSize:[44,44],iconAnchor:[22,22],popupAnchor:[0,-22]});
   var marker=L.marker([c.lat,c.lng],{icon:icon}).addTo(mapKorea)
     .bindPopup('<b>'+c.name+'</b><br><a href="#course-'+c.num+'" style="color:#d4af37;font-size:11px;text-decoration:none;border-bottom:1px dotted #d4af37">→ 코스 정보 보기</a><br><span style="font-size:11px;color:#8090a8">'+c.loc+'</span>');
   marker.on('popupopen',function(){

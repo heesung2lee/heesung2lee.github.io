@@ -692,7 +692,7 @@ function createMap(containerId, courses, center, zoom) {
     });
     var m = L.marker([c.lat, c.lng], {icon: icon}).addTo(map)
       .bindPopup('<b>'+c.name+'</b><br>'+c.loc+'<br><span style="font-size:11px;color:#8899b4">'+c.info+'</span>');
-    m.bindPopup('<b>'+c.name+'</b><br>'+c.loc+'<br><span style="font-size:11px;color:#8899b4">'+c.info+'</span><br><a href="javascript:void(0)" onclick="scrollToCourse('' + c.country + '', ' + c.num + ')" style="color:#d4af37;font-size:11px;text-decoration:underline">코스 상세 보기 →</a>');
+    m.bindPopup('<b>'+c.name+'</b><br>'+c.loc+'<br><span style="font-size:11px;color:#8899b4">'+c.info+'</span><br><a href="javascript:void(0)" onclick="scrollToCourse(&quot;' + c.country + '&quot;, ' + c.num + ')" style="color:#d4af37;font-size:11px;text-decoration:underline">코스 상세 보기 →</a>');
   });
 
   L.control.scale({position:'bottomright', imperial:true, metric:true}).addTo(map);

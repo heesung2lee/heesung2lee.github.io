@@ -495,7 +495,7 @@ var F_qRetry=0;
 /* 서버 접수: 실패 시 2회 재시도, 최종 실패는 손님에게 알림 — 접수 유실 방지 */
 function F_postQuote(payload,L,onOk){
  fetch(QUOTE_API+'/api/quote',{method:'POST',headers:{'Content-Type':'application/json','ngrok-skip-browser-warning':'1'},
-  body:JSON.stringify({ref:payload.ref,refTok:payload.refTok,name:payload.name,contact:payload.contact,raw:payload.raw,lines:payload.lines,details:payload.details,message:payload.message})})
+  body:JSON.stringify({ref:payload.ref,refTok:payload.refTok,name:payload.name,contact:payload.contact,raw:payload.raw,lines:payload.lines,details:payload.details,message:payload.message,consent:payload.consent===true,consentAt:payload.consentAt||null,policyVersion:payload.policyVersion||null})})
  .then(function(r){if(!r.ok){var e=new Error('http '+r.status);e.status=r.status;throw e;}F_qRetry=0;try{if(onOk)onOk();}catch(e){}return r.json();})
  .catch(function(err){
   var st=err&&err.status;
@@ -520,7 +520,7 @@ function F_contactSubmit(){
  var raw=name?(name+' / '+contact):contact;
  F_reserveRef({raw:raw},function(ref,tok){
   showToast(L?'문의 접수 중…':'Sending…');
-  F_postQuote({ref:ref,refTok:tok,name:name||('고객-'+ref),contact:contact,raw:raw,lines:[],details:[],message:msg,consent:true},L,function(){
+  F_postQuote({ref:ref,refTok:tok,name:name||('고객-'+ref),contact:contact,raw:raw,lines:[],details:[],message:msg,consent:(function(){var a=document.getElementById('cAgree');return !!(a&&a.checked);})(),consentAt:new Date().toISOString(),policyVersion:'2026-12-11'},L,function(){
    showToast(L?'문의가 접수됐어요 — 곧 연락드릴게요':'Received — we will contact you shortly');
    if(F_el('cMsg')) F_el('cMsg').value='';
   });
@@ -565,7 +565,9 @@ function F_submitQuote(){
  var payload={
   raw:raw,name:name,contact:contact,
   ref:null,
-  consent:true,
+  consent:(function(){var a=document.getElementById('qAgree');return !!(a&&a.checked);})(),
+  consentAt:new Date().toISOString(),
+  policyVersion:'2026-12-11',
   when:F_fmtDate(new Date()),
   lines:(typeof F_composeMsg==='function'?F_composeMsg().split('\n'):[]),
   qa:(typeof F_quoteQA==='function'?F_quoteQA():[]),
