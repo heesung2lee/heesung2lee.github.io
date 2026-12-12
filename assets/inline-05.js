@@ -1928,3 +1928,15 @@ document.addEventListener('DOMContentLoaded', function () {
  if (hs && !hs.classList.contains('open')) hs.setAttribute('inert', '');
  if (ho && !ho.classList.contains('open')) ho.setAttribute('inert', '');
 });
+
+/* 저장된 언어 복원 (2026-12-12): EN 선택 후 새로고침해도 영어 유지.
+   /en/ 경로는 URL이 언어를 결정하므로 건드리지 않는다. */
+document.addEventListener('DOMContentLoaded', function () {
+ try {
+  var isEnPath = /^\/en(\/|$)/.test(location.pathname);
+  if (curLang === 'en' && !isEnPath) {
+   document.documentElement.setAttribute('data-lang', 'en');
+   if (typeof _applyLang === 'function') _applyLang('en');
+  }
+ } catch (e) {}
+});
