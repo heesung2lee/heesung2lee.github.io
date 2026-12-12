@@ -88,7 +88,7 @@ function F_prefillFromQuiz(){
   if(mk){var v=F_selOpt('mixOpts',mk);if(v){F_answers.mix=v;var mb=document.getElementById('mixBlock');if(mb)mb.style.display='none';}}
   echo.push((L?'⛳ 골프 비중: ':'⛳ Golf mix: ')+qmix);
  }
- if(F_flow.indexOf('travel')>=0){var tr=F_travelTop5();echo.push((L?'🧭 성향: ':'🧭 Persona: ')+tr.code);}
+ if(F_flow.indexOf('travel')>=0){var tr=F_travelTop5();echo.push((L?'🧭 성향: ':'🧭 Persona: ')+(tr.label||tr.name||tr.ko||''));}
  if(F_flow.indexOf('food')>=0){echo.push((L?'🍷 미식: ':'🍷 Food: ')+F_gVal('food',0)+' / '+F_gVal('food',4));}
  var e=F_el('quizEcho');
  if(e)e.innerHTML=echo.length?((L?'위 테스트에서 이미 답한 내용: ':'Already answered in quiz: ')+echo.join(' · ')) : '';
@@ -98,8 +98,8 @@ function F_partyInput(el){var n=parseInt(el.value,10);if(n>=1&&n<=99){F_answers.
 function F_backToStart(){var mb=document.getElementById('mixBlock');if(mb)mb.style.display='';F_show('s0');}
 function F_themePick(el){el.classList.toggle('sel');var vals=[].slice.call(document.querySelectorAll('#finderModal #themes .theme.sel')).map(function(o){return o.dataset.v;});F_answers.theme=vals.join(', ');F_updateKakao();}
 function F_airPick(el,v){var p=el.parentElement;p.querySelectorAll('.opt').forEach(function(o){o.classList.remove('sel')});el.classList.add('sel');F_answers.air=v==='with'?'항공 포함':'항공 제외';F_el('airDetail').style.display=v==='with'?'':'none';F_updateKakaoSafe();}
-function F_singlePick(el,grp){var p=el.parentElement;p.querySelectorAll('.opt').forEach(function(o){o.classList.remove('sel')});el.classList.add('sel');F_answers[grp]=el.textContent.trim();F_updateKakao();}
-function F_multiPick(el,grp){var p=el.parentElement;var t=el.textContent;var isNone=t.indexOf('해당 없음')>=0||t.indexOf('None')>=0;if(isNone){var was=el.classList.contains('sel');p.querySelectorAll('.opt').forEach(function(o){o.classList.remove('sel')});if(!was)el.classList.add('sel');}else{el.classList.toggle('sel');p.querySelectorAll('.opt').forEach(function(o){var ot=o.textContent;if(ot.indexOf('해당 없음')>=0||ot.indexOf('None')>=0)o.classList.remove('sel');});}var vals=[].slice.call(p.querySelectorAll('.opt.sel')).map(function(o){return o.textContent.trim();});F_answers[grp]=vals.join(', ');if(grp==='date')F_toggleAssist();F_updateKakao();}
+function F_singlePick(el,grp){var p=el.parentElement;p.querySelectorAll('.opt').forEach(function(o){o.classList.remove('sel')});el.classList.add('sel');var _k1=el.querySelector('.ko');F_answers[grp]=(_k1?_k1.textContent:el.textContent).trim();F_updateKakao();}
+function F_multiPick(el,grp){var p=el.parentElement;var t=el.textContent;var isNone=t.indexOf('해당 없음')>=0||t.indexOf('None')>=0;if(isNone){var was=el.classList.contains('sel');p.querySelectorAll('.opt').forEach(function(o){o.classList.remove('sel')});if(!was)el.classList.add('sel');}else{el.classList.toggle('sel');p.querySelectorAll('.opt').forEach(function(o){var ot=o.textContent;if(ot.indexOf('해당 없음')>=0||ot.indexOf('None')>=0)o.classList.remove('sel');});}var vals=[].slice.call(p.querySelectorAll('.opt.sel')).map(function(o){var k=o.querySelector('.ko');return (k?k.textContent:o.textContent).trim();});F_answers[grp]=vals.join(', ');if(grp==='date')F_toggleAssist();F_updateKakao();}
 function F_toggleAssist(){var w=F_el('assistWrap');if(!w)return;var txt=F_answers.date||'';var fam=txt.indexOf('6~8')>=0||txt.indexOf('Jun')>=0||txt.indexOf('여름')>=0||txt.indexOf('summer')>=0;w.style.display=fam?'':'none';if(!fam){F_answers.assist=null;var ao=F_el('assistOpts');if(ao)ao.querySelectorAll('.opt').forEach(function(o){o.classList.remove('sel')});}}
 function F_actToggle(el){el.classList.toggle('on');var n=document.querySelectorAll('#finderModal .act-item.on').length;var e=F_el('cardCount');if(e)e.textContent=curLang==='ko'?n+'개 선택됨':n+' selected';F_updateKakao();}
 
@@ -493,10 +493,10 @@ function F_quoteResult(payload,blob,pdfName,serverId){
 }
 var F_qRetry=0;
 /* 서버 접수: 실패 시 2회 재시도, 최종 실패는 손님에게 알림 — 접수 유실 방지 */
-function F_postQuote(payload,L){
+function F_postQuote(payload,L,onOk){
  fetch(QUOTE_API+'/api/quote',{method:'POST',headers:{'Content-Type':'application/json','ngrok-skip-browser-warning':'1'},
   body:JSON.stringify({ref:payload.ref,refTok:payload.refTok,name:payload.name,contact:payload.contact,raw:payload.raw,lines:payload.lines,details:payload.details,message:payload.message})})
- .then(function(r){if(!r.ok){var e=new Error('http '+r.status);e.status=r.status;throw e;}F_qRetry=0;return r.json();})
+ .then(function(r){if(!r.ok){var e=new Error('http '+r.status);e.status=r.status;throw e;}F_qRetry=0;try{if(onOk)onOk();}catch(e){}return r.json();})
  .catch(function(err){
   var st=err&&err.status;
   /* 4xx(토큰·용량·거부)는 재시도 무의미 — 재시도는 네트워크/5xx만 */
@@ -519,9 +519,11 @@ function F_contactSubmit(){
  }
  var raw=name?(name+' / '+contact):contact;
  F_reserveRef({raw:raw},function(ref,tok){
-  F_postQuote({ref:ref,refTok:tok,name:name||('고객-'+ref),contact:contact,raw:raw,lines:[],details:[],message:msg},L);
-  showToast(L?'문의가 접수됐어요 — 곧 연락드릴게요':'Received — we will contact you shortly');
-  if(F_el('cMsg')) F_el('cMsg').value='';
+  showToast(L?'문의 접수 중…':'Sending…');
+  F_postQuote({ref:ref,refTok:tok,name:name||('고객-'+ref),contact:contact,raw:raw,lines:[],details:[],message:msg,consent:true},L,function(){
+   showToast(L?'문의가 접수됐어요 — 곧 연락드릴게요':'Received — we will contact you shortly');
+   if(F_el('cMsg')) F_el('cMsg').value='';
+  });
  });
 }
 function F_submitQuote(){
@@ -563,6 +565,7 @@ function F_submitQuote(){
  var payload={
   raw:raw,name:name,contact:contact,
   ref:null,
+  consent:true,
   when:F_fmtDate(new Date()),
   lines:(typeof F_composeMsg==='function'?F_composeMsg().split('\n'):[]),
   qa:(typeof F_quoteQA==='function'?F_quoteQA():[]),
