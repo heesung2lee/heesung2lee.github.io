@@ -520,7 +520,7 @@ function F_contactSubmit(){
  var raw=name?(name+' / '+contact):contact;
  F_reserveRef({raw:raw},function(ref,tok){
   F_postQuote({ref:ref,refTok:tok,name:name||('고객-'+ref),contact:contact,raw:raw,lines:[],details:[],message:msg},L);
-  showToast(L?'문의가 접수됐어요 — 곷 연락드릴게요':'Received — we will contact you shortly');
+  showToast(L?'문의가 접수됐어요 — 곧 연락드릴게요':'Received — we will contact you shortly');
   if(F_el('cMsg')) F_el('cMsg').value='';
  });
 }
