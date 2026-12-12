@@ -2568,3 +2568,33 @@ html[data-lang="ko"] .crs-hero-sub{text-wrap:pretty}
 /* round6: 지도 클러스터 실측 40 → 44 (히트영역이 아니라 박스 자체) */
 .marker-cluster{width:44px!important;height:44px!important;margin-left:-2px!important;margin-top:-2px!important}
 #lcDropdown .lc-option{min-height:44px}
+
+/* ── round9: 지도 핀을 '버튼'이 아닌 위치 핀으로 ── */
+.course-pin{width:30px;height:30px;margin:0 auto;border-radius:50% 50% 50% 6px;transform:rotate(-45deg);
+ background:linear-gradient(160deg,#f7df92,#d9b45f);border:2px solid #16213e;box-shadow:0 3px 10px rgba(0,0,0,.28);
+ display:flex;align-items:center;justify-content:center}
+.course-pin span{transform:rotate(45deg);font:800 12.5px/1 -apple-system,'Apple SD Gothic Neo',sans-serif;color:#16213e}
+.leaflet-marker-icon .course-pin{margin:0}
+/* 클러스터도 배경과 겹쳐 보이지 않게 차분하게 */
+.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(26,52,80,.16)!important}
+.marker-cluster div{background:#1a3450!important;color:#f2d05a!important}
+/* 스크롤 시 스티키 필터가 카드 제목을 덮지 않도록 */
+#pg-courses .region-group,#pg-courses .course-card{scroll-margin-top:196px}
+#pg-courses .filter-bar{backdrop-filter:blur(6px)}
+
+/* 지도 타일 톤 다운(무료 타일 유지하면서 chic 하게) */
+.leaflet-tile-pane{filter:saturate(.55) contrast(.94) brightness(1.04)}
+#pg-courses .filter-bar .region-tabs{ -webkit-mask-image:linear-gradient(90deg,#000 92%,transparent) }
+
+/* 클러스터: '버튼'이 아니라 지도 라벨처럼 (흰 원 + 얇은 링) */
+.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:transparent!important}
+.marker-cluster{background:transparent!important}
+.marker-cluster div{background:#fff!important;color:#1a3450!important;border:1.5px solid #d9b45f!important;
+ box-shadow:0 2px 6px rgba(16,24,38,.18)!important;font-weight:800!important}
+.marker-cluster span{color:#1a3450!important;font-size:12px!important}
+
+/* 모바일: 필터바 높이가 화면의 1/4을 차지하고 카드 제목을 덮던 문제 → 모바일에선 고정 해제 */
+@media (max-width:600px){
+  #pg-courses .filter-bar{position:static!important;top:auto!important;backdrop-filter:none}
+  #pg-courses .region-group,#pg-courses .course-card{scroll-margin-top:96px}
+}
