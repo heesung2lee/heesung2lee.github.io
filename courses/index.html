@@ -213,7 +213,7 @@
  <div id="homeCrsMap" style="height:340px;border-radius:16px;overflow:hidden;border:1px solid #e3e6ec;background:#e9edf2"></div>
 </div>
  <div style="text-align:center;margin-top:18px">
- <button onclick="nav('courses')" style="min-height:34px;display:inline-flex;align-items:center;background:none;border:none;color:#1a3450;font:700 13.5px/1 -apple-system,'Noto Sans KR',sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:8px 4px"><span class="ko">코스 전체 보기</span><span class="en">View all courses</span> <span style="font-size:11px">→</span></button>
+ <button onclick="nav('courses')" style="min-height:44px;display:inline-flex;align-items:center;background:none;border:none;color:#1a3450;font:700 13.5px/1 -apple-system,'Noto Sans KR',sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:8px 4px"><span class="ko">코스 전체 보기</span><span class="en">View all courses</span> <span style="font-size:11px">→</span></button>
  </div>
  </div>
 </section>
@@ -241,7 +241,7 @@
  </div>
  </div>
 <div style="text-align:center;margin-top:18px">
- <button onclick="nav('gallery')" style="display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:8px;border:1.5px solid #1a3450;background:#fff;color:#1a3450;font:700 13.5px/1 -apple-system,'Noto Sans KR',sans-serif;cursor:pointer;white-space:nowrap">
+ <button onclick="nav('gallery')" style="display:inline-flex;align-items:center;gap:8px;padding:12px 26px;min-height:44px;border-radius:8px;border:1.5px solid #1a3450;background:#fff;color:#1a3450;font:700 13.5px/1 -apple-system,'Noto Sans KR',sans-serif;cursor:pointer;white-space:nowrap">
  <span class="ko">사진 더 보기</span><span class="en">See more photos</span><span style="font-size:11px">→</span>
  </button>
  </div>
@@ -286,7 +286,7 @@
 
  <div style="max-width:960px;margin:0 auto;padding:0 24px 40px">
  
- <div id="finderModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,18,30,.6);overflow-y:auto;padding:20px 12px" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="if(event.target===this)finderClose()">
+ <div id="finderModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,18,30,.6);overflow-y:auto;padding:20px 12px" role="dialog" aria-modal="true" aria-label="취향 테스트" tabindex="-1" onclick="if(event.target===this)finderClose()">
  <div style="max-width:720px;margin:0 auto;background:#f7f8fa;border-radius:18px;padding:20px 16px 90px;position:relative">
  <button onclick="finderClose()" ontouchend="event.preventDefault();finderClose()" style="position:fixed;top:12px;right:14px;z-index:10001;background:#fff;border:1.5px solid #e3e6ec;border-radius:100px;width:36px;height:36px;font-size:16px;cursor:pointer;color:#1a3450" aria-label="close">✕</button>
 
