@@ -397,7 +397,10 @@ function F_reserveRef(payload,cb){
   .then(function(j){
    clearTimeout(to);
    if(j&&j.ok&&/^[1-9][0-9]{3}$/.test(String(j.ref||''))) finish(j.ref,j.tok);
-   else finish(F_makeRef());
+   else{
+    if(j&&j.error==='daily'){ try{showToast(curLang==='ko'?'오늘 접수 한도에 도달했어요 — 카카오톡 채널로 보내주세요':'Daily limit reached — please contact us on KakaoTalk');}catch(e){} }
+    finish(F_makeRef());
+   }
   })
   .catch(function(){ clearTimeout(to); finish(F_makeRef()); });
 }
