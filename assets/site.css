@@ -2598,3 +2598,19 @@ html[data-lang="ko"] .crs-hero-sub{text-wrap:pretty}
   #pg-courses .filter-bar{position:static!important;top:auto!important;backdrop-filter:none}
   #pg-courses .region-group,#pg-courses .course-card{scroll-margin-top:96px}
 }
+
+/* ── round9: chic 톤 정리 ─────────────────────────────────────────
+   · 배경을 웜 화이트로, 카드는 그림자 대신 1px 보더로
+   · 라운드 12px로 통일, 골드는 선·보조 텍스트에만
+   · 제목 자간을 살짝 조여 편집 디자인 느낌 */
+:root{--paper:#FAF8F3;--radius:12px;--hair:#E8E4DA}
+body{background:var(--paper)}
+#pg-courses .course-card,.contact-form input,.contact-form textarea,.faq-item,.card{
+  border-radius:var(--radius)!important;box-shadow:none!important;border:1px solid var(--hair)}
+#pg-courses .course-card{background:#fff}
+.contact-form input,.contact-form textarea{background:#fff}
+.contact-form input:focus,.contact-form textarea:focus{border-color:#c9b98a!important;box-shadow:0 0 0 3px rgba(212,175,55,.12)!important}
+h1,h2,.hero-h1{letter-spacing:-.025em}
+.faq-item{border-left:none;border-right:none;border-top:none;border-radius:0!important;border-bottom:1px solid var(--hair);padding:2px 0}
+.faq-item:last-child{border-bottom:none}
+.btn-book,.f-submit{border-radius:var(--radius)!important}
