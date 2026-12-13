@@ -2641,3 +2641,16 @@ h1,h2,.hero-h1{letter-spacing:-.025em}
 /* 고정 상단바가 문의 페이지 제목을 덮지 않도록 (내비 높이 52~60px) */
 #pg-contact{padding-top:64px}
 @media (max-width:600px){#pg-contact{padding-top:58px}}
+
+/* round11c: 사소한 미학 마무리 */
+/* 문의 폼 소제목 세리프 (form은 contact-left의 형제라 선택자 보정) */
+.contact-page .contact-form h3,.contact-left .contact-form h3{font-family:var(--font-display)!important;font-weight:600!important;letter-spacing:0!important;font-size:18px!important}
+/* 아이콘 톤 통일: 카톡과 같은 골드 선 아이콘 */
+.c-info-ico{color:#b08d3f!important;display:flex!important;align-items:center;justify-content:center}
+.c-info-ico .ico-svg{display:inline-flex;line-height:0}
+/* 체크박스/입력 디테일 */
+input[type=checkbox]{width:18px;height:18px;accent-color:#1a3450;cursor:pointer}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#949aa3}
+.contact-form input,.contact-form textarea{border-color:#e3ded2!important}
+
+.contact-form h3{font-family:var(--font-display)!important;font-weight:600!important;font-size:18px!important;letter-spacing:0!important}
