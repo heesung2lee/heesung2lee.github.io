@@ -2614,3 +2614,12 @@ h1,h2,.hero-h1{letter-spacing:-.025em}
 .faq-item{border-left:none;border-right:none;border-top:none;border-radius:0!important;border-bottom:1px solid var(--hair);padding:2px 0}
 .faq-item:last-child{border-bottom:none}
 .btn-book,.f-submit{border-radius:var(--radius)!important}
+
+/* ── round10: 디스플레이 세리프 (큰 제목만) ─────────────────────
+   본문은 산세리프 유지, 히어로·페이지 제목만 세리프로 컨시어지 톤.
+   unicode-range 서브셋으로 실제 사용 글자만 내려받는다. */
+:root{--font-display:'Playfair Display','Noto Serif KR',Georgia,'Times New Roman',serif}
+.hero-h1,#home-about .mf-state,.contact-left h2,#pg-courses .crs-hero h1,.preview-hero h1{
+  font-family:var(--font-display)!important;font-weight:600!important;letter-spacing:-.01em!important}
+.hero-h1 .fly-r{-webkit-text-fill-color:transparent} /* 그라디언트 텍스트 유지 */
+.hero-eye,#home-about .mf-eye{font-family:-apple-system,'Noto Sans KR',sans-serif}
