@@ -2654,3 +2654,8 @@ input[type=checkbox]{width:18px;height:18px;accent-color:#1a3450;cursor:pointer}
 .contact-form input,.contact-form textarea{border-color:#e3ded2!important}
 
 .contact-form h3{font-family:var(--font-display)!important;font-weight:600!important;font-size:18px!important;letter-spacing:0!important}
+
+/* CTA 버튼: 어떤 브라우저/글자 크기에서도 라벨이 잘리지 않게 */
+.hero-btns .btn-w,.btn-w{display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:52px;line-height:1.35!important;padding:14px 20px!important;white-space:nowrap;overflow:visible!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
