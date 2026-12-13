@@ -2332,7 +2332,7 @@ body {
 .mf-item:hover .mf-spot{opacity:1}
 @media(max-width:640px){.mf-grid .mf-item:nth-child(even){transform:none}}
 .mf-item::before{content:"";position:absolute;left:18px;top:22px;width:6px;height:6px;border-radius:50%;background:#c9a227;box-shadow:0 0 0 3px rgba(201,162,39,.15)}
-.mf-item::after{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:linear-gradient(180deg,#d9b45f,#1a3450);opacity:.55}
+.mf-item::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#d9b45f,rgba(217,180,95,.15))}
 .mf-item:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(22,33,62,.09);border-color:#dfe3ec}
 .mf-item h4{margin:0 0 6px;font-size:15px;color:#1a3450;letter-spacing:-.01em}
 .mf-item p{margin:0;font-size:12.8px;line-height:1.72;color:#5c5e62}
@@ -2623,3 +2623,11 @@ h1,h2,.hero-h1{letter-spacing:-.025em}
   font-family:var(--font-display)!important;font-weight:600!important;letter-spacing:-.01em!important}
 .hero-h1 .fly-r{-webkit-text-fill-color:transparent} /* 그라디언트 텍스트 유지 */
 .hero-eye,#home-about .mf-eye{font-family:-apple-system,'Noto Sans KR',sans-serif}
+
+/* ── round11: 미학 정리 ──────────────────────────────────
+   · 문의 좌측 컬럼: 넉넉한 상하 패딩·고정 회색을 웜톤으로, 내부 간격 축소
+   · 문의 섹션 제목을 디스플레이 세리프로 통일 */
+.contact-left{background:#F4F1E9!important;padding:56px 40px!important}
+.contact-left .contact-card+.contact-form{margin-top:36px!important}
+.contact-left h2,.contact-left h1{font-family:var(--font-display)!important;font-weight:600!important}
+@media (max-width:600px){.contact-left{padding:36px 20px 28px!important}}
