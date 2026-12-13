@@ -2631,3 +2631,13 @@ h1,h2,.hero-h1{letter-spacing:-.025em}
 .contact-left .contact-card+.contact-form{margin-top:36px!important}
 .contact-left h2,.contact-left h1{font-family:var(--font-display)!important;font-weight:600!important}
 @media (max-width:600px){.contact-left{padding:36px 20px 28px!important}}
+
+/* round11b: 문의 페이지 미학 마무리 */
+.contact-left .contact-form h3,.contact-left .contact-form h2,.faq-head-row h2{font-family:var(--font-display)!important;font-weight:600!important;letter-spacing:0!important}
+.contact-left > * + *{margin-top:32px!important}
+.contact-left .contact-card{margin-bottom:0!important}
+.faq-head-row{margin-bottom:14px!important}
+
+/* 고정 상단바가 문의 페이지 제목을 덮지 않도록 (내비 높이 52~60px) */
+#pg-contact{padding-top:64px}
+@media (max-width:600px){#pg-contact{padding-top:58px}}

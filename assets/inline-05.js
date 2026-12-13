@@ -382,6 +382,14 @@ document.addEventListener('touchstart', function(e) {
  dd.classList.remove('show');
  }
 }, {passive:true});
+/* 페이지 전환 시 스크롤 초기화 (상단바가 제목을 덮지 않게) */
+try{
+  var _navOrig = window.nav;
+  if (typeof _navOrig === 'function' && !window.__navScrollPatched) {
+    window.__navScrollPatched = 1;
+    window.nav = function(){ var r = _navOrig.apply(this, arguments); try{ window.scrollTo({top:0,behavior:'instant'}); }catch(e){} return r; };
+  }
+}catch(e){}
 function _applyLang(lang) {
  const _sy = window.scrollY;
  curLang = lang;
