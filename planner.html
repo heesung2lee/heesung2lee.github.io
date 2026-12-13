@@ -54,6 +54,8 @@ button.primary:hover{background:var(--navy2)}
 body:not(.planner-started) .wrap{display:block}
 body:not(.planner-started) .panel,body:not(.planner-started) main{display:none}
 body.planner-started .start-gate{display:none}
+
+.rn-hint{margin-top:8px;font-size:12px;color:#8a6a12;background:#fdf6e3;border:1px solid #efe2c0;border-radius:8px;padding:8px 10px}
 </style>
 </head>
 <body>
@@ -89,6 +91,8 @@ body{padding-top:52px}
 body:not(.planner-started) .wrap{display:block}
 body:not(.planner-started) .panel,body:not(.planner-started) main{display:none}
 body.planner-started .start-gate{display:none}
+
+.rn-hint{margin-top:8px;font-size:12px;color:#8a6a12;background:#fdf6e3;border:1px solid #efe2c0;border-radius:8px;padding:8px 10px}
 </style>
 <nav id="pnav" aria-label="사이트 이동">
  <a class="lg" href="/" aria-label="홈으로"><img src="images/logo-nav.png?v=20261021f" alt="Resonate Tour"></a>
@@ -116,6 +120,8 @@ body.planner-started .start-gate{display:none}
 body:not(.planner-started) .wrap{display:block}
 body:not(.planner-started) .panel,body:not(.planner-started) main{display:none}
 body.planner-started .start-gate{display:none}
+
+.rn-hint{margin-top:8px;font-size:12px;color:#8a6a12;background:#fdf6e3;border:1px solid #efe2c0;border-radius:8px;padding:8px 10px}
 </style>
 <header>
  <div class="pl-bar">
@@ -147,7 +153,8 @@ body.planner-started .start-gate{display:none}
  <div class="row"><span id="lNights" style="display:none"></span><span class="val"><span id="nightsV">6</span><span id="nUnit">박</span> <span id="daysV">8</span><span id="dUnit">일</span></span></div>
  <input class="slider" type="range" id="nights" aria-label="숙박 박 수" min="2" max="23" value="6" step="1">
  <div class="row" style="margin-top:10px"><span id="lRounds">골프 횟수</span><span class="val"><span id="roundsV">3</span><span id="rUnit">회</span></span></div>
- <input class="slider" type="range" id="rounds" aria-label="골프 라운드 수" min="0" max="20" value="3" step="1">
+ <input class="slider" type="range" id="rounds" aria-label="골프 횟수" min="0" max="20" value="3" step="1">
+<div id="roundsHint" class="rn-hint" hidden>골프 0회 — 관광·식도락 중심으로 짭니다</div>
  <div class="toggle"><span id="lRepeat">같은 골프코스 재방문 허용</span><span class="switch on" id="repeat"><i></i></span></div>
  </div>
  <div class="grp">
@@ -178,7 +185,7 @@ const T = {
   ko: {
     title:'일정 빌더',
     sub:'선택하신 조건에 맞춰 여정의 큰 그림을 제안합니다.',
-    zones:'지역', cats:'액티비티 유형', seasons:'계절', stay:'숙박', nights:'숙박', rounds:'골프 라운드',
+    zones:'지역', cats:'액티비티 유형', seasons:'계절', stay:'숙박', nights:'숙박', rounds:'골프 횟수',
     repeat:'같은 골프코스 재방문 허용', persona:'성향(선택)', go:'일정 만들기',
     notes:'※ 위 일정은 참고용 예시입니다. 실제 예약 가능 여부·그린피·티타임은 상담 후 확정됩니다.',
     navHome:'홈', navAbout:'소개', navCourses:'골프코스', navGallery:'갤러리', navPlanner:'일정', navContact:'문의',
@@ -513,6 +520,20 @@ build();
     try{ window.scrollTo({top:0,behavior:'instant'}); }catch(e){}
     try{ var g=document.getElementById('go'); if(g) g.click(); }catch(e){}
   });
+})();
+</script>
+<script>
+(function(){
+  var r=document.getElementById('rounds'), h=document.getElementById('roundsHint');
+  if(!r||!h) return;
+  function sync(){
+    var zero = Number(r.value)===0;
+    h.hidden = !zero;
+    if(zero){ h.textContent = (document.documentElement.lang==='en')
+      ? '0 rounds — itinerary centres on sightseeing and dining'
+      : '골프 0회 — 관광·식도락 중심으로 짭니다'; }
+  }
+  r.addEventListener('input', sync); sync();
 })();
 </script>
 </body>
