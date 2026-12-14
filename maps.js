@@ -340,7 +340,7 @@ function initScheduleSearch() {
  
 /* ── #64 Bookmark hearts ── */
 (function(){
- var saved = JSON.parse(localStorage.getItem('resonate-bookmarks') || '{}');
+ var saved = {}; try { saved = JSON.parse(localStorage.getItem('resonate-bookmarks') || '{}'); } catch(e) { saved = {}; }
  function addHearts() {
  document.querySelectorAll('.dpanel').forEach(function(p, i) {
  if (p.querySelector('.bookmark-btn')) return;
@@ -355,7 +355,7 @@ function initScheduleSearch() {
  setHTML(btn, saved['day'+i] ? '♥' : '♡');
  btn.style.transform = 'scale(1.4)';
  setTimeout(function(){ btn.style.transform = ''; }, 200);
- localStorage.setItem('resonate-bookmarks', JSON.stringify(saved));
+ try { localStorage.setItem('resonate-bookmarks', JSON.stringify(saved)); } catch(e) {}
  };
  p.style.position = 'relative';
  p.insertBefore(btn, p.firstChild);

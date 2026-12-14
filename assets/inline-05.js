@@ -932,6 +932,7 @@ function ytPoster(v) { return 'https://i.ytimg.com/vi/' + v.id + (v.type === 'sh
  setTimeout(function(){
  img.setAttribute('data-fallback','0');
  img.src = isVideo ? (item.poster || imgs[item.key] || '') : (imgs[item.key] || '');
+ if (!img.alt) img.alt = item.title || item.caption || (document.documentElement.lang==='en' ? 'Golf course photo' : '골프코스 갤러리 사진');
  img.setAttribute('data-key', item.key);
  if (slotEl) {
  slotEl.setAttribute('data-type', isVideo ? 'video' : 'img');
@@ -1947,4 +1948,13 @@ document.addEventListener('DOMContentLoaded', function () {
    if (typeof _applyLang === 'function') _applyLang('en');
   }
  } catch (e) {}
+});
+
+/* alt 누락 이미지(장식·JS 주입) 보정 — 스크린리더 소음 방지 (2026-12-14) */
+document.addEventListener('DOMContentLoaded', function () {
+  function fill() {
+    document.querySelectorAll('img:not([alt])').forEach(function (i) { i.setAttribute('alt', ''); });
+  }
+  fill();
+  setTimeout(fill, 800); setTimeout(fill, 2500);
 });
