@@ -1950,11 +1950,19 @@ document.addEventListener('DOMContentLoaded', function () {
  } catch (e) {}
 });
 
-/* alt 누락 이미지(장식·JS 주입) 보정 — 스크린리더 소음 방지 (2026-12-14) */
+/* alt 누락 이미지 보정 — 장식/JS 주입/지도 타일까지 지속 감시 (2026-12-14) */
 document.addEventListener('DOMContentLoaded', function () {
-  function fill() {
-    document.querySelectorAll('img:not([alt])').forEach(function (i) { i.setAttribute('alt', ''); });
+  function fill(root) {
+    (root || document).querySelectorAll('img:not([alt])').forEach(function (i) { i.setAttribute('alt', ''); });
   }
   fill();
-  setTimeout(fill, 800); setTimeout(fill, 2500);
+  new MutationObserver(function (ms) {
+    ms.forEach(function (mu) {
+      mu.addedNodes.forEach(function (n) {
+        if (n.nodeType !== 1) return;
+        if (n.tagName === 'IMG' && !n.hasAttribute('alt')) n.setAttribute('alt', '');
+        else if (n.querySelectorAll) fill(n);
+      });
+    });
+  }).observe(document.documentElement, { childList: true, subtree: true });
 });
