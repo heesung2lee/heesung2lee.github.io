@@ -2666,3 +2666,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .mf-private p{margin:0;font-size:14px;line-height:1.65;color:#5f6470}
 .mf-private b{color:#171a20}
 @media(max-width:640px){.mf-private{margin-top:26px}}
+
+/* 좁은 화면에서 영문 히어로('Southern California')가 잘리지 않도록 */
+@media (max-width:380px){ html[data-lang="en"] .hero-h1{font-size:33px} }
