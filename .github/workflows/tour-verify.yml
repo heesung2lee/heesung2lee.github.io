@@ -17,7 +17,7 @@ jobs:
             [ -f "$f" ] && node --check "$f" && echo "$f OK"
           done
           python3 tools/extract_inline.py index.html /tmp/inline
-          for f in /tmp/inline/*.js; do node --check "$f" && echo "$f OK"; done
+          if ls /tmp/inline/*.js >/dev/null 2>&1; then for f in /tmp/inline/*.js; do node --check "$f" && echo "$f OK"; done; else echo "no inline blocks"; fi
       - name: No duplicate function definitions
         run: python3 tools/dup_check.py index.html quiz.js cards.js maps.js
       - name: SITE single-source (no hardcoded contact)
