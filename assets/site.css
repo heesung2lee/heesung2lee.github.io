@@ -2695,3 +2695,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* footer site-nav 터치 타겟 44 (2026-12-18) */
 footer nav[aria-label="사이트 바로가기"] a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+
+/* footer 사업자정보 접기/펼치기 (2026-12-18) */
+details.biz-desc{flex:1 1 100%;text-align:right}
+details.biz-desc>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 10px;font-size:11.5px;color:#5c5e62}
+details.biz-desc>summary::-webkit-details-marker{display:none}
+details.biz-desc>summary::after{content:'▾';font-size:10px;line-height:1}
+details.biz-desc[open]>summary::after{content:'▴'}
+@media(max-width:600px){details.biz-desc{text-align:center}.footer-biz{text-align:center}}
