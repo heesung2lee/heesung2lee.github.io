@@ -24,7 +24,7 @@ def main():
         sys.exit(1)
     count = 0
     for match in re.finditer(r"<script(?:\s[^>]*)?>", html):
-        if "src=" in match.group(0):
+        if "src=" in match.group(0) or "ld+json" in match.group(0):
             continue
         end = html.find("</script>", match.end())
         body = html[match.end():end]
