@@ -2703,3 +2703,20 @@ details.biz-desc>summary::-webkit-details-marker{display:none}
 details.biz-desc>summary::after{content:'▾';font-size:10px;line-height:1}
 details.biz-desc[open]>summary::after{content:'▴'}
 @media(max-width:600px){details.biz-desc{text-align:center}.footer-biz{text-align:center}}
+
+/* ── 2026-12-18 hero center · ripple timing · footer tidy ── */
+#pg-home .hero-cnt{text-align:center}
+#pg-home .hero-p{margin-left:auto;margin-right:auto;max-width:640px}
+.hero-ripple .res-svg{width:min(70vw,430px)}
+.hero-ripple .res-svg.w1{animation:resWave 7s cubic-bezier(.2,.6,.25,1) infinite!important;animation-delay:0s!important;animation-fill-mode:none!important}
+@keyframes resWave{0%{transform:translate(-50%,-50%) scale(.45);opacity:0}12%{opacity:.5}52%{opacity:.22}74%{transform:translate(-50%,-50%) scale(1.04);opacity:0}100%{transform:translate(-50%,-50%) scale(1.04);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hero-ripple .res-svg.w1{animation:none!important;opacity:.4}}
+@media(max-width:560px){
+ footer{padding:22px 16px 18px;gap:8px}
+ .footer-logo{font-size:13px}
+ .footer-links{justify-content:center}
+ .footer-links a{padding:0 8px!important;font-size:11.5px!important}
+ footer nav[aria-label="사이트 바로가기"]{margin:0!important;gap:0 2px!important}
+ footer nav[aria-label="사이트 바로가기"] a{font-size:11.5px;padding:0 4px}
+ details.biz-desc>summary{font-size:11px}
+}
