@@ -13,7 +13,7 @@ jobs:
           node-version: 22
       - name: JS syntax (all modules + inline blocks)
         run: |
-          for f in quiz.js cards.js maps.js; do
+          for f in quiz.js cards.js maps.js assets/*.js; do
             [ -f "$f" ] && node --check "$f" && echo "$f OK"
           done
           python3 tools/extract_inline.py index.html /tmp/inline
@@ -24,6 +24,6 @@ jobs:
         run: |
           ! grep -q "mailto:info@" index.html \
             && echo "no hardcoded mailto"
-          grep -q "var SITE" index.html && echo "SITE present"
+          grep -rq "var SITE" index.html assets/*.js && echo "SITE present"
       - name: No non-KR CJK residue
         run: python3 tools/cjk_scan.py index.html
