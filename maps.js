@@ -423,20 +423,20 @@ else map.setZoom(Math.max(z - 1, map.getMinZoom()));
 return {map:map, bounds:bounds};
 }
 function crsInitMaps() {
-if (crsMapsInit || typeof L === 'undefined') return;
+/* 2026-12-18: 숨은 국가 지도까지 한꺼번에 만들면 타일 요청이 3배 → LCP 악화.
+   활성(usa)만 먼저 만들고, 캐나다 지도는 실제로 전환할 때 만든다. */
+if (typeof L === 'undefined') return;
 if (!document.getElementById('crsMapUsa')) return;
 CRS_USA.forEach(function(c){ c.country = 'usa'; });
 CRS_CAN.forEach(function(c){ c.country = 'canada'; });
-var u = crsCreateMap('crsMapUsa', CRS_USA);
-crsMapUsa = u.map; crsUsaBounds = u.bounds;
-var cn = crsCreateMap('crsMapCan', CRS_CAN);
-crsMapCan = cn.map; crsCanBounds = cn.bounds;
+if (!crsMapUsa) { var u = crsCreateMap('crsMapUsa', CRS_USA); crsMapUsa = u.map; crsUsaBounds = u.bounds; }
+if (crsCur === 'canada' && !crsMapCan) { var cn = crsCreateMap('crsMapCan', CRS_CAN); crsMapCan = cn.map; crsCanBounds = cn.bounds; }
 crsMapsInit = true;
 }
 function crsOnShow() {
 crsInitMaps();
 crsSwitch('usa', true);
-if (document.getElementById('crsMapKr') && !crsMapKr) crsInitKrMap();
+if (crsCur === 'kr' && document.getElementById('crsMapKr') && !crsMapKr) crsInitKrMap();
 setTimeout(function() {
 if (crsMapUsa) { crsMapUsa.invalidateSize(); crsMapUsa.fitBounds(crsUsaBounds, {padding:[56,56], maxZoom:11}); }
 if (crsMapCan) { crsMapCan.invalidateSize(); crsMapCan.fitBounds(crsCanBounds, {padding:[56,56], maxZoom:11}); }
@@ -555,6 +555,7 @@ document.querySelectorAll('#pg-courses .region-tab').forEach(function(t) { t.sty
 crsRegion(c === 'usa' ? 'usa1' : (c === 'canada' ? 'canada1' : 'kr1'), true);
 
 crsInitMaps();
+if (c === 'canada' && !crsMapCan && typeof L !== 'undefined' && document.getElementById('crsMapCan')) { var cn2 = crsCreateMap('crsMapCan', CRS_CAN); crsMapCan = cn2.map; crsCanBounds = cn2.bounds; }
 if (c === 'kr') crsInitKrMap();
 setTimeout(function() {
 if (c==='usa' && crsMapUsa) { crsMapUsa.invalidateSize(); crsMapUsa.fitBounds(crsUsaBounds, {padding:[56,56], maxZoom:11}); }
