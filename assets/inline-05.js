@@ -216,6 +216,18 @@ function nav(page, dayIdx) {
  }
  el.classList.add('act');
 
+
+ /* spa-history-push (2026-12-19): 홈 내부 페이지 전환(?go=)을 history에 반영 → Back이 사이트를 이탈하지 않게 */
+ try{
+  if(location.pathname === '/' && history && history.pushState){
+   if(page === 'home'){
+    if(location.search) history.pushState({go:'home'}, '', location.pathname);
+   } else if(page === 'contact' || page === 'planner' || page === 'pricing'){
+    var q = '?go=' + page;
+    if(location.search !== q) history.pushState({go:page}, '', location.pathname + q);
+   }
+  }
+ }catch(e){}
  curPage = page;
  try{ if(window.__secNavSync) window.__secNavSync(page); if(window.__secNavVis) window.__secNavVis(); }catch(e){}
  document.querySelectorAll('.nav-tab').forEach(function(t){
@@ -1966,3 +1978,22 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }).observe(document.documentElement, { childList: true, subtree: true });
 });
+
+
+/* spa-history-pop (2026-12-19) */
+(function(){
+ window.addEventListener('popstate', function(){
+  try{
+   if(location.pathname !== '/') return;
+   var g = new URLSearchParams(location.search).get('go');
+   var allow={about:1,courses:1,gallery:1,contact:1,pricing:1,planner:1};
+   if(g && allow[g]){
+    if(g==='planner'){ nav('planner'); try{ window.ensurePlannerFrame&&window.ensurePlannerFrame(); }catch(e){} }
+    else if(g==='contact'||g==='pricing'){ nav(g); }
+    else { nav('home'); setTimeout(function(){ try{ window.secJump&&window.secJump(g); }catch(e){} },150); }
+   } else {
+    nav('home');
+   }
+  }catch(e){}
+ });
+})();

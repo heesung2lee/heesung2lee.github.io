@@ -2260,8 +2260,6 @@ body {
 .kakao-pill svg{display:block}
 .hero-mark{position:absolute;width:clamp(200px,38vw,380px);height:auto;mix-blend-mode:screen;opacity:.22;filter:drop-shadow(0 0 30px rgba(212,175,55,.25));z-index:1;pointer-events:none;animation:markBreath 9s ease-in-out infinite}
 @keyframes markBreath{0%,100%{opacity:.10;transform:scale(1)}50%{opacity:.18;transform:scale(1.03)}}
-.hero-ripple .ring{border-left-color:transparent!important;border-bottom-color:transparent!important;transform:rotate(38deg)}
-@keyframes resRipple{0%{transform:rotate(38deg) scale(.2);opacity:0}10%{opacity:.5}60%{opacity:.16}100%{transform:rotate(38deg) scale(4);opacity:0}}
 @media(prefers-reduced-motion:reduce){.hero-mark{animation:none;opacity:.14}}
 /* lang dropdown robust */
 #lcDropdown{z-index:10050}
@@ -2304,12 +2302,6 @@ body {
 .hero-bg,.hero-bg-a,.hero-bg-b{display:none!important}
 .hero-ripple{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;z-index:0}
 .hero-ripple .word{position:relative;z-index:2;font-size:clamp(34px,7.4vw,104px);letter-spacing:.34em;font-weight:700;color:rgba(212,175,55,.055);white-space:nowrap;text-indent:.34em}
-.hero-ripple .ring{position:absolute;width:200px;height:200px;border:1px solid rgba(212,175,55,.40);border-radius:50%;opacity:0;animation:resRipple 7s cubic-bezier(.2,.6,.25,1) infinite}
-.hero-ripple .ring:nth-child(2){animation-delay:1.75s}
-.hero-ripple .ring:nth-child(3){animation-delay:3.5s}
-.hero-ripple .ring:nth-child(4){animation-delay:5.25s}
-@keyframes resRipple{0%{transform:scale(.15);opacity:0}8%{opacity:.55}55%{opacity:.18}100%{transform:scale(4.2);opacity:0}}
-@media(prefers-reduced-motion:reduce){.hero-ripple .ring{animation:none;opacity:.18}}
 
 /* ---- site.css (generated) ---- */
 
@@ -2451,10 +2443,6 @@ body {
 /* 장식 모션 정리 — 리플만 남깁니다 */
 /* 애니메이션은 즉시 최종 상태로 (모션 없이 보이게) */
 body *{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;animation-fill-mode:forwards!important}
-.hero-ripple .ring{animation:resRipple 7s cubic-bezier(.2,.6,.25,1) infinite!important;animation-fill-mode:none!important}
-.hero-ripple .ring:nth-child(2){animation-delay:1.75s!important}
-.hero-ripple .ring:nth-child(3){animation-delay:3.5s!important}
-.hero-ripple .ring:nth-child(4){animation-delay:5.25s!important}
 
 /* ---- site.css (generated) ---- */
 /* map-nojump */ .leaflet-control-zoom a{touch-action:manipulation}
@@ -2675,16 +2663,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
    · 리플: 반쪽 호(rotate 38deg) → 온전한 원형 링 6개 · 소프트 글로우 · 균등 간격 */
 #pg-home .hero-h1{color:#e5c771!important;-webkit-text-stroke:0!important;paint-order:normal!important;text-shadow:0 2px 10px rgba(0,0,0,.55)!important;animation:none!important}
 #pg-home .hero-h1 .fly-r{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;-webkit-text-fill-color:currentColor!important;color:#e5c771!important;animation:flyIn .9s cubic-bezier(.2,.7,.2,1) .18s forwards!important}
-.hero-ripple .ring{width:clamp(170px,46vw,300px);height:clamp(170px,46vw,300px);border:1px solid rgba(229,199,113,.55)!important;border-left-color:rgba(229,199,113,.55)!important;border-bottom-color:rgba(229,199,113,.55)!important;transform:none!important;box-shadow:0 0 26px rgba(229,199,113,.16),inset 0 0 26px rgba(229,199,113,.06);animation:heroRing 9s cubic-bezier(.16,.62,.28,1) infinite!important;animation-fill-mode:none!important}
-.hero-ripple .ring:nth-child(3){animation-delay:0s!important}
-.hero-ripple .ring:nth-child(4){animation-delay:1.5s!important}
-.hero-ripple .ring:nth-child(5){animation-delay:3s!important}
-.hero-ripple .ring:nth-child(6){animation-delay:4.5s!important}
-.hero-ripple .ring:nth-child(7){animation-delay:6s!important}
-.hero-ripple .ring:nth-child(8){animation-delay:7.5s!important}
-@keyframes heroRing{0%{transform:scale(.16);opacity:0}12%{opacity:.62}55%{opacity:.16}100%{transform:scale(3.2);opacity:0}}
 .hero-ripple .word{color:rgba(229,199,113,.07)}
-@media(prefers-reduced-motion:reduce){.hero-ripple .ring{animation:none!important;opacity:.2}}
 
 /* ── 리플 → 로고 마크(실제 로고에서 추출한 아크) 모티프 (2026-12-17) ── */
 .hero-ripple .res-svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(74vw,470px);height:auto;z-index:1;pointer-events:none;opacity:0}
@@ -2720,3 +2699,6 @@ details.biz-desc[open]>summary::after{content:'▴'}
  footer nav[aria-label="사이트 바로가기"] a{font-size:11.5px;padding:0 4px}
  details.biz-desc>summary{font-size:11px}
 }
+
+/* region-tabs-wrap (2026-12-19): 잘린 라벨 대신 줄바꿈으로 전부 보이게 */
+#pg-courses .filter-bar .region-tabs{flex-wrap:wrap;overflow-x:visible;mask-image:none!important;-webkit-mask-image:none!important}
