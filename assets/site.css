@@ -1,7 +1,7 @@
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{font-size:16px;color-scheme:light}
-body{font-family:-apple-system,"Noto Sans KR",sans-serif;background:#fff;color:#1a1a2e;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{font-family:'Hanken Grotesk',-apple-system,"Noto Sans KR",sans-serif;background:#fff;color:#1a1a2e;overflow-x:clip;-webkit-font-smoothing:antialiased}
 [data-lang="ko"] .en{display:none!important}
 [data-lang="en"] .ko{display:none!important}
  
@@ -2606,7 +2606,7 @@ h1,h2,.hero-h1{letter-spacing:-.025em}
 /* ── round10: 디스플레이 세리프 (큰 제목만) ─────────────────────
    본문은 산세리프 유지, 히어로·페이지 제목만 세리프로 컨시어지 톤.
    unicode-range 서브셋으로 실제 사용 글자만 내려받는다. */
-:root{--font-display:'Playfair Display','Noto Serif KR',Georgia,'Times New Roman',serif}
+:root{--font-display:'Sentient','Playfair Display','Noto Serif KR',Georgia,'Times New Roman',serif}
 .hero-h1,#home-about .mf-state,.contact-left h2,#pg-courses .crs-hero h1,.preview-hero h1{
   font-family:var(--font-display)!important;font-weight:600!important;letter-spacing:-.01em!important}
 .hero-h1 .fly-r{-webkit-text-fill-color:transparent} /* 그라디언트 텍스트 유지 */
@@ -2702,3 +2702,17 @@ details.biz-desc[open]>summary::after{content:'▴'}
 
 /* region-tabs-wrap (2026-12-19): 잘린 라벨 대신 줄바꿈으로 전부 보이게 */
 #pg-courses .filter-bar .region-tabs{flex-wrap:wrap;overflow-x:visible;mask-image:none!important;-webkit-mask-image:none!important}
+
+
+/* ── Atelier 부분 이식 (2026-12-19) ─────────────────────────────────
+   theme: Atelier · light/roman-serif · paper·ink·hairline + Sentient 디스플레이.
+   범위: 팔레트·타이포·헤어라인만. 브랜드 네이비·골드·구조는 유지. */
+:root{--paper:#F1ECE6;--paper-2:#E9E3DB;--ink:#1C110A;--ink-2:#382E28;--muted:#615953;--rule:#C6C0B9;--gold-ink:#7d5f0f}
+body{background:var(--paper);color:var(--ink)}
+#home-about{background:var(--paper)!important}
+#home-crs-preview{background:var(--paper)!important}
+#gallery-showcase{background:var(--paper)!important;border-top-color:var(--rule)!important;border-bottom-color:var(--rule)!important}
+footer{background:var(--paper-2)!important;border-top-color:var(--rule)!important}
+#home-about,#home-crs-preview,#gallery-showcase{border-color:var(--rule)}
+/* 헤어라인 규칙: 카드/구분선을 종이 위 1px 규칙으로 */
+#home-crs-preview [style*="border:1px solid #e3e6ec"]{border-color:var(--rule)!important}
