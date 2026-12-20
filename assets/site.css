@@ -2701,7 +2701,7 @@ details.biz-desc[open]>summary::after{content:'▴'}
 }
 
 /* region-tabs-wrap (2026-12-19): 넓은 화면에서만 줄바꿈 허용. 모바일은 가로 스크롤(고정바 높이 방지) */
-@media (min-width: 700px){ #pg-courses .filter-bar .region-tabs{flex-wrap:wrap;overflow-x:visible;mask-image:none!important;-webkit-mask-image:none!important} }
+@media (min-width: 1000px){ #pg-courses .filter-bar .region-tabs{flex-wrap:wrap;overflow-x:visible;mask-image:none!important;-webkit-mask-image:none!important} }
 
 
 /* ── Atelier 부분 이식 (2026-12-19) ─────────────────────────────────
