@@ -1148,7 +1148,10 @@ function buildGalleryVideos() {
  rail.dataset.built = ver;
  if (!HOME_VIDEOS.length) return;
  var L = curLang;
- var cards = HOME_VIDEOS.map(function(v, i) {
+ var _gorder = HOME_VIDEOS.map(function(_, i){ return i; });
+ for (var gi = _gorder.length - 1; gi > 0; gi--) { var gj = Math.floor(Math.random() * (gi + 1)); var gt = _gorder[gi]; _gorder[gi] = _gorder[gj]; _gorder[gj] = gt; }
+ var cards = _gorder.map(function(i) {
+ var v = HOME_VIDEOS[i];
  var w = v.type === 'video' ? 220 : 150;
  var ar = v.type === 'video' ? '16/9' : '9/16';
  var poster = ytPoster(v);
@@ -1184,7 +1187,12 @@ function buildGalleryVideos() {
     보이는 크기가 없으면 초기화하지 않는다. */
  try{ var _r = pod.getBoundingClientRect(); if (_r.height < 80 || _r.width < 80) return; }catch(e){}
  if (typeof HOME_VIDEOS === 'undefined' || !HOME_VIDEOS.length) return;
- landingVideoIdx = 0;
+ /* 2026-12-22: 첫 영상도 랜덤 + 첫 프레임부터 영상 비율에 맞는 크기 (9:16 short는 380px, 16:9는 920px) */
+ _landingOrder = HOME_VIDEOS.map(function(_, i){ return i; });
+ for (var si = _landingOrder.length - 1; si > 0; si--) { var sj = Math.floor(Math.random() * (si + 1)); var st = _landingOrder[si]; _landingOrder[si] = _landingOrder[sj]; _landingOrder[sj] = st; }
+ _landingPos = 0;
+ landingVideoIdx = _landingOrder[_landingPos++];
+ setCinematicPlayer();
  updateJourneyCounter();
  try {
  ytPlayer = new YT.Player('journeyPlayer', {
