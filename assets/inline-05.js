@@ -919,7 +919,7 @@ function ytPoster(v) { return 'https://i.ytimg.com/vi/' + v.id + (v.type === 'sh
  if (slotEl.getAttribute('data-type') === 'video' && slotEl.getAttribute('data-url')) {
  var vurl = slotEl.getAttribute('data-url');
  var m2 = vurl.match(/(?:shorts\/|watch\?v=)([A-Za-z0-9_-]{6,})/);
- if (m2) { showDirectVideo(m2[1]); } else if (/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(vurl)) { window.open(vurl, '_blank'); }
+ if (m2) { showDirectVideo(m2[1]); } else if (/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(vurl)) { window.open(vurl, '_blank', 'noopener'); }
  return;
  }
  var img = document.getElementById('gal-img-'+slot);
@@ -990,11 +990,11 @@ function ytPoster(v) { return 'https://i.ytimg.com/vi/' + v.id + (v.type === 'sh
 /* ── 홈 시네마틱 필름 (HOME_FILM_URL 지정 시 고정 영상, 아니면 여정 영상 중 랜덤 재생) ── */
 var HOME_FILM_URL = ''; // 예: 'https://www.youtube.com/watch?v=XXXX'
 function playFilm() {
- if (HOME_FILM_URL && /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(HOME_FILM_URL)) { window.open(HOME_FILM_URL, '_blank'); return; }
+ if (HOME_FILM_URL && /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(HOME_FILM_URL)) { window.open(HOME_FILM_URL, '_blank', 'noopener'); return; }
  if (HOME_VIDEOS.length) {
  var v = HOME_VIDEOS[Math.floor(Math.random() * HOME_VIDEOS.length)];
  var filmUrl = ytUrl(v);
- if (/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(filmUrl)) window.open(filmUrl, '_blank');
+ if (/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(filmUrl)) window.open(filmUrl, '_blank', 'noopener');
  return;
  }
  nav('gallery');
@@ -1379,6 +1379,8 @@ function advanceJourneyVideo(){
 }
 window.addEventListener('message', function(e){
  try {
+ /* 2026-12-26: YouTube iframe origin만 신뢰 */
+ if (e.origin !== 'https://www.youtube.com' && e.origin !== 'https://www.youtube-nocookie.com') return;
  var d = JSON.parse(e.data);
  if (d && d.event === 'infoDelivery' && d.info) {
  if (d.info.playerState === 0) {
