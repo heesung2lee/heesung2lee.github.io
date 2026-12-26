@@ -501,6 +501,7 @@ build();
    parent.postMessage({type:'planner-height', height:h}, location.origin); }catch(e){}
  }
  window.addEventListener('message', function(e){
+  if(e.origin !== location.origin) return;
   var d=e.data||{};
   if(d.type==='planner-lang' && (d.lang==='ko'||d.lang==='en')){
    try{ localStorage.setItem(LANG_KEY,d.lang); }catch(_){}
