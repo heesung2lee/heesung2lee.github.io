@@ -1113,27 +1113,43 @@ function buildGallery() {
  const L = curLang;
 
  
- grid.innerHTML = GAL_ITEMS.map((item, i) => {
- const src = imgs[item.key] || '';
- const aspectStyle = item.tall ? 'aspect-ratio:3/4' : 'aspect-ratio:4/3';
- return `<div class="gal-item" data-idx="${i}" style="${aspectStyle}" role="button" tabindex="0" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click()}" onclick="openLightbox(${i})">
- <img src="${src}" alt="${L==='ko'?item.name_ko:item.name_en}" loading="lazy" fetchpriority="low" style="width:100%;height:100%;object-fit:cover;display:block" decoding="async">
- <div class="gal-item-overlay"></div>
- 
- </div>`;
- }).join('');
- 
- // Staggered reveal on scroll
- const obs = new IntersectionObserver((entries) => {
- entries.forEach((e, idx) => {
- if (e.isIntersecting) {
- setTimeout(() => e.target.classList.add('revealed'), idx * 80);
- obs.unobserve(e.target);
+ /* 2026-12-27: 사진 63장을 한 창으로 — 2초마다 랜덤 회전, 클릭 시 라이트박스(전체 화면) */
+ grid.classList.add('gal-single');
+ grid.innerHTML = '<div class="gal-photowin" id="galPhotoWin" role="button" tabindex="0" aria-label="갤러리 사진 보기">'
+  + '<img id="galPhotoWinImg" alt="" loading="lazy" decoding="async">'
+  + '</div>';
+ var pwWin = document.getElementById('galPhotoWin');
+ var pwImg = document.getElementById('galPhotoWinImg');
+ var pwIdx = -1;
+ function pwShow(n){
+  pwIdx = n;
+  var it = GAL_ITEMS[n];
+  var src = imgs[it.key] || '';
+  pwImg.style.opacity = '0';
+  var pre = new Image();
+  pre.onload = function(){ pwImg.src = src; pwImg.alt = (curLang === 'ko' ? it.name_ko : it.name_en) || ''; pwImg.style.opacity = '1'; };
+  pre.src = src;
  }
- });
- }, { threshold: 0.06 });
- grid.querySelectorAll('.gal-item').forEach(el => obs.observe(el));
- 
+ function pwNext(force){
+  if (GAL_ITEMS.length < 2) return;
+  if (!force) {
+   var page = document.getElementById('pg-gallery');
+   if (page && !page.classList.contains('act')) return;
+  }
+  var n = Math.floor(Math.random() * GAL_ITEMS.length);
+  if (n === pwIdx) n = (n + 1) % GAL_ITEMS.length;
+  pwShow(n);
+ }
+ pwNext(true);
+ if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+  if (window.__galPhotoTimer) clearInterval(window.__galPhotoTimer);
+  window.__galPhotoTimer = setInterval(pwNext, 2000);
+ }
+ if (pwWin) {
+  pwWin.onclick = function(){ if (pwIdx >= 0) openLightbox(pwIdx); };
+  pwWin.onkeydown = function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pwWin.click(); } };
+ }
+
  // Hero parallax
  initGalHeroParallax();
  // 여정 영상 rail
@@ -1217,6 +1233,9 @@ function buildGalleryVideos() {
  var v = (typeof HOME_VIDEOS !== 'undefined') ? HOME_VIDEOS[landingVideoIdx] : null;
  if (v && v.type === 'shorts') { wrap.style.maxWidth = '380px'; wrap.style.aspectRatio = '9 / 16'; }
  else { wrap.style.maxWidth = '920px'; wrap.style.aspectRatio = '16 / 9'; }
+ /* 2026-12-27: 영상 창 클릭 → 전체 화면 라이트박스 */
+ wrap.style.cursor = 'pointer';
+ wrap.onclick = function(){ if (typeof openLightbox === 'function' && typeof GAL_ITEMS !== 'undefined' && landingVideoIdx >= 0) openLightbox(GAL_ITEMS.length + landingVideoIdx); };
  }
  function updateJourneyCounter() {
  var el = document.getElementById('journeyCounter');
