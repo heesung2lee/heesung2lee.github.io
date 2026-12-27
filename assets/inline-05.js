@@ -1233,9 +1233,6 @@ function buildGalleryVideos() {
  var v = (typeof HOME_VIDEOS !== 'undefined') ? HOME_VIDEOS[landingVideoIdx] : null;
  if (v && v.type === 'shorts') { wrap.style.maxWidth = '380px'; wrap.style.aspectRatio = '9 / 16'; }
  else { wrap.style.maxWidth = '920px'; wrap.style.aspectRatio = '16 / 9'; }
- /* 2026-12-27: 영상 창 클릭 → 전체 화면 라이트박스 */
- wrap.style.cursor = 'pointer';
- wrap.onclick = function(){ if (typeof openLightbox === 'function' && typeof GAL_ITEMS !== 'undefined' && landingVideoIdx >= 0) openLightbox(GAL_ITEMS.length + landingVideoIdx); };
  }
  function updateJourneyCounter() {
  var el = document.getElementById('journeyCounter');
@@ -1282,6 +1279,19 @@ function buildGalleryVideos() {
  }, { rootMargin: '300px 0px' });
  _ytViewObs.observe(wrap);
  }
+/* 2026-12-27: 영상 창 클릭 → 전체 화면 라이트박스 (YT 초기화 지연과 무관하게 즉시 바인딩) */
+(function(){
+ function bindFilmClick(){
+  var wrap = document.getElementById('cinematic-player');
+  if (!wrap || wrap.__filmBound) return;
+  wrap.__filmBound = 1;
+  wrap.style.cursor = 'pointer';
+  wrap.addEventListener('click', function(){
+   if (typeof openLightbox === 'function' && typeof GAL_ITEMS !== 'undefined' && typeof landingVideoIdx === 'number' && landingVideoIdx >= 0) openLightbox(GAL_ITEMS.length + landingVideoIdx);
+  });
+ }
+ if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindFilmClick); else bindFilmClick();
+})();
  window.onYouTubeIframeAPIReady = function(){ deferInitLandingVideo(); };
  if (window.YT && window.YT.Player){ deferInitLandingVideo(); }
 
