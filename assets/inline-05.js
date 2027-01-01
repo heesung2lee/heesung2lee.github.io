@@ -1486,24 +1486,9 @@ document.addEventListener('keydown', e => {
  
  // 2. Pre-build gallery DOM silently (hidden off-screen)
  // so when user taps Gallery it renders instantly
+ /* 2027-01-01: 갤러리 섹션이 홈(#tv3-port #gallery)으로 이동 — 로드 시 바로 빌드 */
  if (typeof buildGallery === 'function') {
- // Create a temporary hidden container to trigger buildGallery
- var tmpPage = document.getElementById('pg-gallery');
- if (tmpPage && !tmpPage.dataset.prebuilt) {
- // Temporarily make it exist in layout without showing
- var prevDisplay = tmpPage.style.display;
- var hadAct = tmpPage.classList.contains('act'); // 사용자가 이미 이 페이지에 있으면 유지
- tmpPage.style.visibility = 'hidden';
- tmpPage.style.position = 'absolute';
- tmpPage.style.pointerEvents = 'none';
- tmpPage.classList.add('act');
- buildGallery();
- if (!hadAct) tmpPage.classList.remove('act');
- tmpPage.style.visibility = '';
- tmpPage.style.position = '';
- tmpPage.style.pointerEvents = '';
- tmpPage.dataset.prebuilt = '1';
- }
+ try { buildGallery(); } catch(e) {}
  }
  
  // 3. Prefetch hero rotate images for slide 2

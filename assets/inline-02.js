@@ -18,7 +18,7 @@
   var now=Date.now();
   if(window.__lastSecJump && now-window.__lastSecJump < 400) return;
   window.__lastSecJump=now;
-  var map={about:'local',courses:'courses',gallery:'gallery-showcase'};
+  var map={about:'local',courses:'courses',gallery:'gallery'};
   var go=function(){
    if(key==='home'){ window.scrollTo({top:0,behavior:'smooth'}); return; }
    var el=document.getElementById(map[key]);
@@ -63,7 +63,7 @@ window.goPlanner=function(){
  }, {passive:false});
  bar.addEventListener('touchstart', function(){ window.__lastSecJump=0; }, {passive:true});
 
- var SPY=[['home','pg-home'],['about','local'],['courses','courses'],['gallery','gallery-showcase']];
+ var SPY=[['home','pg-home'],['about','local'],['courses','courses'],['gallery','gallery']];
  var tick=false;
  window.addEventListener('scroll', function(){
   if(tick) return; tick=true;
