@@ -6,7 +6,7 @@
  window.addEventListener('hashchange', function(){
   var h=(location.hash||'').replace('#','');
   if(!h) return;
-  var map={about:'home-about',courses:'home-crs-preview',gallery:'gallery-showcase'};
+  var map={about:'local',courses:'courses',gallery:'gallery-showcase'};
   if(h==='contact'||h==='pricing'){ try{ nav(h); }catch(e){} return; }
   if(!(h in map)) return;
   if(typeof nav==='function'){ try{ nav('home'); }catch(e){} }
