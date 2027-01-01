@@ -2993,3 +2993,15 @@ footer{border-top:1px solid rgba(207,168,58,.45)}
 h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-.005em}
 .num,table td,time{font-variant-numeric:tabular-nums}
 a,button,.set,.step,.ccard,.pcard{transition:color .2s ease,background-color .2s ease,border-color .2s ease}
+
+/* ═══ 2027-01-01 Sleek buttons: 로고 각진 2px · 네이비(#002967)+골드 헤어라인 ═══ */
+.btn-w{border-radius:2px!important;background:var(--navy)!important;color:#fff!important;border:1px solid var(--gold)!important;font-weight:600!important;letter-spacing:.01em;box-shadow:none!important}
+.btn-w:hover{background:#001d47!important;color:#fff!important;border-color:var(--gold)!important;transform:none!important;box-shadow:none!important}
+.kakao-pill{border-radius:2px;box-shadow:none;font-weight:600}
+.kakao-pill:hover{transform:none;box-shadow:none;filter:brightness(.96)}
+.startbtn{border-radius:2px;letter-spacing:.01em}
+.mod,.opt,.lc-option,.pd-item{border-radius:2px}
+.mod:hover,.opt:hover,.lc-option:hover,.pd-item:hover{border-color:var(--gold)}
+.faq-cat,.pd-cta,.quoteBtn,.crs-zbtn{border-radius:2px!important}
+.filter-tab,.tab{border-radius:2px}
+a.btn,button.btn{border-radius:2px}
