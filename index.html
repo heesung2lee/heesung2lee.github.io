@@ -11,9 +11,9 @@
 <meta name="color-scheme" content="light">
 <!-- Tailwind CDN 제거 — 사이트는 Tailwind 유틸리티 클래스를 전혀 사용하지 않음(전부 인라인 style+커스텀 CSS).
      CDN이 첫 화면을 막는 1MB+ 렌더차단 스크립트였으므로 제거해 FCP/LCP 개선 -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" integrity="sha384-wgw+aLYNQ7dlhK47ZPK7FRACiq7ROZwgFNg0m04avm4CaXS+Z9Y7nMu8yNjBKYC+" crossorigin="anonymous">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" integrity="sha384-wgw+aLYNQ7dlhK47ZPK7FRACiq7ROZwgFNg0m04avm4CaXS+Z9Y7nMu8yNjBKYC+" crossorigin="anonymous" media="print" onload="this.media='all'">
 
 <script src="https://www.youtube.com/iframe_api" async></script>
 <title>레조네이트투어 · Resonate Tour — resonatetour.com</title>
@@ -354,6 +354,7 @@
 </div>
 <div class="sendrow" style="display:grid;gap:10px;margin-top:18px">
 <label style="display:flex;gap:8px;align-items:flex-start;margin:10px 0 8px;font-size:12px;color:#5c6e80;line-height:1.5"><input type="checkbox" id="qAgree" style="margin-top:2px;width:16px;height:16px;flex:0 0 auto"><span class="ko">입력하신 정보는 견적 안내 목적으로만 사용되며 목적 달성 후 파기됩니다. <a href="/privacy.html" target="_blank" rel="noopener" style="color:#1a3450;text-decoration:underline">개인정보처리방침</a> (필수)</span><span class="en">Your details are used only to prepare your quote and deleted afterwards. <a href="/privacy.html" target="_blank" rel="noopener" style="color:#1a3450;text-decoration:underline">Privacy Policy</a> (required)</span></label>
+ <label style="display:flex;gap:8px;align-items:flex-start;margin:0 0 8px;font-size:12px;color:#5c6e80;line-height:1.5"><input type="checkbox" id="qIntl" style="margin-top:2px;width:16px;height:16px;flex:0 0 auto"><span class="ko">해외 현지 파트너(항공·호텔·골프장) 예약을 위해 개인정보를 국외로 이전하는 것에 동의합니다 (필수)</span><span class="en">I agree to the transfer of my details to overseas partners (airline, hotel, golf course) for booking (required)</span></label>
 <button class="cta" id="quoteBtn" onclick="F_submitQuote()" style="display:block;width:100%;border:none;border-radius:10px;padding:15px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;background:#16213e;color:#fff"><span class="ko">견적 요청 접수 (PDF 발급)</span><span class="en">Submit quote request (PDF)</span></button>
 <div id="quoteDone" style="display:none;border:1.5px solid #16213e;border-radius:12px;padding:16px;background:#f7f8fb;font-size:13.5px;line-height:1.7"></div>
 <a class="cta kakao" id="kakaoBtn2" href="https://pf.kakao.com/_xkpxjmX" target="_blank" rel="noopener" onclick="F_kakaoSend(event)" style="display:block;text-align:center;border-radius:10px;padding:15px;font-size:15px;font-weight:700;text-decoration:none;background:#fee500;color:#3c1e1e"><span class="ko">카톡으로 견적 요청 보내기</span><span class="en">Send quote request via KakaoTalk</span></a>
@@ -368,7 +369,7 @@
  <script defer src="cards.js?v=20261103a"></script>
 <script defer src="maps.js?v=20261218a"></script>
 <script defer src="quiz.js?v=20261212c"></script>
-<script defer src="/assets/inline-03.js?v=20261212e"></script>
+<script defer src="/assets/inline-03.js?v=20270102a"></script>
  <script defer src="/assets/inline-04.js?v=e5f00e0e"></script> </div>
 
 
@@ -398,6 +399,7 @@
 <input id="cContact" placeholder="카톡ID · 이메일 · 전화 (필수)" style="width:100%;padding:12px 14px;margin-bottom:8px;border:1.5px solid var(--line);border-radius:10px;font-size:14px;box-sizing:border-box">
 <textarea id="cMsg" rows="3" placeholder="인원 · 시기 · 궁금한 점" style="width:100%;padding:12px 14px;margin-bottom:8px;border:1.5px solid var(--line);border-radius:10px;font-size:14px;box-sizing:border-box"></textarea>
 <label style="display:flex;gap:8px;align-items:flex-start;margin:4px 0 10px;font-size:12px;color:#5c6e80"><input type="checkbox" id="cAgree" style="margin-top:2px;width:16px;height:16px;flex:0 0 auto"><span class="ko">개인정보 수집·이용에 동의합니다 (필수)</span><span class="en">I agree to the collection and use of my details (required)</span></label>
+ <label style="display:flex;gap:8px;align-items:flex-start;margin:0 0 10px;font-size:12px;color:#5c6e80;line-height:1.5"><input type="checkbox" id="cIntl" style="margin-top:2px;width:16px;height:16px;flex:0 0 auto"><span class="ko">해외 현지 파트너(항공·호텔·골프장) 예약을 위해 개인정보를 국외로 이전하는 것에 동의합니다 (필수)</span><span class="en">I agree to the transfer of my details to overseas partners (airline, hotel, golf course) for booking (required)</span></label>
 <button onclick="F_contactSubmit()" style="width:100%;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;background:#16213e;color:#fff;cursor:pointer"><span class="ko">문의 보내기</span><span class="en">Send inquiry</span></button>
 
 </div>
@@ -491,7 +493,7 @@
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <script defer src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin="anonymous"></script>
 
-<script defer src="/assets/inline-05.js?v=20270101b"></script>
+<script defer src="/assets/inline-05.js?v=20270102a"></script>
  
 <div id="logo-preview">
  <img decoding="async" src="images/logo-card.png?v=20261021" srcset="images/logo-card-480.webp 480w" sizes="(max-width: 768px) 100vw, 50vw" width="270" height="270" alt="Resonate Tour">

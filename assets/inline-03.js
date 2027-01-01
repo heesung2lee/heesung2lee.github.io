@@ -515,6 +515,8 @@ function F_contactSubmit(){
  var msg=(F_el('cMsg')&&F_el('cMsg').value||'').trim();
  var agree=F_el('cAgree');
  if(agree && !agree.checked){ showToast(L?'개인정보 수집·이용에 동의해 주세요':'Please agree to the privacy terms'); return; }
+ var intl=F_el('cIntl');
+ if(intl && !intl.checked){ showToast(L?'국외 이전(해외 파트너 예약) 동의가 필요합니다':'Please agree to overseas transfer'); return; }
  var emailRe=/[^\s@]+@[^\s@]+\.[^\s@]+/, phoneRe=/\d[\d\s-]{6,}\d/, kakaoRe=/(카톡|카카오|kakao)\s*[:：]?\s*\S{2,}/i, tokRe=/^[A-Za-z0-9._-]{3,}$/;
  var idTok=contact.split(/[\s/·,]+/).some(function(t){return tokRe.test(t);});
  if(!contact || (!emailRe.test(contact) && !phoneRe.test(contact) && !kakaoRe.test(contact) && !idTok)){
@@ -523,7 +525,7 @@ function F_contactSubmit(){
  var raw=name?(name+' / '+contact):contact;
  F_reserveRef({raw:raw},function(ref,tok){
   showToast(L?'문의 접수 중…':'Sending…');
-  F_postQuote({ref:ref,refTok:tok,name:name||('고객-'+ref),contact:contact,raw:raw,lines:[],details:[],message:msg,consent:(function(){var a=document.getElementById('cAgree');return !!(a&&a.checked);})(),consentAt:new Date().toISOString(),policyVersion:'2026-12-11'},L,function(){
+  F_postQuote({ref:ref,refTok:tok,name:name||('고객-'+ref),contact:contact,raw:raw,lines:[],details:[],message:msg,consent:(function(){var a=document.getElementById('cAgree');return !!(a&&a.checked);})(),consentAt:new Date().toISOString(),consentIntl:(function(){var a=document.getElementById('cIntl');return !!(a&&a.checked);})(),policyVersion:'2026-12-11'},L,function(){
    showToast(L?'문의가 접수됐어요 — 곧 연락드릴게요':'Received — we will contact you shortly');
    if(F_el('cMsg')) F_el('cMsg').value='';
   });
@@ -540,6 +542,12 @@ function F_submitQuote(){
  if(_agree && !_agree.checked){
   showToast(L?'개인정보 수집·이용에 동의해 주세요':'Please agree to the privacy terms');
   try{F_scrollInView(_agree);}catch(_e){}
+  return;
+ }
+ var _intl=document.getElementById('qIntl');
+ if(_intl && !_intl.checked){
+  showToast(L?'국외 이전(해외 파트너 예약) 동의가 필요합니다':'Please agree to overseas transfer');
+  try{F_scrollInView(_intl);}catch(_e){}
   return;
  }
  if(!raw){
@@ -569,6 +577,7 @@ function F_submitQuote(){
   raw:raw,name:name,contact:contact,
   ref:null,
   consent:(function(){var a=document.getElementById('qAgree');return !!(a&&a.checked);})(),
+  consentIntl:(function(){var a=document.getElementById('qIntl');return !!(a&&a.checked);})(),
   consentAt:new Date().toISOString(),
   policyVersion:'2026-12-11',
   when:F_fmtDate(new Date()),

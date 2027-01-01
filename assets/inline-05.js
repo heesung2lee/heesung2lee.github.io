@@ -221,7 +221,9 @@ function nav(page, dayIdx) {
  try{
   if(location.pathname === '/' && history && history.pushState){
    if(page === 'home'){
-    if(location.search) history.pushState({go:'home'}, '', location.pathname);
+    /* 2027-01-01 감사: ?go= 딥링크 보존 — 초기 nav('home')가 쿼리를 지워
+       inline-15 go-param 핸들러가 빈 값을 읽던 문제 (딥링크 전부 홈으로 착지) */
+    if(location.search && !/[?&]go=/.test(location.search)) history.pushState({go:'home'}, '', location.pathname);
    } else if(page === 'contact' || page === 'planner' || page === 'pricing'){
     var q = '?go=' + page;
     if(location.search !== q) history.pushState({go:page}, '', location.pathname + q);
