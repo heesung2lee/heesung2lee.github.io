@@ -83,19 +83,31 @@ window.goPlanner=function(){
  sync(typeof curPage!=='undefined'?curPage:'home');
 })();
 
-/* 2027-01-01: 내비 — 아래로 스크롤하면 숨김, 위로 올리면 등장 */
+/* 2027-01-01: 내비 — 아래로 스크롤하면 숨김, 위로 올리면 등장 + 스크롤 진행 바 */
 (function(){
  var navEl=document.getElementById('mainNav'); if(!navEl) return;
+ var bar=document.querySelector('.scroll-progress');
  var last=window.scrollY||0, ticking=false;
  window.addEventListener('scroll', function(){
   if(ticking) return; ticking=true;
   requestAnimationFrame(function(){
    ticking=false;
    var y=window.scrollY||0;
+   if(bar){ var max=document.documentElement.scrollHeight-window.innerHeight; bar.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')'; }
    if(y<80){ navEl.classList.remove('nav-hide'); last=y; return; }
    if(y>last+6) navEl.classList.add('nav-hide');
    else if(y<last-6) navEl.classList.remove('nav-hide');
    last=y;
   });
  }, {passive:true});
+})();
+/* 2027-01-01: reveal on scroll (tv3 섹션) */
+(function(){
+ if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ var els=document.querySelectorAll('.tv3 .sechead, .tv3 .pcard, .tv3 .set, .tv3 .step, .tv3 .ccard');
+ if(!els.length) return;
+ for(var i=0;i<els.length;i++){ els[i].classList.add('reveal'); els[i].style.transitionDelay=(Math.min(i%6,5)*100)+'ms'; }
+ if(!('IntersectionObserver' in window)){ for(var j=0;j<els.length;j++) els[j].classList.add('in'); return; }
+ var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -8% 0px', threshold:0.05});
+ for(var k=0;k<els.length;k++) io.observe(els[k]);
 })();
