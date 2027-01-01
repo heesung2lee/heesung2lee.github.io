@@ -82,3 +82,20 @@ window.goPlanner=function(){
  }, {passive:true});
  sync(typeof curPage!=='undefined'?curPage:'home');
 })();
+
+/* 2027-01-01: 내비 — 아래로 스크롤하면 숨김, 위로 올리면 등장 */
+(function(){
+ var navEl=document.getElementById('mainNav'); if(!navEl) return;
+ var last=window.scrollY||0, ticking=false;
+ window.addEventListener('scroll', function(){
+  if(ticking) return; ticking=true;
+  requestAnimationFrame(function(){
+   ticking=false;
+   var y=window.scrollY||0;
+   if(y<80){ navEl.classList.remove('nav-hide'); last=y; return; }
+   if(y>last+6) navEl.classList.add('nav-hide');
+   else if(y<last-6) navEl.classList.remove('nav-hide');
+   last=y;
+  });
+ }, {passive:true});
+})();
