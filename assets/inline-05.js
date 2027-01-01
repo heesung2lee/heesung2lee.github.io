@@ -1113,22 +1113,39 @@ function buildGallery() {
  const L = curLang;
 
  
- /* 2026-12-27: 사진 63장을 한 창으로 — 2초마다 랜덤 회전, 클릭 시 라이트박스(전체 화면) */
+ /* 2027-01-01: 사진 창 — 셔플 큐(루프 전 중복 없음) 2초마다 좌우 슬라이드, 클릭 시 라이트박스 */
  grid.classList.add('gal-single');
  grid.innerHTML = '<div class="gal-photowin" id="galPhotoWin" role="button" tabindex="0" aria-label="갤러리 사진 보기">'
-  + '<img id="galPhotoWinImg" alt="" loading="lazy" decoding="async">'
+  + '<img class="gp-slide" id="galPhotoWinA" alt="" decoding="async">'
+  + '<img class="gp-slide" id="galPhotoWinB" alt="" decoding="async">'
   + '</div>';
  var pwWin = document.getElementById('galPhotoWin');
- var pwImg = document.getElementById('galPhotoWinImg');
- var pwIdx = -1;
+ var pslides = [document.getElementById('galPhotoWinA'), document.getElementById('galPhotoWinB')];
+ var pActive = 0, pwIdx = -1, pwQueue = [], pwQi = 0;
+ function pwShuffle(){
+  pwQueue = GAL_ITEMS.map(function(_, k){ return k; });
+  for (var k = pwQueue.length - 1; k > 0; k--) { var r = Math.floor(Math.random() * (k + 1)); var t = pwQueue[k]; pwQueue[k] = pwQueue[r]; pwQueue[r] = t; }
+  if (pwQueue.length > 1 && pwQueue[0] === pwIdx) { var t2 = pwQueue[0]; pwQueue[0] = pwQueue[1]; pwQueue[1] = t2; }
+  pwQi = 0;
+ }
  function pwShow(n){
   pwIdx = n;
-  var it = GAL_ITEMS[n];
-  var src = imgs[it.key] || '';
-  pwImg.style.opacity = '0';
-  var pre = new Image();
-  pre.onload = function(){ pwImg.src = src; pwImg.alt = (curLang === 'ko' ? it.name_ko : it.name_en) || ''; pwImg.style.opacity = '1'; };
-  pre.src = src;
+  var it = GAL_ITEMS[n]; if (!it) return;
+  var cur = pslides[pActive], nxt = pslides[1 - pActive];
+  nxt.style.transition = 'none';
+  nxt.style.transform = 'translateX(100%)';
+  nxt.src = imgs[it.key] || '';
+  nxt.alt = (curLang === 'ko' ? it.name_ko : it.name_en) || '';
+  var run = function(){
+   requestAnimationFrame(function(){
+    nxt.style.transition = 'transform .5s cubic-bezier(.4,0,.2,1)';
+    cur.style.transition = 'transform .5s cubic-bezier(.4,0,.2,1)';
+    nxt.style.transform = 'translateX(0)';
+    cur.style.transform = 'translateX(-100%)';
+   });
+   pActive = 1 - pActive;
+  };
+  if (nxt.complete && nxt.naturalWidth) run(); else nxt.onload = run;
  }
  function pwNext(force){
   if (GAL_ITEMS.length < 2) return;
@@ -1136,10 +1153,10 @@ function buildGallery() {
    var page = document.getElementById('pg-gallery');
    if (page && !page.classList.contains('act')) return;
   }
-  var n = Math.floor(Math.random() * GAL_ITEMS.length);
-  if (n === pwIdx) n = (n + 1) % GAL_ITEMS.length;
-  pwShow(n);
+  if (pwQi >= pwQueue.length) pwShuffle();
+  pwShow(pwQueue[pwQi++]);
  }
+ pwShuffle();
  pwNext(true);
  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
   if (window.__galPhotoTimer) clearInterval(window.__galPhotoTimer);
@@ -1163,24 +1180,29 @@ function buildGalleryVideos() {
  if (rail.dataset.built === ver) return;
  rail.dataset.built = ver;
  if (!HOME_VIDEOS.length) return;
- var L = curLang;
- var _gorder = HOME_VIDEOS.map(function(_, i){ return i; });
- for (var gi = _gorder.length - 1; gi > 0; gi--) { var gj = Math.floor(Math.random() * (gi + 1)); var gt = _gorder[gi]; _gorder[gi] = _gorder[gj]; _gorder[gj] = gt; }
- var cards = _gorder.map(function(i) {
- var v = HOME_VIDEOS[i];
- var w = v.type === 'video' ? 220 : 150;
- var ar = v.type === 'video' ? '16/9' : '9/16';
- var poster = ytPoster(v);
- var url = ytUrl(v);
- return '<div role="button" tabindex="0" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click()}" onclick="openLightbox(' + (GAL_ITEMS.length + i) + ')" style="flex-shrink:0;width:' + w + 'px;cursor:pointer;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:' + ar + ';background:#e0e0e0;box-shadow:0 4px 16px rgba(0,0,0,.12)">'
- + '<img src="' + poster + '" alt="' + (L==='ko'?'여정 영상 '+(i+1):'Journey Film '+(i+1)) + '" loading="lazy" fetchpriority="low" onerror="this.onerror=null;this.src=\'golfpic1.png\'" style="width:100%;height:100%;object-fit:cover;display:block" decoding="async">'
- + '<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55) 0%,transparent 60%)"></div>'
- + '<div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px">▶</div>'
- + '</div>';
- }).join('');
- rail.innerHTML = '<div style="font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#9e9e9e;margin-bottom:12px"><span class="ko">여정 영상</span><span class="en">Journey Films</span></div>'
- + '<div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:10px;-webkit-overflow-scrolling:touch">' + cards + '</div>';
- }
+ /* 2027-01-01: 영상도 한 창으로 — muted 자동재생(셔플 shorts loop), 화면 근접 시 로드, 클릭 → 라이트박스 */
+ var list = HOME_VIDEOS.map(function(v, i){ return {v:v, i:i}; }).filter(function(o){ return o.v.type !== 'video'; });
+ if (!list.length) list = HOME_VIDEOS.map(function(v, i){ return {v:v, i:i}; });
+ for (var gi = list.length - 1; gi > 0; gi--) { var gj = Math.floor(Math.random() * (gi + 1)); var gt = list[gi]; list[gi] = list[gj]; list[gj] = gt; }
+ var first = list[0];
+ var ids = list.map(function(o){ return o.v.id; });
+ var vsrc = 'https://www.youtube.com/embed/' + encodeURIComponent(first.v.id)
+  + '?autoplay=1&mute=1&loop=1&playlist=' + ids.map(encodeURIComponent).join(',')
+  + '&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3';
+ rail.innerHTML = '<div class="gal-vwin" id="galVideo">'
+  + '<iframe class="gal-vframe" title="Journey films" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen tabindex="-1"></iframe>'
+  + '<button type="button" class="gal-vhit" aria-label="영상 전체 화면으로 보기"><span class="gal-vplay" aria-hidden="true"></span></button>'
+  + '</div>';
+ var winEl = document.getElementById('galVideo');
+ var ifr = winEl.querySelector('iframe');
+ ifr.src = 'about:blank';
+ var hit = winEl.querySelector('.gal-vhit');
+ if (hit) hit.onclick = function(){ if (typeof openLightbox === 'function') openLightbox(GAL_ITEMS.length + first.i); };
+ if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ ifr.src = vsrc; io.disconnect(); } }); }, {rootMargin:'200px'});
+  io.observe(winEl);
+ } else { ifr.src = vsrc; }
+}
 
  /* ── 홈 시네마틱 저니 영상 (연속 자동재생) ──
  YouTube IFrame API(YT.Player)를 단일 인스턴스로만 사용해 영상을 연속 재생한다.
