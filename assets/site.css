@@ -2280,9 +2280,7 @@ body {
  .hero-mark{opacity:.10!important;transform:translateY(-30px) scale(1.05)}
 }
 @media(max-width:430px){
- .sec-chip{font-size:9.8px;padding:6px 7px;min-height:31px}
- .hero-eye{font-size:11px!important}
-}
+ .sec-chip{font-size:11px;padding:6px 7px;min-height:31px}
  .hero-eye{font-size:11px!important}
 }
 /* custom-zoom */
@@ -3005,3 +3003,15 @@ a,button,.set,.step,.ccard,.pcard{transition:color .2s ease,background-color .2s
 .faq-cat,.pd-cta,.quoteBtn,.crs-zbtn{border-radius:2px!important}
 .filter-tab,.tab{border-radius:2px}
 a.btn,button.btn{border-radius:2px}
+
+/* --- 2027-01-01 polish: codrops line-hover (footer links) · jakubkrehel micro-motion/typography --- */
+.footer-links button,.footer-links a{position:relative;transition:color .15s ease-out}
+.footer-links button::before,.footer-links button::after,.footer-links a::before,.footer-links a::after{content:'';position:absolute;left:14px;right:14px;height:1px;background:currentColor;pointer-events:none;transform:scale3d(0,1,1);transition:transform .3s cubic-bezier(.7,0,.2,1)}
+.footer-links button::before,.footer-links a::before{bottom:5px;transform-origin:100% 50%}
+.footer-links button::after,.footer-links a::after{bottom:1px;transform-origin:0% 50%}
+.footer-links button:hover::before,.footer-links a:hover::before{transform-origin:0% 50%;transform:scale3d(1,1,1);transition-timing-function:cubic-bezier(.4,1,.8,1)}
+.footer-links button:hover::after,.footer-links a:hover::after{transform-origin:100% 50%;transform:scale3d(1,1,1);transition-timing-function:cubic-bezier(.4,1,.8,1)}
+.kakao-pill{transition:transform .15s ease-out,box-shadow .15s ease-out}
+.kakao-pill:active{transform:scale(.96)}
+h1,h2,h3{text-wrap:balance}
+@media(prefers-reduced-motion:reduce){.footer-links button::before,.footer-links button::after,.footer-links a::before,.footer-links a::after{transition:none;transform:scale3d(1,1,1)}}
