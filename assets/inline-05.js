@@ -199,10 +199,10 @@ try{
  }
 }catch(e){}
 function nav(page, dayIdx) {
- if (page === 'about' && document.getElementById('home-about')) {
+ if (page === 'about' && document.getElementById('local')) {
  page = 'home';
  setTimeout(function(){
- var a = document.getElementById('home-about');
+ var a = document.getElementById('local');
  if (a) a.scrollIntoView({ behavior:'smooth', block:'start' });
  if (window.__secNavSync) window.__secNavSync('about');
  }, 90);
