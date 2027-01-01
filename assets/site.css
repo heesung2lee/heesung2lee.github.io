@@ -2974,3 +2974,22 @@ footer{background:var(--paper-2)!important;border-top-color:var(--rule)!importan
 @media (max-width: 40rem){.tv3{ --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; }}
 @media (prefers-reduced-motion: reduce){.tv3 *:not(.keep-motion),.tv3 *:not(.keep-motion)::before,.tv3 *:not(.keep-motion)::after{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }}
 .tv3 [data-slot] > img{ filter: sepia(0.28) saturate(0.89) contrast(0.94); }
+
+/* ═══ 2027-01-01 Sleek pass: 로고 토큰 (네이비 #002967 · 골드 #cfa83a) ═══ */
+:root{--navy:#002967;--gold:#cfa83a;--gold-ink:#8a6a12;--radius:2px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* 골든 헤어라인 */
+#mainNav{border-bottom:1px solid rgba(207,168,58,.45);transition:transform .28s ease,background .3s}
+#mainNav.nav-hide{transform:translateY(-104%)}
+.sec-chip::after{background:var(--gold);height:1px;border-radius:0}
+.sec-chip.act{color:var(--navy)}
+footer{border-top:1px solid rgba(207,168,58,.45)}
+/* tv3 섹션 헤드: 골드 틱 + 헤어라인 */
+.tv3{--font-display:"Sentient","Playfair Display","Noto Serif KR",Georgia,serif;--font-body:"Hanken Grotesk",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.tv3 .sechead{border-bottom:1px solid rgba(207,168,58,.45);padding-bottom:16px}
+.tv3 .sechead h2{position:relative;padding-left:40px;font-family:var(--font-display);font-weight:400}
+.tv3 .sechead h2::before{content:"";position:absolute;left:0;top:50%;width:28px;height:1px;background:var(--gold)}
+/* 세리프 헤드 통일 + 숫자 정렬 */
+h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-.005em}
+.num,table td,time{font-variant-numeric:tabular-nums}
+a,button,.set,.step,.ccard,.pcard{transition:color .2s ease,background-color .2s ease,border-color .2s ease}
