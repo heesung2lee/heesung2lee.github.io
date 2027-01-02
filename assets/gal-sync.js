@@ -38,7 +38,7 @@
       var rail = document.getElementById('galVideoRail'); if (rail) rail.dataset.built = '';
       if (typeof buildGallery === 'function') buildGallery();
       if (typeof buildGalleryVideos === 'function') buildGalleryVideos();
-    } catch (e) { /* 하드코딩 목록 유지 */ }
+    } catch { /* 하드코딩 목록 유지 */ }
   }
 
   fetch(URL_GAL, { cache: 'no-store' })
